@@ -20,16 +20,16 @@
 require('./bootstrap');
 
 // Import React and ReactDOM
-import React from 'react';
-import ReactDOM from 'react-dom';
+//import React from 'react';
+//import ReactDOM from 'react-dom';
 
 // Import your Routers component
-import Routers from './components/Routers';
+////import Routers from './components/Routers';
 
 // Render your React app
-if (document.getElementById('app')) {
-    ReactDOM.render(<Routers />, document.getElementById('app'));
-}
+///if (document.getElementById('app')) {
+    //ReactDOM.render(<Routers />, document.getElementById('app'));
+//}
 
 
 
@@ -64,3 +64,16 @@ if (document.getElementById('app')) {
 //ReactDOM.createRoot(document.getElementById('app')).render(<App />);
 
 
+
+
+import React from 'react';
+import { createRoot } from 'react-dom/client';  // use createRoot in becoz Ihave React 18
+import Routers from './components/Routers';
+
+const container = document.getElementById('app');
+//root.render(<h1>Hello World from React!</h1>);
+
+if (container) {
+    const root = createRoot(container); 
+    root.render(<Routers />);           
+}

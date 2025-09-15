@@ -56887,6 +56887,40 @@ if (
 
 /***/ }),
 
+/***/ "./node_modules/react-dom/client.js":
+/*!******************************************!*\
+  !*** ./node_modules/react-dom/client.js ***!
+  \******************************************/
+/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+
+"use strict";
+
+
+var m = __webpack_require__(/*! react-dom */ "./node_modules/react-dom/index.js");
+if (false) // removed by dead control flow
+{} else {
+  var i = m.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED;
+  exports.createRoot = function(c, o) {
+    i.usingClientEntryPoint = true;
+    try {
+      return m.createRoot(c, o);
+    } finally {
+      i.usingClientEntryPoint = false;
+    }
+  };
+  exports.hydrateRoot = function(c, h, o) {
+    i.usingClientEntryPoint = true;
+    try {
+      return m.hydrateRoot(c, h, o);
+    } finally {
+      i.usingClientEntryPoint = false;
+    }
+  };
+}
+
+
+/***/ }),
+
 /***/ "./node_modules/react-dom/index.js":
 /*!*****************************************!*\
   !*** ./node_modules/react-dom/index.js ***!
@@ -71934,7 +71968,7 @@ if (false) // removed by dead control flow
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var react_dom__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react-dom */ "./node_modules/react-dom/index.js");
+/* harmony import */ var react_dom_client__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react-dom/client */ "./node_modules/react-dom/client.js");
 /* harmony import */ var _components_Routers__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./components/Routers */ "./resources/js/components/Routers.js");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
 /**
@@ -71958,17 +71992,16 @@ __webpack_require__.r(__webpack_exports__);
 __webpack_require__(/*! ./bootstrap */ "./resources/js/bootstrap.js");
 
 // Import React and ReactDOM
-
-
+//import React from 'react';
+//import ReactDOM from 'react-dom';
 
 // Import your Routers component
-
+////import Routers from './components/Routers';
 
 // Render your React app
-
-if (document.getElementById('app')) {
-  react_dom__WEBPACK_IMPORTED_MODULE_1__.render(/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_components_Routers__WEBPACK_IMPORTED_MODULE_2__["default"], {}), document.getElementById('app'));
-}
+///if (document.getElementById('app')) {
+//ReactDOM.render(<Routers />, document.getElementById('app'));
+//}
 
 //import React from 'react';
 //import ReactDOM from 'react-dom/client';
@@ -71996,6 +72029,18 @@ if (document.getElementById('app')) {
 
 // Render React into the #app div in app.blade.php
 //ReactDOM.createRoot(document.getElementById('app')).render(<App />);
+
+
+ // ✅ use createRoot in React 18
+
+
+var container = document.getElementById('app');
+//root.render(<h1>Hello World from React!</h1>);
+
+if (container) {
+  var root = (0,react_dom_client__WEBPACK_IMPORTED_MODULE_1__.createRoot)(container); // ✅ create root
+  root.render(/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_components_Routers__WEBPACK_IMPORTED_MODULE_2__["default"], {})); // ✅ render your component
+}
 
 /***/ }),
 
@@ -72084,6 +72129,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
 
 
+ //check n decide which component to show
 
 
 
@@ -72105,7 +72151,8 @@ function Routers() {
     })
   });
 }
-react_dom__WEBPACK_IMPORTED_MODULE_1__.render(/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(Routers, {}), document.getElementById('root'));
+
+//ReactDOM.render(<Routers />, document.getElementById('root')); //blade has also id root, so it will succeed
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (Routers);
 
 /***/ }),
