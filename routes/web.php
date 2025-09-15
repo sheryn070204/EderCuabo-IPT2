@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
 
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -19,6 +20,12 @@ use Illuminate\Http\Request;
 | Web Routes
 |--------------------------------------------------------------------------
 */
+
+
+
+
+// HTTP Methods Routes - ADD THESE FIRST
+
 
 
 

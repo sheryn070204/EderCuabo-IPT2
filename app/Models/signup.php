@@ -4,8 +4,28 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Hash;
 
-class signup extends Model
+class Signup extends Model
 {
     use HasFactory;
+
+    protected $table = 'signup';
+    
+    protected $fillable = [
+        'first_name',
+        'last_name', 
+        'email',
+        'password'
+    ];
+
+    protected $hidden = [
+        'password'
+    ];
+
+    // Hash password when saving
+    public function setPasswordAttribute($password)
+    {
+        $this->attributes['password'] = Hash::make($password);
+    }
 }

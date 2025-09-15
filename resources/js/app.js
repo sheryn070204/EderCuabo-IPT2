@@ -4,7 +4,7 @@
  * building robust, powerful web applications using React + Laravel.
  */
 
-require('./bootstrap');
+//require('./bootstrap');
 
 /**
  * Next, we will create a fresh React component instance and attach it to
@@ -12,9 +12,24 @@ require('./bootstrap');
  * or customize the JavaScript scaffolding to fit your unique needs.
  */
 
-require('./components/Example');
+//require('./components/Example');
 
-require('./components/Routers');
+//require('./components/Routers');
+
+
+require('./bootstrap');
+
+// Import React and ReactDOM
+import React from 'react';
+import ReactDOM from 'react-dom';
+
+// Import your Routers component
+import Routers from './components/Routers';
+
+// Render your React app
+if (document.getElementById('app')) {
+    ReactDOM.render(<Routers />, document.getElementById('app'));
+}
 
 
 

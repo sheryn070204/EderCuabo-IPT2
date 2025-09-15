@@ -16,6 +16,10 @@ class CreateSignupTable extends Migration
         Schema::create('signup', function (Blueprint $table) {
             $table->id();
             $table->timestamps();
+            $table->string('first_name');
+            $table->string('last_name');
+            $table->string('email')->unique();
+            $table->string('password');
         });
     }
 
