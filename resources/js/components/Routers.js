@@ -4,13 +4,13 @@ import { BrowserRouter as Router, Route, Routes } from 'react-router-dom'; //che
 
 import Home from './Home';
 import Welcome from './Welcome';
-import Signup from './Signup';
-
+//import Signup from './Signup';
+import UserForm from './UserForm';
 function Routers() {
     return (
         <Router>
             <Routes>
-                <Route path="/" element={<Signup />} />
+                <Route path="/" element={<UserForm />} />
                 <Route path="/welcome" element={<Welcome />} />
                 <Route path="/home" element={<Home />} />
             </Routes>

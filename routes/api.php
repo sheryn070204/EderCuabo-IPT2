@@ -92,3 +92,43 @@ Route::post('signups', function(Request $request) {
         ], 500);
     }
 });
+
+
+// Update signup
+Route::put('signups/{id}', function (Request $request, $id) {
+    try {
+        $validatedData = $request->validate([
+            'first_name' => 'sometimes|string|max:255',
+            'last_name'  => 'sometimes|string|max:255',
+            'email'      => 'sometimes|email|unique:signup,email,' . $id,
+            'password'   => 'sometimes|string|min:6'
+        ]);
+
+        $updated = \DB::table('signup')
+            ->where('id', $id)
+            ->update(array_merge($validatedData, ['updated_at' => now()]));
+
+        if ($updated) {
+            return response()->json(['message' => 'Updated successfully']);
+        } else {
+            return response()->json(['message' => 'Not found or no changes'], 404);
+        }
+    } catch (\Exception $e) {
+        return response()->json(['error' => $e->getMessage()], 500);
+    }
+});
+
+// Delete signup
+Route::delete('signups/{id}', function ($id) {
+    try {
+        $deleted = \DB::table('signup')->where('id', $id)->delete();
+
+        if ($deleted) {
+            return response()->json(['message' => 'Deleted successfully']);
+        } else {
+            return response()->json(['message' => 'Not found'], 404);
+        }
+    } catch (\Exception $e) {
+        return response()->json(['error' => $e->getMessage()], 500);
+    }
+});

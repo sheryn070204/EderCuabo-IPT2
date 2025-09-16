@@ -5,15 +5,13 @@ namespace App\Http\Controllers;
 use App\Models\Signup;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
-use Illuminate\Database\Eloquent\Model;
 
 class SignupController extends Controller
 {
     // GET - Fetch all signups
     public function index()
     {
-        $signups = Signup::all();
-        return response()->json($signups);
+        return response()->json(Signup::all());
     }
 
     // POST - Create new signup
@@ -22,10 +20,13 @@ class SignupController extends Controller
         try {
             $validatedData = $request->validate([
                 'first_name' => 'required|string|max:255',
-                'last_name' => 'required|string|max:255',
-                'email' => 'required|email|unique:signup,email',
-                'password' => 'required|string|min:6'
+                'last_name'  => 'required|string|max:255',
+                'email'      => 'required|email|unique:signups,email',
+                'password'   => 'required|string|min:6'
             ]);
+
+            // Hash password before saving
+            $validatedData['password'] = bcrypt($validatedData['password']);
 
             $signup = Signup::create($validatedData);
 
@@ -49,17 +50,21 @@ class SignupController extends Controller
         return response()->json($signup);
     }
 
-    // PUT - Update signup
+    // PUT/PATCH - Update signup
     public function update(Request $request, $id)
     {
         $signup = Signup::findOrFail($id);
-        
+
         $validatedData = $request->validate([
-            'first_name' => 'string|max:255',
-            'last_name' => 'string|max:255',
-            'email' => 'email|unique:signup,email,' . $id,
-            'password' => 'string|min:6'
+            'first_name' => 'sometimes|string|max:255',
+            'last_name'  => 'sometimes|string|max:255',
+            'email'      => 'sometimes|email|unique:signups,email,' . $id,
+            'password'   => 'sometimes|string|min:6'
         ]);
+
+        if (isset($validatedData['password'])) {
+            $validatedData['password'] = bcrypt($validatedData['password']);
+        }
 
         $signup->update($validatedData);
 
