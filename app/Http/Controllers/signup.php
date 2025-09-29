@@ -21,13 +21,11 @@ class SignupController extends Controller
             $validatedData = $request->validate([
                 'first_name' => 'required|string|max:255',
                 'last_name'  => 'required|string|max:255',
-                'email'      => 'required|email|unique:signups,email',
+                'email'      => 'required|email|unique:signup,email',
                 'password'   => 'required|string|min:6'
             ]);
 
-            // Hash password before saving
-            $validatedData['password'] = bcrypt($validatedData['password']);
-
+            // Model will handle password hashing automatically
             $signup = Signup::create($validatedData);
 
             return response()->json([
@@ -40,48 +38,76 @@ class SignupController extends Controller
                 'message' => 'Validation failed',
                 'errors' => $e->errors()
             ], 422);
+        } catch (\Exception $e) {
+            return response()->json([
+                'message' => 'Error occurred',
+                'error' => $e->getMessage()
+            ], 500);
         }
     }
 
     // GET - Show specific signup
     public function show($id)
     {
-        $signup = Signup::findOrFail($id);
-        return response()->json($signup);
+        try {
+            $signup = Signup::findOrFail($id);
+            return response()->json($signup);
+        } catch (\Exception $e) {
+            return response()->json([
+                'message' => 'Signup not found'
+            ], 404);
+        }
     }
 
     // PUT/PATCH - Update signup
     public function update(Request $request, $id)
     {
-        $signup = Signup::findOrFail($id);
+        try {
+            $signup = Signup::findOrFail($id);
 
-        $validatedData = $request->validate([
-            'first_name' => 'sometimes|string|max:255',
-            'last_name'  => 'sometimes|string|max:255',
-            'email'      => 'sometimes|email|unique:signups,email,' . $id,
-            'password'   => 'sometimes|string|min:6'
-        ]);
+            $validatedData = $request->validate([
+                'first_name' => 'sometimes|string|max:255',
+                'last_name'  => 'sometimes|string|max:255',
+                'email'      => 'sometimes|email|unique:signup,email,' . $id,
+                'password'   => 'sometimes|string|min:6'
+            ]);
 
-        if (isset($validatedData['password'])) {
-            $validatedData['password'] = bcrypt($validatedData['password']);
+            // Model will handle password hashing automatically
+            $signup->update($validatedData);
+
+            return response()->json([
+                'message' => 'Updated successfully!',
+                'data' => $signup
+            ]);
+
+        } catch (ValidationException $e) {
+            return response()->json([
+                'message' => 'Validation failed',
+                'errors' => $e->errors()
+            ], 422);
+        } catch (\Exception $e) {
+            return response()->json([
+                'message' => 'Error occurred',
+                'error' => $e->getMessage()
+            ], 500);
         }
-
-        $signup->update($validatedData);
-
-        return response()->json([
-            'message' => 'Updated successfully!',
-            'data' => $signup
-        ]);
     }
 
     // DELETE - Delete signup
     public function destroy($id)
     {
-        $signup = Signup::findOrFail($id);
-        $signup->delete();
+        try {
+            $signup = Signup::findOrFail($id);
+            $signup->delete();
 
-        return response()->json([
-            'message' => 'Deleted successfully!'
-        ]);
+            return response()->json([
+                'message' => 'Deleted successfully!'
+            ]);
+
+        } catch (\Exception $e) {
+            return response()->json([
+                'message' => 'Signup not found'
+            ], 404);
+        }
     }
 }

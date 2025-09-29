@@ -20,7 +20,7 @@ function UserForm() {
 
     const fetchUsers = async () => {
         try {
-            const response = await fetch('http://127.0.0.1:8000/api/signups');
+            const response = await fetch('http://127.0.0.1:8000/api/users');
             if (response.ok) {
                 const data = await response.json();
                 setUsers(data);
@@ -63,8 +63,8 @@ function UserForm() {
 
         try {
             const url = isEditing 
-                ? `http://127.0.0.1:8000/api/signups/${formData.id}`
-                : 'http://127.0.0.1:8000/api/signups';
+                ? `http://127.0.0.1:8000/api/users/${formData.id}`
+                : 'http://127.0.0.1:8000/api/users';
             
             const method = isEditing ? 'PUT' : 'POST';
             
@@ -121,7 +121,7 @@ function UserForm() {
     }
 
     try {
-        const response = await fetch(`http://127.0.0.1:8000/api/signups/${id}`, {
+        const response = await fetch(`http://127.0.0.1:8000/api/users/${id}`, {
             method: 'DELETE',
             headers: {
                 'Accept': 'application/json',

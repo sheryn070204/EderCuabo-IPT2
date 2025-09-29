@@ -72230,7 +72230,7 @@ function UserForm() {
           case 0:
             _context.p = 0;
             _context.n = 1;
-            return fetch('http://127.0.0.1:8000/api/signups');
+            return fetch('http://127.0.0.1:8000/api/users');
           case 1:
             response = _context.v;
             if (!response.ok) {
@@ -72286,7 +72286,7 @@ function UserForm() {
             setLoading(true);
             setErrors({});
             _context2.p = 1;
-            url = isEditing ? "http://127.0.0.1:8000/api/signups/".concat(formData.id) : 'http://127.0.0.1:8000/api/signups';
+            url = isEditing ? "http://127.0.0.1:8000/api/users/".concat(formData.id) : 'http://127.0.0.1:8000/api/users';
             method = isEditing ? 'PUT' : 'POST'; // Don't send password if it's empty during edit
             dataToSend = _objectSpread({}, formData);
             if (isEditing && !dataToSend.password) {
@@ -72350,7 +72350,7 @@ function UserForm() {
   };
   var handleDelete = /*#__PURE__*/function () {
     var _ref3 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee3(id) {
-      var response, _t3;
+      var response, errorData, _t3;
       return _regenerator().w(function (_context3) {
         while (1) switch (_context3.p = _context3.n) {
           case 0:
@@ -72362,28 +72362,41 @@ function UserForm() {
           case 1:
             _context3.p = 1;
             _context3.n = 2;
-            return fetch("http://127.0.0.1:8000/api/signups/".concat(id), {
-              method: 'DELETE'
+            return fetch("http://127.0.0.1:8000/api/users/".concat(id), {
+              method: 'DELETE',
+              headers: {
+                'Accept': 'application/json',
+                'Content-Type': 'application/json'
+              }
             });
           case 2:
             response = _context3.v;
-            if (response.ok) {
-              alert('User deleted successfully!');
-              fetchUsers(); // Refresh the list
-            } else {
-              alert('Failed to delete user');
+            if (!response.ok) {
+              _context3.n = 3;
+              break;
             }
-            _context3.n = 4;
+            alert('User deleted successfully!');
+            fetchUsers(); // Refresh the list
+            _context3.n = 5;
             break;
           case 3:
-            _context3.p = 3;
+            _context3.n = 4;
+            return response.json();
+          case 4:
+            errorData = _context3.v;
+            alert(errorData.message || 'Failed to delete user');
+          case 5:
+            _context3.n = 7;
+            break;
+          case 6:
+            _context3.p = 6;
             _t3 = _context3.v;
             alert('Network error. Please try again.');
             console.error('Error:', _t3);
-          case 4:
+          case 7:
             return _context3.a(2);
         }
-      }, _callee3, null, [[1, 3]]);
+      }, _callee3, null, [[1, 6]]);
     }));
     return function handleDelete(_x2) {
       return _ref3.apply(this, arguments);
