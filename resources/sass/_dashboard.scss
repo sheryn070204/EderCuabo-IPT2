@@ -1,0 +1,141 @@
+.dashboard {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  min-height: 100vh;
+  background-color: #0f0f31;
+
+  .sidebar {
+    background: #1b1b54;
+    color: #fff;
+    padding: 20px 16px;
+
+    .brand {
+      font-weight: 800;
+      font-size: 24px;
+      line-height: 1.2;
+      margin-bottom: 24px;
+    }
+
+    .nav {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+
+      a {
+        color: #fff;
+        text-decoration: none;
+        font-weight: 700;
+        padding: 10px 12px;
+        border-radius: 8px;
+        transition: background-color .2s ease;
+
+        &:hover,
+        &.active {
+          background-color: rgba(255,255,255,0.1);
+        }
+      }
+    }
+  }
+
+  .content {
+    background: #f6f7fb;
+    border-top-left-radius: 12px;
+    padding: 24px 28px;
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+
+      .title {
+        font-size: 20px;
+        font-weight: 800;
+        color: #222642;
+      }
+
+      .user-pill {
+        background: #e9f3ff;
+        border: 1px solid #b9d8ff;
+        color: #222642;
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-weight: 700;
+        font-size: 12px;
+      }
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+
+      .card {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        padding: 16px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+
+        .label {
+          font-weight: 800;
+          color: #384152;
+          font-size: 14px;
+          margin-bottom: 4px;
+        }
+
+        .value {
+          font-weight: 900;
+          color: #0f1e3b;
+          font-size: 22px;
+        }
+      }
+    }
+
+    .panels {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+
+      .panel {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        padding: 14px 16px;
+
+        .panel-title {
+          font-weight: 800;
+          color: #222642;
+          margin-bottom: 10px;
+        }
+
+        .chart-placeholder {
+          height: 320px;
+          background: repeating-linear-gradient(
+            45deg,
+            #f3f4f6,
+            #f3f4f6 10px,
+            #eceff3 10px,
+            #eceff3 20px
+          );
+          border-radius: 8px;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 1024px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+
+    .sidebar {
+      display: none;
+    }
+  }
+}
+
+

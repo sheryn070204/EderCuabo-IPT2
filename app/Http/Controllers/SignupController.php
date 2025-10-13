@@ -110,4 +110,47 @@ class SignupController extends Controller
             ], 404);
         }
     }
+
+    // POST - Login using email/password (simple session-less demo)
+    public function login(Request $request)
+    {
+        try {
+            $credentials = $request->validate([
+                'email' => 'required|email',
+                'password' => 'required|string'
+            ]);
+
+            $user = Signup::where('email', $credentials['email'])->first();
+            if (!$user) {
+                return response()->json(['message' => 'Invalid credentials'], 401);
+            }
+
+            if (!\Hash::check($credentials['password'], $user->password)) {
+                return response()->json(['message' => 'Invalid credentials'], 401);
+            }
+
+            // For simplicity, return user data; in real apps return token/session
+            return response()->json([
+                'message' => 'Login successful',
+                'data' => [
+                    'id' => $user->id,
+                    'first_name' => $user->first_name,
+                    'last_name' => $user->last_name,
+                    'email' => $user->email
+                ]
+            ]);
+        } catch (ValidationException $e) {
+            return response()->json([
+                'message' => 'Validation failed',
+                'errors' => $e->errors()
+            ], 422);
+        } catch (\Exception $e) {
+            return response()->json([
+                'message' => 'Error occurred',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
 }
+
+

@@ -1,16 +1,23 @@
 import React from 'react';
 import ReactDOM from 'react-dom';
-import { BrowserRouter as Router, Route, Routes } from 'react-router-dom'; //check n decide which component to show
+import { BrowserRouter as Router, Route, Routes, Navigate } from 'react-router-dom'; //check n decide which component to show
 
 import Home from './Home';
 import Welcome from './Welcome';
 //import Signup from './Signup';
 import UserForm from './UserForm';
+import Signup from './Signup';
+import Login from './Login';
+import Student from './Student';
 function Routers() {
     return (
         <Router>
             <Routes>
-                <Route path="/" element={<UserForm />} />
+                <Route path="/" element={<Navigate to="/login" replace />} />
+                <Route path="/login" element={<Login />} />
+                <Route path="/signup" element={<Signup />} />
+                <Route path="/student" element={<Student />} />
+                <Route path="/userform" element={<UserForm />} />
                 <Route path="/welcome" element={<Welcome />} />
                 <Route path="/home" element={<Home />} />
             </Routes>

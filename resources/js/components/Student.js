@@ -1,0 +1,243 @@
+import React, { useEffect, useMemo, useState } from 'react';
+
+function Student() {
+    const [students, setStudents] = useState([]);
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState('');
+
+    const [filters, setFilters] = useState({ department: '', course: '', search: '' });
+
+    const [newStudent, setNewStudent] = useState({
+        name: '',
+        student_id: '',
+        email: '',
+        course: '',
+        department: ''
+    });
+
+    const [editingId, setEditingId] = useState(null);
+    const [editValues, setEditValues] = useState({});
+
+    const departments = useMemo(() => {
+        const s = new Set(students.map(x => x.department).filter(Boolean));
+        return Array.from(s);
+    }, [students]);
+
+    const courses = useMemo(() => {
+        const s = new Set(students.map(x => x.course).filter(Boolean));
+        return Array.from(s);
+    }, [students]);
+
+    const fetchStudents = async () => {
+        setLoading(true);
+        setError('');
+        try {
+            const params = new URLSearchParams();
+            if (filters.department) params.append('department', filters.department);
+            if (filters.course) params.append('course', filters.course);
+            if (filters.search) params.append('search', filters.search);
+            const res = await fetch('/api/students?' + params.toString());
+            const text = await res.text();
+            const data = text ? JSON.parse(text) : [];
+            if (!res.ok) throw new Error('Failed to load students');
+            setStudents(data);
+        } catch (e) {
+            console.error(e);
+            setError('Failed to load students');
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    useEffect(() => { fetchStudents(); }, []);
+    useEffect(() => { fetchStudents(); }, [filters.department, filters.course, filters.search]);
+
+    const createStudent = async (e) => {
+        e.preventDefault();
+        setLoading(true);
+        setError('');
+        try {
+            const res = await fetch('/api/students', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(newStudent)
+            });
+            const text = await res.text();
+            const data = text ? JSON.parse(text) : null;
+            if (!res.ok) {
+                const message = (data && data.message) || 'Create failed';
+                setError(message);
+                return;
+            }
+            if (data && data.data) {
+                setStudents(prev => [data.data, ...prev]);
+            }
+            setNewStudent({ name: '', student_id: '', email: '', course: '', department: '' });
+        } catch (e) {
+            console.error(e);
+            setError('Network error');
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const startEdit = (s) => {
+        setEditingId(s.id);
+        setEditValues({ ...s });
+    };
+
+    const cancelEdit = () => {
+        setEditingId(null);
+        setEditValues({});
+    };
+
+    const saveEdit = async () => {
+        setLoading(true);
+        setError('');
+        try {
+            const res = await fetch(`/api/students/${editingId}`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(editValues)
+            });
+            const text = await res.text();
+            const data = text ? JSON.parse(text) : null;
+            if (!res.ok) {
+                setError((data && data.message) || 'Update failed');
+                return;
+            }
+            const updated = data && data.data ? data.data : editValues;
+            setStudents(prev => prev.map(p => (p.id === editingId ? updated : p)));
+            cancelEdit();
+        } catch (e) {
+            console.error(e);
+            setError('Network error');
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const deleteUi = async (id) => {
+        try {
+            await fetch(`/api/students/${id}`, { method: 'DELETE' });
+        } catch (_) {}
+        setStudents(prev => prev.filter(p => p.id !== id));
+    };
+
+    return (
+        <div className="content" style={{ padding: 20 }}>
+            <div className="topbar" style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 12 }}>
+                <div className="title">STUDENTS TAB</div>
+            </div>
+
+            <section className="stats" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 12, marginBottom: 16 }}>
+                <div className="card"><div><div className="label">Total number of Students</div><div className="value">{students.length.toLocaleString()}</div></div></div>
+                <div className="card"><div><div className="label">Total number of Faculties</div><div className="value">93</div></div></div>
+                <div className="card"><div><div className="label">Total number of Department</div><div className="value">6</div></div></div>
+            </section>
+
+            <div style={{ display: 'flex', gap: 12, alignItems: 'center', marginBottom: 12 }}>
+                <input
+                    placeholder="Search name or ID"
+                    value={filters.search}
+                    onChange={(e) => setFilters({ ...filters, search: e.target.value })}
+                    style={{ flex: 1, padding: 8 }}
+                />
+                <select value={filters.department} onChange={(e) => setFilters({ ...filters, department: e.target.value })}>
+                    <option value="">Department</option>
+                    {departments.map(d => <option key={d} value={d}>{d}</option>)}
+                </select>
+                <select value={filters.course} onChange={(e) => setFilters({ ...filters, course: e.target.value })}>
+                    <option value="">Course</option>
+                    {courses.map(c => <option key={c} value={c}>{c}</option>)}
+                </select>
+            </div>
+
+            {error ? <div style={{ color: 'red', marginBottom: 10 }}>{error}</div> : null}
+
+            <div style={{ overflowX: 'auto', marginBottom: 16 }}>
+                <table style={{ width: '100%', borderCollapse: 'collapse', background: '#fff' }}>
+                    <thead>
+                        <tr style={{ textAlign: 'left', background: '#f3f4f6' }}>
+                            <th style={{ padding: 8 }}>Student ID</th>
+                            <th style={{ padding: 8 }}>Name</th>
+                            <th style={{ padding: 8 }}>Email</th>
+                            <th style={{ padding: 8 }}>Course</th>
+                            <th style={{ padding: 8 }}>Department</th>
+                            <th style={{ padding: 8 }}>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {students.map(s => (
+                            <tr key={s.id} style={{ borderTop: '1px solid #e5e7eb' }}>
+                                <td style={{ padding: 8 }}>{editingId === s.id ? (
+                                    <input value={editValues.student_id || ''} onChange={(e) => setEditValues({ ...editValues, student_id: e.target.value })} />
+                                ) : s.student_id}</td>
+                                <td style={{ padding: 8 }}>{editingId === s.id ? (
+                                    <input value={editValues.name || ''} onChange={(e) => setEditValues({ ...editValues, name: e.target.value })} />
+                                ) : s.name}</td>
+                                <td style={{ padding: 8 }}>{editingId === s.id ? (
+                                    <input value={editValues.email || ''} onChange={(e) => setEditValues({ ...editValues, email: e.target.value })} />
+                                ) : s.email}</td>
+                                <td style={{ padding: 8 }}>{editingId === s.id ? (
+                                    <input value={editValues.course || ''} onChange={(e) => setEditValues({ ...editValues, course: e.target.value })} />
+                                ) : s.course}</td>
+                                <td style={{ padding: 8 }}>{editingId === s.id ? (
+                                    <input value={editValues.department || ''} onChange={(e) => setEditValues({ ...editValues, department: e.target.value })} />
+                                ) : s.department}</td>
+                                <td style={{ padding: 8, whiteSpace: 'nowrap' }}>
+                                    {editingId === s.id ? (
+                                        <>
+                                            <button onClick={saveEdit} disabled={loading} style={{ marginRight: 6 }}>Save</button>
+                                            <button onClick={cancelEdit}>Cancel</button>
+                                        </>
+                                    ) : (
+                                        <>
+                                            <button onClick={() => startEdit(s)} style={{ marginRight: 6 }}>Edit</button>
+                                            <button onClick={() => deleteUi(s.id)}>Delete</button>
+                                        </>
+                                    )}
+                                </td>
+                            </tr>
+                        ))}
+                        {students.length === 0 && (
+                            <tr><td colSpan="6" style={{ padding: 12, textAlign: 'center' }}>{loading ? 'Loading…' : 'No students'}</td></tr>
+                        )}
+                    </tbody>
+                </table>
+            </div>
+
+            <form onSubmit={createStudent} style={{ background: '#fff', padding: 16, border: '1px solid #e5e7eb', borderRadius: 8 }}>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+                    <div>
+                        <label>Student Name</label>
+                        <input value={newStudent.name} onChange={(e) => setNewStudent({ ...newStudent, name: e.target.value })} style={{ width: '100%', padding: 8, marginTop: 6 }} required />
+                    </div>
+                    <div>
+                        <label>Student ID</label>
+                        <input value={newStudent.student_id} onChange={(e) => setNewStudent({ ...newStudent, student_id: e.target.value })} style={{ width: '100%', padding: 8, marginTop: 6 }} required />
+                    </div>
+                    <div>
+                        <label>Email</label>
+                        <input type="email" value={newStudent.email} onChange={(e) => setNewStudent({ ...newStudent, email: e.target.value })} style={{ width: '100%', padding: 8, marginTop: 6 }} required />
+                    </div>
+                    <div>
+                        <label>Course</label>
+                        <input value={newStudent.course} onChange={(e) => setNewStudent({ ...newStudent, course: e.target.value })} style={{ width: '100%', padding: 8, marginTop: 6 }} required />
+                    </div>
+                    <div>
+                        <label>Department</label>
+                        <input value={newStudent.department} onChange={(e) => setNewStudent({ ...newStudent, department: e.target.value })} style={{ width: '100%', padding: 8, marginTop: 6 }} required />
+                    </div>
+                </div>
+                <div style={{ textAlign: 'right', marginTop: 14 }}>
+                    <button type="submit" disabled={loading} style={{ padding: '8px 14px' }}>Create Student</button>
+                </div>
+            </form>
+        </div>
+    );
+}
+
+export default Student;
+
+

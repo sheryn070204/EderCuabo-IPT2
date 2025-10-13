@@ -32,7 +32,7 @@ function Signup() {
         setErrors({});
 
         try {
-            const response = await fetch('http://127.0.0.1:8000/api/signups', {
+            const response = await fetch('/api/signup', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -40,18 +40,30 @@ function Signup() {
                 body: JSON.stringify(formData)
             });
 
-            const data = await response.json();
+            // Safely parse JSON; backend might return HTML on errors (e.g., 419/500)
+            const rawText = await response.text();
+            let data = null;
+            try {
+                data = rawText ? JSON.parse(rawText) : null;
+            } catch (_) {
+                // not JSON; keep rawText
+            }
 
             if (response.ok) {
-                // Direct redirect to welcome page - no message, no delay
-                navigate('/welcome');
-            } else {
-                if (data.errors) {
-                    setErrors(data.errors);
-                } else {
-                    alert(data.message || 'Something went wrong');
-                }
+                navigate('/login');
+                return;
             }
+
+            // Handle validation errors (422)
+            if (data && data.errors) {
+                setErrors(data.errors);
+                return;
+            }
+
+            // Show detailed error for easier debugging
+            const message = (data && (data.message || data.error)) || rawText || 'Request failed';
+            alert(`Signup failed (status ${response.status}). ${message}`);
+            console.error('Signup error:', { status: response.status, body: rawText });
         } catch (error) {
             alert('Network error. Please try again.');
             console.error('Error:', error);

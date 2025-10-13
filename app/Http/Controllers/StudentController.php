@@ -1,0 +1,73 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Student;
+use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
+
+class StudentController extends Controller
+{
+    public function index(Request $request)
+    {
+        $query = Student::query();
+
+        if ($request->filled('department')) {
+            $query->where('department', $request->string('department'));
+        }
+        if ($request->filled('course')) {
+            $query->where('course', $request->string('course'));
+        }
+        if ($request->filled('search')) {
+            $search = $request->string('search');
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%$search%")
+                  ->orWhere('student_id', 'like', "%$search%");
+            });
+        }
+
+        return response()->json($query->orderBy('id', 'desc')->get());
+    }
+
+    public function store(Request $request)
+    {
+        try {
+            $data = $request->validate([
+                'student_id' => 'required|string|max:50|unique:students,student_id',
+                'name' => 'required|string|max:255',
+                'email' => 'required|email|unique:students,email',
+                'course' => 'required|string|max:255',
+                'department' => 'required|string|max:255',
+            ]);
+            $student = Student::create($data);
+            return response()->json(['message' => 'Created', 'data' => $student], 201);
+        } catch (ValidationException $e) {
+            return response()->json(['message' => 'Validation failed', 'errors' => $e->errors()], 422);
+        }
+    }
+
+    public function update(Request $request, Student $student)
+    {
+        try {
+            $data = $request->validate([
+                'student_id' => 'sometimes|string|max:50|unique:students,student_id,' . $student->id,
+                'name' => 'sometimes|string|max:255',
+                'email' => 'sometimes|email|unique:students,email,' . $student->id,
+                'course' => 'sometimes|string|max:255',
+                'department' => 'sometimes|string|max:255',
+            ]);
+            $student->update($data);
+            return response()->json(['message' => 'Updated', 'data' => $student]);
+        } catch (ValidationException $e) {
+            return response()->json(['message' => 'Validation failed', 'errors' => $e->errors()], 422);
+        }
+    }
+
+    public function destroy(Student $student)
+    {
+        // UI-only delete: do not remove from DB; just return success
+        return response()->json(['message' => 'Deleted (UI only)']);
+    }
+}
+
+

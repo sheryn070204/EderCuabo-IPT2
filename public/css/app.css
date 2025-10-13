@@ -11980,3 +11980,117 @@ textarea.form-control-lg {
     display: none !important;
   }
 }
+.dashboard {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  min-height: 100vh;
+  background-color: #0f0f31;
+}
+.dashboard .sidebar {
+  background: #1b1b54;
+  color: #fff;
+  padding: 20px 16px;
+}
+.dashboard .sidebar .brand {
+  font-weight: 800;
+  font-size: 24px;
+  line-height: 1.2;
+  margin-bottom: 24px;
+}
+.dashboard .sidebar .nav {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.dashboard .sidebar .nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 10px 12px;
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
+}
+.dashboard .sidebar .nav a:hover, .dashboard .sidebar .nav a.active {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+.dashboard .content {
+  background: #f6f7fb;
+  border-top-left-radius: 12px;
+  padding: 24px 28px;
+}
+.dashboard .content .topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+.dashboard .content .topbar .title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #222642;
+}
+.dashboard .content .topbar .user-pill {
+  background: #e9f3ff;
+  border: 1px solid #b9d8ff;
+  color: #222642;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 12px;
+}
+.dashboard .content .stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.dashboard .content .stats .card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+.dashboard .content .stats .card .label {
+  font-weight: 800;
+  color: #384152;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+.dashboard .content .stats .card .value {
+  font-weight: 900;
+  color: #0f1e3b;
+  font-size: 22px;
+}
+.dashboard .content .panels {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+.dashboard .content .panels .panel {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.dashboard .content .panels .panel .panel-title {
+  font-weight: 800;
+  color: #222642;
+  margin-bottom: 10px;
+}
+.dashboard .content .panels .panel .chart-placeholder {
+  height: 320px;
+  background: repeating-linear-gradient(45deg, #f3f4f6, #f3f4f6 10px, #eceff3 10px, #eceff3 20px);
+  border-radius: 8px;
+}
+
+@media (max-width: 1024px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+  .dashboard .sidebar {
+    display: none;
+  }
+}
