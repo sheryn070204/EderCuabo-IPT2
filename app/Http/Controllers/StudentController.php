@@ -10,23 +10,35 @@ class StudentController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Student::query();
+        try {
+            $query = Student::query();
 
-        if ($request->filled('department')) {
-            $query->where('department', $request->string('department'));
-        }
-        if ($request->filled('course')) {
-            $query->where('course', $request->string('course'));
-        }
-        if ($request->filled('search')) {
-            $search = $request->string('search');
-            $query->where(function ($q) use ($search) {
-                $q->where('name', 'like', "%$search%")
-                  ->orWhere('student_id', 'like', "%$search%");
-            });
-        }
+            if ($request->filled('department')) {
+                $deptFilter = $request->string('department');
+                \Log::info('Department filter:', ['filter' => $deptFilter]);
+                $query->where('department', $deptFilter);
+            }
+            if ($request->filled('course')) {
+                $courseFilter = $request->string('course');
+                \Log::info('Course filter:', ['filter' => $courseFilter]);
+                $query->where('course', $courseFilter);
+            }
+            if ($request->filled('search')) {
+                $search = $request->string('search');
+                $query->where(function ($q) use ($search) {
+                    $q->where('name', 'like', "%$search%")
+                      ->orWhere('student_id', 'like', "%$search%");
+                });
+            }
 
-        return response()->json($query->orderBy('id', 'desc')->get());
+            $results = $query->orderBy('id', 'desc')->get();
+            \Log::info('Student query results:', ['count' => $results->count()]);
+            
+            return response()->json($results);
+        } catch (\Exception $e) {
+            \Log::error('Student index error:', ['error' => $e->getMessage()]);
+            return response()->json(['error' => $e->getMessage()], 500);
+        }
     }
 
     public function store(Request $request)

@@ -1,12 +1,36 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 function Welcome() {
+    const [stats, setStats] = useState({ students: 0, departments: 0, faculties: 0, students_by_department: {} });
+    const [loading, setLoading] = useState(true);
+
     const user = (() => {
         try { return JSON.parse(localStorage.getItem('currentUser')) || null; } catch (_) { return null; }
     })();
 
     const displayName = user ? `${user.first_name} ${user.last_name}` : 'Guest';
+
+    const fetchStats = async () => {
+        try {
+            const response = await fetch('/api/dashboard-stats');
+            const data = await response.json();
+            if (response.ok) {
+                setStats(data);
+            }
+        } catch (error) {
+            console.error('Failed to fetch stats:', error);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    useEffect(() => {
+        fetchStats();
+    }, []);
+
+    const maxStudents = Math.max(...Object.values(stats.students_by_department), 1);
+    const departments = Object.entries(stats.students_by_department);
 
     return (
         <div className="dashboard">
@@ -17,7 +41,7 @@ function Welcome() {
                     <Link to="/student">Student</Link>
                     <a href="#">Faculty</a>
                     <a href="#">Archive</a>
-                    <a href="#">System Settings</a>
+                    <Link to="/system-settings">System Settings</Link>
                     <a href="#">Profile Settings</a>
                 </nav>
             </aside>
@@ -32,19 +56,19 @@ function Welcome() {
                     <div className="card">
                         <div>
                             <div className="label">Total number of Students</div>
-                            <div className="value">2,050</div>
+                            <div className="value">{loading ? '...' : stats.students.toLocaleString()}</div>
                         </div>
                     </div>
                     <div className="card">
                         <div>
                             <div className="label">Total number of Faculties</div>
-                            <div className="value">93</div>
+                            <div className="value">{loading ? '...' : stats.faculties.toLocaleString()}</div>
                         </div>
                     </div>
                     <div className="card">
                         <div>
                             <div className="label">Total number of Department</div>
-                            <div className="value">6</div>
+                            <div className="value">{loading ? '...' : stats.departments.toLocaleString()}</div>
                         </div>
                     </div>
                 </section>
@@ -52,11 +76,44 @@ function Welcome() {
                 <section className="panels">
                     <div className="panel">
                         <div className="panel-title">Total Number of Students per Department</div>
-                        <div className="chart-placeholder" />
+                        <div style={{ padding: '20px', height: '280px', display: 'flex', alignItems: 'end', gap: '12px' }}>
+                            {departments.length > 0 ? departments.map(([dept, count]) => (
+                                <div key={dept} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', flex: 1 }}>
+                                    <div 
+                                        style={{ 
+                                            background: '#007bff', 
+                                            height: `${(count / maxStudents) * 200}px`,
+                                            width: '100%',
+                                            minHeight: count > 0 ? '20px' : '0px',
+                                            borderRadius: '4px 4px 0 0',
+                                            marginBottom: '8px'
+                                        }}
+                                    />
+                                    <div style={{ fontSize: '12px', fontWeight: 'bold', textAlign: 'center' }}>
+                                        {count}
+                                    </div>
+                                    <div style={{ fontSize: '10px', textAlign: 'center', color: '#666' }}>
+                                        {dept.length > 15 ? dept.substring(0, 15) + '...' : dept}
+                                    </div>
+                                </div>
+                            )) : (
+                                <div style={{ textAlign: 'center', color: '#666', width: '100%', padding: '40px' }}>
+                                    No students found. Add students to see the chart.
+                                </div>
+                            )}
+                        </div>
                     </div>
                     <div className="panel">
                         <div className="panel-title">Total Number of Faculty per Department</div>
-                        <div className="chart-placeholder" />
+                        <div style={{ 
+                            height: '280px', 
+                            display: 'flex', 
+                            alignItems: 'center', 
+                            justifyContent: 'center',
+                            color: '#666'
+                        }}>
+                            Faculty data coming soon...
+                        </div>
                     </div>
                 </section>
             </main>

@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\SignupController;
 use App\Http\Controllers\StudentController;
+use App\Http\Controllers\DepartmentCourseController;
 
 
 
@@ -24,4 +25,12 @@ Route::get('test', function () {
 Route::apiResource('users', UserController::class);
 Route::apiResource('signup', SignupController::class);
 Route::post('login', [SignupController::class, 'login']);
+Route::get('dashboard-stats', [SignupController::class, 'dashboardStats']);
 Route::apiResource('students', StudentController::class)->only(['index','store','update','destroy']);
+// Departments & Courses
+Route::get('departments', [DepartmentCourseController::class, 'departments']);
+Route::post('departments', [DepartmentCourseController::class, 'createDepartment']);
+Route::patch('departments/{department}', [DepartmentCourseController::class, 'updateDepartment']);
+Route::get('courses', [DepartmentCourseController::class, 'courses']);
+Route::post('courses', [DepartmentCourseController::class, 'createCourse']);
+Route::patch('courses/{course}', [DepartmentCourseController::class, 'updateCourse']);

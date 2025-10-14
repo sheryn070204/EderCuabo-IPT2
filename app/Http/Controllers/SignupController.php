@@ -151,6 +151,34 @@ class SignupController extends Controller
             ], 500);
         }
     }
+
+    // GET - Dashboard statistics
+    public function dashboardStats()
+    {
+        try {
+            $studentCount = \App\Models\Student::count();
+            $departmentCount = \App\Models\Department::count();
+            $facultyCount = 0; // Placeholder - add faculty model later
+            
+            // Students per department for bar chart
+            $studentsByDept = \App\Models\Student::selectRaw('department, COUNT(*) as count')
+                ->groupBy('department')
+                ->get()
+                ->pluck('count', 'department');
+
+            return response()->json([
+                'students' => $studentCount,
+                'departments' => $departmentCount,
+                'faculties' => $facultyCount,
+                'students_by_department' => $studentsByDept
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'message' => 'Error occurred',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
 }
 
 

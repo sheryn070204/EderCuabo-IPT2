@@ -6,6 +6,8 @@ function Student() {
     const [error, setError] = useState('');
 
     const [filters, setFilters] = useState({ department: '', course: '', search: '' });
+    const [deptList, setDeptList] = useState([]);
+    const [courseList, setCourseList] = useState([]);
 
     const [newStudent, setNewStudent] = useState({
         name: '',
@@ -18,15 +20,25 @@ function Student() {
     const [editingId, setEditingId] = useState(null);
     const [editValues, setEditValues] = useState({});
 
-    const departments = useMemo(() => {
-        const s = new Set(students.map(x => x.department).filter(Boolean));
-        return Array.from(s);
-    }, [students]);
+    useEffect(() => {
+        (async () => {
+            try {
+                const d = await fetch('/api/departments').then(r => r.json());
+                setDeptList(d);
+            } catch (_) {}
+        })();
+    }, []);
 
-    const courses = useMemo(() => {
-        const s = new Set(students.map(x => x.course).filter(Boolean));
-        return Array.from(s);
-    }, [students]);
+    useEffect(() => {
+        (async () => {
+            try {
+                const params = new URLSearchParams();
+                if (filters.department) params.append('department_id', filters.department);
+                const c = await fetch('/api/courses?' + params.toString()).then(r => r.json());
+                setCourseList(c);
+            } catch (_) {}
+        })();
+    }, [filters.department]);
 
     const fetchStudents = async () => {
         setLoading(true);
@@ -39,11 +51,15 @@ function Student() {
             const res = await fetch('/api/students?' + params.toString());
             const text = await res.text();
             const data = text ? JSON.parse(text) : [];
-            if (!res.ok) throw new Error('Failed to load students');
+            if (!res.ok) {
+                console.error('API Error:', res.status, text);
+                setError(`Failed to load students: ${res.status}`);
+                return;
+            }
             setStudents(data);
         } catch (e) {
-            console.error(e);
-            setError('Failed to load students');
+            console.error('Fetch Error:', e);
+            setError('Network error loading students');
         } finally {
             setLoading(false);
         }
@@ -143,13 +159,13 @@ function Student() {
                     onChange={(e) => setFilters({ ...filters, search: e.target.value })}
                     style={{ flex: 1, padding: 8 }}
                 />
-                <select value={filters.department} onChange={(e) => setFilters({ ...filters, department: e.target.value })}>
+                <select value={filters.department} onChange={(e) => setFilters({ ...filters, department: e.target.value, course: '' })}>
                     <option value="">Department</option>
-                    {departments.map(d => <option key={d} value={d}>{d}</option>)}
+                    {deptList.map(d => <option key={d.id} value={d.name}>{d.name}</option>)}
                 </select>
                 <select value={filters.course} onChange={(e) => setFilters({ ...filters, course: e.target.value })}>
                     <option value="">Course</option>
-                    {courses.map(c => <option key={c} value={c}>{c}</option>)}
+                    {courseList.map(c => <option key={c.id} value={c.name}>{c.name}</option>)}
                 </select>
             </div>
 
@@ -222,12 +238,18 @@ function Student() {
                         <input type="email" value={newStudent.email} onChange={(e) => setNewStudent({ ...newStudent, email: e.target.value })} style={{ width: '100%', padding: 8, marginTop: 6 }} required />
                     </div>
                     <div>
-                        <label>Course</label>
-                        <input value={newStudent.course} onChange={(e) => setNewStudent({ ...newStudent, course: e.target.value })} style={{ width: '100%', padding: 8, marginTop: 6 }} required />
+                        <label>Department</label>
+                        <select value={newStudent.department} onChange={(e) => setNewStudent({ ...newStudent, department: e.target.value, course: '' })} style={{ width: '100%', padding: 8, marginTop: 6 }} required>
+                            <option value="">Select department</option>
+                            {deptList.map(d => <option key={d.id} value={String(d.name)}>{d.name}</option>)}
+                        </select>
                     </div>
                     <div>
-                        <label>Department</label>
-                        <input value={newStudent.department} onChange={(e) => setNewStudent({ ...newStudent, department: e.target.value })} style={{ width: '100%', padding: 8, marginTop: 6 }} required />
+                        <label>Course</label>
+                        <select value={newStudent.course} onChange={(e) => setNewStudent({ ...newStudent, course: e.target.value })} style={{ width: '100%', padding: 8, marginTop: 6 }} required>
+                            <option value="">Select course</option>
+                            {courseList.map(c => <option key={c.id} value={c.name}>{c.name}</option>)}
+                        </select>
                     </div>
                 </div>
                 <div style={{ textAlign: 'right', marginTop: 14 }}>
