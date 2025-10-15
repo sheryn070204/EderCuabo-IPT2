@@ -40,7 +40,7 @@ class DepartmentCourseController extends Controller
     {
         $query = Course::with('department')->orderBy('name');
         if ($request->filled('department_id')) {
-            $query->where('department_id', $request->integer('department_id'));
+            $query->where('department_id', (int)$request->input('department_id'));
         }
         return response()->json($query->get());
     }
@@ -53,6 +53,7 @@ class DepartmentCourseController extends Controller
                 'name' => 'required|string|max:255',
             ]);
             $course = Course::create($data);
+            $course->load('department');
             return response()->json(['message' => 'Created', 'data' => $course], 201);
         } catch (ValidationException $e) {
             return response()->json(['message' => 'Validation failed', 'errors' => $e->errors()], 422);
@@ -67,11 +68,10 @@ class DepartmentCourseController extends Controller
                 'name' => 'required|string|max:255',
             ]);
             $course->update($data);
+            $course->load('department');
             return response()->json(['message' => 'Updated', 'data' => $course]);
         } catch (ValidationException $e) {
             return response()->json(['message' => 'Validation failed', 'errors' => $e->errors()], 422);
         }
     }
 }
-
-

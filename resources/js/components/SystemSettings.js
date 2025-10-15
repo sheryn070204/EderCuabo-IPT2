@@ -17,6 +17,7 @@ function SystemSettings() {
         const data = await res.json();
         setDepartments(data);
     };
+    
     const loadCourses = async (deptId = '') => {
         const qs = deptId ? `?department_id=${deptId}` : '';
         const res = await fetch('/api/courses' + qs);
@@ -29,29 +30,50 @@ function SystemSettings() {
 
     const addDepartment = async () => {
         if (!newDept.trim()) return;
-        setLoading(true); setError('');
+        setLoading(true);
+        setError('');
         try {
-            const res = await fetch('/api/departments', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: newDept.trim() }) });
-            const data = await res.json();
-            if (!res.ok) throw new Error(data.message || 'Failed');
+            const res = await fetch('/api/departments', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name: newDept.trim() })
+            });
+            
+            const text = await res.text();
+            const data = text ? JSON.parse(text) : null;
+            
+            if (!res.ok) throw new Error((data && data.message) || 'Failed to add department');
+            
             setNewDept('');
             await loadDepartments();
-        } catch (e) { setError(e.message); } finally { setLoading(false); }
+        } catch (e) {
+            setError(e.message);
+        } finally {
+            setLoading(false);
+        }
     };
 
     const updateDepartment = async (id, name) => {
         setLoading(true);
+        setError('');
         try {
-            const res = await fetch(`/api/departments/${id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name }) });
-            if (res.ok) {
-                await loadDepartments();
-                setEditingDept(null);
-            } else {
-                const data = await res.json();
-                setError(data.message || 'Update failed');
+            const res = await fetch(`/api/departments/${id}`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name })
+            });
+            
+            const text = await res.text();
+            const data = text ? JSON.parse(text) : null;
+            
+            if (!res.ok) {
+                throw new Error((data && data.message) || 'Update failed');
             }
+            
+            await loadDepartments();
+            setEditingDept(null);
         } catch (e) {
-            setError('Network error');
+            setError(e.message);
         } finally {
             setLoading(false);
         }
@@ -59,29 +81,56 @@ function SystemSettings() {
 
     const addCourse = async () => {
         if (!newCourse.trim() || !selectedDeptId) return;
-        setLoading(true); setError('');
+        setLoading(true);
+        setError('');
         try {
-            const res = await fetch('/api/courses', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ department_id: Number(selectedDeptId), name: newCourse.trim() }) });
-            const data = await res.json();
-            if (!res.ok) throw new Error(data.message || 'Failed');
+            const res = await fetch('/api/courses', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    department_id: Number(selectedDeptId),
+                    name: newCourse.trim()
+                })
+            });
+            
+            // FIX: Handle response safely
+            const text = await res.text();
+            const data = text ? JSON.parse(text) : null;
+            
+            if (!res.ok) {
+                throw new Error((data && data.message) || 'Failed to add course');
+            }
+            
             setNewCourse('');
             await loadCourses(selectedDeptId);
-        } catch (e) { setError(e.message); } finally { setLoading(false); }
+        } catch (e) {
+            setError(e.message);
+        } finally {
+            setLoading(false);
+        }
     };
 
     const updateCourse = async (id, name) => {
         setLoading(true);
+        setError('');
         try {
-            const res = await fetch(`/api/courses/${id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name }) });
-            if (res.ok) {
-                await loadCourses(selectedDeptId);
-                setEditingCourse(null);
-            } else {
-                const data = await res.json();
-                setError(data.message || 'Update failed');
+            const res = await fetch(`/api/courses/${id}`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name })
+            });
+            
+            const text = await res.text();
+            const data = text ? JSON.parse(text) : null;
+            
+            if (!res.ok) {
+                throw new Error((data && data.message) || 'Update failed');
             }
+            
+            await loadCourses(selectedDeptId);
+            setEditingCourse(null);
         } catch (e) {
-            setError('Network error');
+            setError(e.message);
         } finally {
             setLoading(false);
         }
@@ -102,7 +151,12 @@ function SystemSettings() {
                     <button onClick={addDepartment} disabled={loading}>Add Department</button>
                 </div>
                 <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-                    <thead><tr style={{ background: '#f3f4f6' }}><th style={{ textAlign: 'left', padding: 8 }}>Department Name</th><th style={{ padding: 8 }}>Action</th></tr></thead>
+                    <thead>
+                        <tr style={{ background: '#f3f4f6' }}>
+                            <th style={{ textAlign: 'left', padding: 8 }}>Department Name</th>
+                            <th style={{ padding: 8 }}>Action</th>
+                        </tr>
+                    </thead>
                     <tbody>
                         {departments.map(d => (
                             <tr key={d.id} style={{ borderTop: '1px solid #e5e7eb' }}>
@@ -144,7 +198,13 @@ function SystemSettings() {
                     <button onClick={addCourse} disabled={loading || !selectedDeptId}>Add Course</button>
                 </div>
                 <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-                    <thead><tr style={{ background: '#f3f4f6' }}><th style={{ textAlign: 'left', padding: 8 }}>Course Name</th><th style={{ textAlign: 'left', padding: 8 }}>Department</th><th style={{ padding: 8 }}>Action</th></tr></thead>
+                    <thead>
+                        <tr style={{ background: '#f3f4f6' }}>
+                            <th style={{ textAlign: 'left', padding: 8 }}>Course Name</th>
+                            <th style={{ textAlign: 'left', padding: 8 }}>Department</th>
+                            <th style={{ padding: 8 }}>Action</th>
+                        </tr>
+                    </thead>
                     <tbody>
                         {courses.map(c => (
                             <tr key={c.id} style={{ borderTop: '1px solid #e5e7eb' }}>
@@ -180,5 +240,3 @@ function SystemSettings() {
 }
 
 export default SystemSettings;
-
-

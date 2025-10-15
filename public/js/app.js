@@ -72811,7 +72811,9 @@ function Student() {
               _context3.n = 4;
               break;
             }
-            throw new Error('Failed to load students');
+            console.error('API Error:', res.status, text);
+            setError("Failed to load students: ".concat(res.status));
+            return _context3.a(2);
           case 4:
             setStudents(data);
             _context3.n = 6;
@@ -72819,8 +72821,8 @@ function Student() {
           case 5:
             _context3.p = 5;
             _t3 = _context3.v;
-            console.error(_t3);
-            setError('Failed to load students');
+            console.error('Fetch Error:', _t3);
+            setError('Network error loading students');
           case 6:
             _context3.p = 6;
             setLoading(false);
@@ -73558,7 +73560,7 @@ function SystemSettings() {
   }, [selectedDeptId]);
   var addDepartment = /*#__PURE__*/function () {
     var _ref3 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee3() {
-      var res, data, _t;
+      var res, text, data, _t;
       return _regenerator().w(function (_context3) {
         while (1) switch (_context3.p = _context3.n) {
           case 0:
@@ -73584,14 +73586,15 @@ function SystemSettings() {
           case 3:
             res = _context3.v;
             _context3.n = 4;
-            return res.json();
+            return res.text();
           case 4:
-            data = _context3.v;
+            text = _context3.v;
+            data = text ? JSON.parse(text) : null;
             if (res.ok) {
               _context3.n = 5;
               break;
             }
-            throw new Error(data.message || 'Failed');
+            throw new Error(data && data.message || 'Failed to add department');
           case 5:
             setNewDept('');
             _context3.n = 6;
@@ -73618,11 +73621,12 @@ function SystemSettings() {
   }();
   var updateDepartment = /*#__PURE__*/function () {
     var _ref4 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee4(id, name) {
-      var res, data, _t2;
+      var res, text, data, _t2;
       return _regenerator().w(function (_context4) {
         while (1) switch (_context4.p = _context4.n) {
           case 0:
             setLoading(true);
+            setError('');
             _context4.p = 1;
             _context4.n = 2;
             return fetch("/api/departments/".concat(id), {
@@ -73636,37 +73640,35 @@ function SystemSettings() {
             });
           case 2:
             res = _context4.v;
-            if (!res.ok) {
+            _context4.n = 3;
+            return res.text();
+          case 3:
+            text = _context4.v;
+            data = text ? JSON.parse(text) : null;
+            if (res.ok) {
               _context4.n = 4;
               break;
             }
-            _context4.n = 3;
-            return loadDepartments();
-          case 3:
-            setEditingDept(null);
-            _context4.n = 6;
-            break;
+            throw new Error(data && data.message || 'Update failed');
           case 4:
             _context4.n = 5;
-            return res.json();
+            return loadDepartments();
           case 5:
-            data = _context4.v;
-            setError(data.message || 'Update failed');
-          case 6:
-            _context4.n = 8;
+            setEditingDept(null);
+            _context4.n = 7;
             break;
+          case 6:
+            _context4.p = 6;
+            _t2 = _context4.v;
+            setError(_t2.message);
           case 7:
             _context4.p = 7;
-            _t2 = _context4.v;
-            setError('Network error');
-          case 8:
-            _context4.p = 8;
             setLoading(false);
-            return _context4.f(8);
-          case 9:
+            return _context4.f(7);
+          case 8:
             return _context4.a(2);
         }
-      }, _callee4, null, [[1, 7, 8, 9]]);
+      }, _callee4, null, [[1, 6, 7, 8]]);
     }));
     return function updateDepartment(_x, _x2) {
       return _ref4.apply(this, arguments);
@@ -73674,7 +73676,7 @@ function SystemSettings() {
   }();
   var addCourse = /*#__PURE__*/function () {
     var _ref5 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee5() {
-      var res, data, _t3;
+      var res, text, data, _t3;
       return _regenerator().w(function (_context5) {
         while (1) switch (_context5.p = _context5.n) {
           case 0:
@@ -73701,14 +73703,15 @@ function SystemSettings() {
           case 3:
             res = _context5.v;
             _context5.n = 4;
-            return res.json();
+            return res.text();
           case 4:
-            data = _context5.v;
+            text = _context5.v;
+            data = text ? JSON.parse(text) : null;
             if (res.ok) {
               _context5.n = 5;
               break;
             }
-            throw new Error(data.message || 'Failed');
+            throw new Error(data && data.message || 'Failed to add course');
           case 5:
             setNewCourse('');
             _context5.n = 6;
@@ -73735,11 +73738,12 @@ function SystemSettings() {
   }();
   var updateCourse = /*#__PURE__*/function () {
     var _ref6 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee6(id, name) {
-      var res, data, _t4;
+      var res, text, data, _t4;
       return _regenerator().w(function (_context6) {
         while (1) switch (_context6.p = _context6.n) {
           case 0:
             setLoading(true);
+            setError('');
             _context6.p = 1;
             _context6.n = 2;
             return fetch("/api/courses/".concat(id), {
@@ -73753,37 +73757,35 @@ function SystemSettings() {
             });
           case 2:
             res = _context6.v;
-            if (!res.ok) {
+            _context6.n = 3;
+            return res.text();
+          case 3:
+            text = _context6.v;
+            data = text ? JSON.parse(text) : null;
+            if (res.ok) {
               _context6.n = 4;
               break;
             }
-            _context6.n = 3;
-            return loadCourses(selectedDeptId);
-          case 3:
-            setEditingCourse(null);
-            _context6.n = 6;
-            break;
+            throw new Error(data && data.message || 'Update failed');
           case 4:
             _context6.n = 5;
-            return res.json();
+            return loadCourses(selectedDeptId);
           case 5:
-            data = _context6.v;
-            setError(data.message || 'Update failed');
-          case 6:
-            _context6.n = 8;
+            setEditingCourse(null);
+            _context6.n = 7;
             break;
+          case 6:
+            _context6.p = 6;
+            _t4 = _context6.v;
+            setError(_t4.message);
           case 7:
             _context6.p = 7;
-            _t4 = _context6.v;
-            setError('Network error');
-          case 8:
-            _context6.p = 8;
             setLoading(false);
-            return _context6.f(8);
-          case 9:
+            return _context6.f(7);
+          case 8:
             return _context6.a(2);
         }
-      }, _callee6, null, [[1, 7, 8, 9]]);
+      }, _callee6, null, [[1, 6, 7, 8]]);
     }));
     return function updateCourse(_x3, _x4) {
       return _ref6.apply(this, arguments);
