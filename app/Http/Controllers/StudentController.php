@@ -14,17 +14,17 @@ class StudentController extends Controller
             $query = Student::query();
 
             if ($request->filled('department')) {
-                $deptFilter = $request->string('department');
+                $deptFilter = $request->input('department');
                 \Log::info('Department filter:', ['filter' => $deptFilter]);
                 $query->where('department', $deptFilter);
             }
             if ($request->filled('course')) {
-                $courseFilter = $request->string('course');
+                $courseFilter = $request->input('course');
                 \Log::info('Course filter:', ['filter' => $courseFilter]);
                 $query->where('course', $courseFilter);
             }
             if ($request->filled('search')) {
-                $search = $request->string('search');
+                $search = $request->input('search');
                 $query->where(function ($q) use ($search) {
                     $q->where('name', 'like', "%$search%")
                       ->orWhere('student_id', 'like', "%$search%");
@@ -48,6 +48,8 @@ class StudentController extends Controller
                 'student_id' => 'required|string|max:50|unique:students,student_id',
                 'name' => 'required|string|max:255',
                 'email' => 'required|email|unique:students,email',
+                'phone' => 'required|string|max:20',
+                'gender' => 'required|in:Male,Female',
                 'course' => 'required|string|max:255',
                 'department' => 'required|string|max:255',
             ]);
@@ -65,6 +67,8 @@ class StudentController extends Controller
                 'student_id' => 'sometimes|string|max:50|unique:students,student_id,' . $student->id,
                 'name' => 'sometimes|string|max:255',
                 'email' => 'sometimes|email|unique:students,email,' . $student->id,
+                'phone' => 'sometimes|string|max:20',
+                'gender' => 'sometimes|in:Male,Female',
                 'course' => 'sometimes|string|max:255',
                 'department' => 'sometimes|string|max:255',
             ]);
@@ -81,5 +85,3 @@ class StudentController extends Controller
         return response()->json(['message' => 'Deleted (UI only)']);
     }
 }
-
-

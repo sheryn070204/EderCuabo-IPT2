@@ -72719,6 +72719,8 @@ function Student() {
       name: '',
       student_id: '',
       email: '',
+      phone: '',
+      gender: '',
       course: '',
       department: ''
     }),
@@ -72884,6 +72886,8 @@ function Student() {
               name: '',
               student_id: '',
               email: '',
+              phone: '',
+              gender: '',
               course: '',
               department: ''
             });
@@ -73158,6 +73162,16 @@ function Student() {
               style: {
                 padding: 8
               },
+              children: "Phone"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("th", {
+              style: {
+                padding: 8
+              },
+              children: "Gender"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("th", {
+              style: {
+                padding: 8
+              },
               children: "Course"
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("th", {
               style: {
@@ -73187,6 +73201,10 @@ function Student() {
                     return setEditValues(_objectSpread(_objectSpread({}, editValues), {}, {
                       student_id: e.target.value
                     }));
+                  },
+                  style: {
+                    width: '100%',
+                    padding: 4
                   }
                 }) : s.student_id
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("td", {
@@ -73199,6 +73217,10 @@ function Student() {
                     return setEditValues(_objectSpread(_objectSpread({}, editValues), {}, {
                       name: e.target.value
                     }));
+                  },
+                  style: {
+                    width: '100%',
+                    padding: 4
                   }
                 }) : s.name
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("td", {
@@ -73211,8 +73233,54 @@ function Student() {
                     return setEditValues(_objectSpread(_objectSpread({}, editValues), {}, {
                       email: e.target.value
                     }));
+                  },
+                  style: {
+                    width: '100%',
+                    padding: 4
                   }
                 }) : s.email
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("td", {
+                style: {
+                  padding: 8
+                },
+                children: editingId === s.id ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("input", {
+                  value: editValues.phone || '',
+                  onChange: function onChange(e) {
+                    return setEditValues(_objectSpread(_objectSpread({}, editValues), {}, {
+                      phone: e.target.value
+                    }));
+                  },
+                  style: {
+                    width: '100%',
+                    padding: 4
+                  }
+                }) : s.phone
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("td", {
+                style: {
+                  padding: 8
+                },
+                children: editingId === s.id ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("select", {
+                  value: editValues.gender || '',
+                  onChange: function onChange(e) {
+                    return setEditValues(_objectSpread(_objectSpread({}, editValues), {}, {
+                      gender: e.target.value
+                    }));
+                  },
+                  style: {
+                    width: '100%',
+                    padding: 4
+                  },
+                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("option", {
+                    value: "",
+                    children: "Select"
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("option", {
+                    value: "Male",
+                    children: "Male"
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("option", {
+                    value: "Female",
+                    children: "Female"
+                  })]
+                }) : s.gender
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("td", {
                 style: {
                   padding: 8
@@ -73223,6 +73291,10 @@ function Student() {
                     return setEditValues(_objectSpread(_objectSpread({}, editValues), {}, {
                       course: e.target.value
                     }));
+                  },
+                  style: {
+                    width: '100%',
+                    padding: 4
                   }
                 }) : s.course
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("td", {
@@ -73235,6 +73307,10 @@ function Student() {
                     return setEditValues(_objectSpread(_objectSpread({}, editValues), {}, {
                       department: e.target.value
                     }));
+                  },
+                  style: {
+                    width: '100%',
+                    padding: 4
                   }
                 }) : s.department
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("td", {
@@ -73274,7 +73350,7 @@ function Student() {
             }, s.id);
           }), students.length === 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("tr", {
             children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("td", {
-              colSpan: "6",
+              colSpan: "8",
               style: {
                 padding: 12,
                 textAlign: 'center'
@@ -73284,15 +73360,19 @@ function Student() {
           })]
         })]
       })
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("form", {
-      onSubmit: createStudent,
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
       style: {
         background: '#fff',
         padding: 16,
         border: '1px solid #e5e7eb',
         borderRadius: 8
       },
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("h3", {
+        style: {
+          marginBottom: 16
+        },
+        children: "Add New Student"
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
         style: {
           display: 'grid',
           gridTemplateColumns: '1fr 1fr',
@@ -73300,6 +73380,11 @@ function Student() {
         },
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("label", {
+            style: {
+              display: 'block',
+              marginBottom: 4,
+              fontWeight: 500
+            },
             children: "Student Name"
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("input", {
             value: newStudent.name,
@@ -73311,12 +73396,18 @@ function Student() {
             style: {
               width: '100%',
               padding: 8,
-              marginTop: 6
+              border: '1px solid #d1d5db',
+              borderRadius: 4
             },
             required: true
           })]
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("label", {
+            style: {
+              display: 'block',
+              marginBottom: 4,
+              fontWeight: 500
+            },
             children: "Student ID"
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("input", {
             value: newStudent.student_id,
@@ -73328,12 +73419,18 @@ function Student() {
             style: {
               width: '100%',
               padding: 8,
-              marginTop: 6
+              border: '1px solid #d1d5db',
+              borderRadius: 4
             },
             required: true
           })]
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("label", {
+            style: {
+              display: 'block',
+              marginBottom: 4,
+              fontWeight: 500
+            },
             children: "Email"
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("input", {
             type: "email",
@@ -73346,12 +73443,75 @@ function Student() {
             style: {
               width: '100%',
               padding: 8,
-              marginTop: 6
+              border: '1px solid #d1d5db',
+              borderRadius: 4
             },
             required: true
           })]
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("label", {
+            style: {
+              display: 'block',
+              marginBottom: 4,
+              fontWeight: 500
+            },
+            children: "Phone Number"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("input", {
+            type: "tel",
+            value: newStudent.phone,
+            onChange: function onChange(e) {
+              return setNewStudent(_objectSpread(_objectSpread({}, newStudent), {}, {
+                phone: e.target.value
+              }));
+            },
+            style: {
+              width: '100%',
+              padding: 8,
+              border: '1px solid #d1d5db',
+              borderRadius: 4
+            },
+            required: true
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("label", {
+            style: {
+              display: 'block',
+              marginBottom: 4,
+              fontWeight: 500
+            },
+            children: "Gender"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("select", {
+            value: newStudent.gender,
+            onChange: function onChange(e) {
+              return setNewStudent(_objectSpread(_objectSpread({}, newStudent), {}, {
+                gender: e.target.value
+              }));
+            },
+            style: {
+              width: '100%',
+              padding: 8,
+              border: '1px solid #d1d5db',
+              borderRadius: 4
+            },
+            required: true,
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("option", {
+              value: "",
+              children: "Select gender"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("option", {
+              value: "Male",
+              children: "Male"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("option", {
+              value: "Female",
+              children: "Female"
+            })]
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("label", {
+            style: {
+              display: 'block',
+              marginBottom: 4,
+              fontWeight: 500
+            },
             children: "Department"
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("select", {
             value: newStudent.department,
@@ -73364,7 +73524,8 @@ function Student() {
             style: {
               width: '100%',
               padding: 8,
-              marginTop: 6
+              border: '1px solid #d1d5db',
+              borderRadius: 4
             },
             required: true,
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("option", {
@@ -73379,6 +73540,11 @@ function Student() {
           })]
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("label", {
+            style: {
+              display: 'block',
+              marginBottom: 4,
+              fontWeight: 500
+            },
             children: "Course"
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("select", {
             value: newStudent.course,
@@ -73390,7 +73556,8 @@ function Student() {
             style: {
               width: '100%',
               padding: 8,
-              marginTop: 6
+              border: '1px solid #d1d5db',
+              borderRadius: 4
             },
             required: true,
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("option", {
@@ -73407,15 +73574,21 @@ function Student() {
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
         style: {
           textAlign: 'right',
-          marginTop: 14
+          marginTop: 16
         },
         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("button", {
-          type: "submit",
+          onClick: createStudent,
           disabled: loading,
           style: {
-            padding: '8px 14px'
+            padding: '10px 20px',
+            background: '#3b82f6',
+            color: 'white',
+            border: 'none',
+            borderRadius: 4,
+            cursor: 'pointer',
+            fontWeight: 500
           },
-          children: "Create Student"
+          children: loading ? 'Creating...' : 'Create Student'
         })
       })]
     })]
@@ -74742,7 +74915,7 @@ function Welcome() {
       className: "sidebar",
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
         className: "brand",
-        children: ["URIOS", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("br", {}), "UNIVERSITY"]
+        children: ["CONNETICUT", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("br", {}), "UNIVERSITY"]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("nav", {
         className: "nav",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {

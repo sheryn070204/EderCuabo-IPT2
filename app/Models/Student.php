@@ -15,6 +15,8 @@ class Student extends Model
         'email',
         'course',
         'department',
+        'gender',
+        'phone',
     ];
 }
 

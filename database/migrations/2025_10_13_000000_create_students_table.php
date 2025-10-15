@@ -14,6 +14,8 @@ return new class extends Migration {
             $table->string('email')->unique();
             $table->string('course');
             $table->string('department');
+            $table->string('gender');
+            $table->string('phone')->nullable();
             $table->timestamps();
         });
     }

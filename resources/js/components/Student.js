@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 function Student() {
     const [students, setStudents] = useState([]);
@@ -13,6 +13,8 @@ function Student() {
         name: '',
         student_id: '',
         email: '',
+        phone: '',
+        gender: '',
         course: '',
         department: ''
     });
@@ -88,7 +90,7 @@ function Student() {
             if (data && data.data) {
                 setStudents(prev => [data.data, ...prev]);
             }
-            setNewStudent({ name: '', student_id: '', email: '', course: '', department: '' });
+            setNewStudent({ name: '', student_id: '', email: '', phone: '', gender: '', course: '', department: '' });
         } catch (e) {
             console.error(e);
             setError('Network error');
@@ -178,6 +180,8 @@ function Student() {
                             <th style={{ padding: 8 }}>Student ID</th>
                             <th style={{ padding: 8 }}>Name</th>
                             <th style={{ padding: 8 }}>Email</th>
+                            <th style={{ padding: 8 }}>Phone</th>
+                            <th style={{ padding: 8 }}>Gender</th>
                             <th style={{ padding: 8 }}>Course</th>
                             <th style={{ padding: 8 }}>Department</th>
                             <th style={{ padding: 8 }}>Action</th>
@@ -187,19 +191,29 @@ function Student() {
                         {students.map(s => (
                             <tr key={s.id} style={{ borderTop: '1px solid #e5e7eb' }}>
                                 <td style={{ padding: 8 }}>{editingId === s.id ? (
-                                    <input value={editValues.student_id || ''} onChange={(e) => setEditValues({ ...editValues, student_id: e.target.value })} />
+                                    <input value={editValues.student_id || ''} onChange={(e) => setEditValues({ ...editValues, student_id: e.target.value })} style={{ width: '100%', padding: 4 }} />
                                 ) : s.student_id}</td>
                                 <td style={{ padding: 8 }}>{editingId === s.id ? (
-                                    <input value={editValues.name || ''} onChange={(e) => setEditValues({ ...editValues, name: e.target.value })} />
+                                    <input value={editValues.name || ''} onChange={(e) => setEditValues({ ...editValues, name: e.target.value })} style={{ width: '100%', padding: 4 }} />
                                 ) : s.name}</td>
                                 <td style={{ padding: 8 }}>{editingId === s.id ? (
-                                    <input value={editValues.email || ''} onChange={(e) => setEditValues({ ...editValues, email: e.target.value })} />
+                                    <input value={editValues.email || ''} onChange={(e) => setEditValues({ ...editValues, email: e.target.value })} style={{ width: '100%', padding: 4 }} />
                                 ) : s.email}</td>
                                 <td style={{ padding: 8 }}>{editingId === s.id ? (
-                                    <input value={editValues.course || ''} onChange={(e) => setEditValues({ ...editValues, course: e.target.value })} />
+                                    <input value={editValues.phone || ''} onChange={(e) => setEditValues({ ...editValues, phone: e.target.value })} style={{ width: '100%', padding: 4 }} />
+                                ) : s.phone}</td>
+                                <td style={{ padding: 8 }}>{editingId === s.id ? (
+                                    <select value={editValues.gender || ''} onChange={(e) => setEditValues({ ...editValues, gender: e.target.value })} style={{ width: '100%', padding: 4 }}>
+                                        <option value="">Select</option>
+                                        <option value="Male">Male</option>
+                                        <option value="Female">Female</option>
+                                    </select>
+                                ) : s.gender}</td>
+                                <td style={{ padding: 8 }}>{editingId === s.id ? (
+                                    <input value={editValues.course || ''} onChange={(e) => setEditValues({ ...editValues, course: e.target.value })} style={{ width: '100%', padding: 4 }} />
                                 ) : s.course}</td>
                                 <td style={{ padding: 8 }}>{editingId === s.id ? (
-                                    <input value={editValues.department || ''} onChange={(e) => setEditValues({ ...editValues, department: e.target.value })} />
+                                    <input value={editValues.department || ''} onChange={(e) => setEditValues({ ...editValues, department: e.target.value })} style={{ width: '100%', padding: 4 }} />
                                 ) : s.department}</td>
                                 <td style={{ padding: 8, whiteSpace: 'nowrap' }}>
                                     {editingId === s.id ? (
@@ -217,49 +231,62 @@ function Student() {
                             </tr>
                         ))}
                         {students.length === 0 && (
-                            <tr><td colSpan="6" style={{ padding: 12, textAlign: 'center' }}>{loading ? 'Loading…' : 'No students'}</td></tr>
+                            <tr><td colSpan="8" style={{ padding: 12, textAlign: 'center' }}>{loading ? 'Loading…' : 'No students'}</td></tr>
                         )}
                     </tbody>
                 </table>
             </div>
 
-            <form onSubmit={createStudent} style={{ background: '#fff', padding: 16, border: '1px solid #e5e7eb', borderRadius: 8 }}>
+            <div style={{ background: '#fff', padding: 16, border: '1px solid #e5e7eb', borderRadius: 8 }}>
+                <h3 style={{ marginBottom: 16 }}>Add New Student</h3>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
                     <div>
-                        <label>Student Name</label>
-                        <input value={newStudent.name} onChange={(e) => setNewStudent({ ...newStudent, name: e.target.value })} style={{ width: '100%', padding: 8, marginTop: 6 }} required />
+                        <label style={{ display: 'block', marginBottom: 4, fontWeight: 500 }}>Student Name</label>
+                        <input value={newStudent.name} onChange={(e) => setNewStudent({ ...newStudent, name: e.target.value })} style={{ width: '100%', padding: 8, border: '1px solid #d1d5db', borderRadius: 4 }} required />
                     </div>
                     <div>
-                        <label>Student ID</label>
-                        <input value={newStudent.student_id} onChange={(e) => setNewStudent({ ...newStudent, student_id: e.target.value })} style={{ width: '100%', padding: 8, marginTop: 6 }} required />
+                        <label style={{ display: 'block', marginBottom: 4, fontWeight: 500 }}>Student ID</label>
+                        <input value={newStudent.student_id} onChange={(e) => setNewStudent({ ...newStudent, student_id: e.target.value })} style={{ width: '100%', padding: 8, border: '1px solid #d1d5db', borderRadius: 4 }} required />
                     </div>
                     <div>
-                        <label>Email</label>
-                        <input type="email" value={newStudent.email} onChange={(e) => setNewStudent({ ...newStudent, email: e.target.value })} style={{ width: '100%', padding: 8, marginTop: 6 }} required />
+                        <label style={{ display: 'block', marginBottom: 4, fontWeight: 500 }}>Email</label>
+                        <input type="email" value={newStudent.email} onChange={(e) => setNewStudent({ ...newStudent, email: e.target.value })} style={{ width: '100%', padding: 8, border: '1px solid #d1d5db', borderRadius: 4 }} required />
                     </div>
                     <div>
-                        <label>Department</label>
-                        <select value={newStudent.department} onChange={(e) => setNewStudent({ ...newStudent, department: e.target.value, course: '' })} style={{ width: '100%', padding: 8, marginTop: 6 }} required>
+                        <label style={{ display: 'block', marginBottom: 4, fontWeight: 500 }}>Phone Number</label>
+                        <input type="tel" value={newStudent.phone} onChange={(e) => setNewStudent({ ...newStudent, phone: e.target.value })} style={{ width: '100%', padding: 8, border: '1px solid #d1d5db', borderRadius: 4 }} required />
+                    </div>
+                    <div>
+                        <label style={{ display: 'block', marginBottom: 4, fontWeight: 500 }}>Gender</label>
+                        <select value={newStudent.gender} onChange={(e) => setNewStudent({ ...newStudent, gender: e.target.value })} style={{ width: '100%', padding: 8, border: '1px solid #d1d5db', borderRadius: 4 }} required>
+                            <option value="">Select gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style={{ display: 'block', marginBottom: 4, fontWeight: 500 }}>Department</label>
+                        <select value={newStudent.department} onChange={(e) => setNewStudent({ ...newStudent, department: e.target.value, course: '' })} style={{ width: '100%', padding: 8, border: '1px solid #d1d5db', borderRadius: 4 }} required>
                             <option value="">Select department</option>
                             {deptList.map(d => <option key={d.id} value={String(d.name)}>{d.name}</option>)}
                         </select>
                     </div>
                     <div>
-                        <label>Course</label>
-                        <select value={newStudent.course} onChange={(e) => setNewStudent({ ...newStudent, course: e.target.value })} style={{ width: '100%', padding: 8, marginTop: 6 }} required>
+                        <label style={{ display: 'block', marginBottom: 4, fontWeight: 500 }}>Course</label>
+                        <select value={newStudent.course} onChange={(e) => setNewStudent({ ...newStudent, course: e.target.value })} style={{ width: '100%', padding: 8, border: '1px solid #d1d5db', borderRadius: 4 }} required>
                             <option value="">Select course</option>
                             {courseList.map(c => <option key={c.id} value={c.name}>{c.name}</option>)}
                         </select>
                     </div>
                 </div>
-                <div style={{ textAlign: 'right', marginTop: 14 }}>
-                    <button type="submit" disabled={loading} style={{ padding: '8px 14px' }}>Create Student</button>
+                <div style={{ textAlign: 'right', marginTop: 16 }}>
+                    <button onClick={createStudent} disabled={loading} style={{ padding: '10px 20px', background: '#3b82f6', color: 'white', border: 'none', borderRadius: 4, cursor: 'pointer', fontWeight: 500 }}>
+                        {loading ? 'Creating...' : 'Create Student'}
+                    </button>
                 </div>
-            </form>
+            </div>
         </div>
     );
 }
 
 export default Student;
-
-

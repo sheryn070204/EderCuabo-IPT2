@@ -35,7 +35,7 @@ function Welcome() {
     return (
         <div className="dashboard">
             <aside className="sidebar">
-                <div className="brand">URIOS<br/>UNIVERSITY</div>
+                <div className="brand">CONNETICUT<br/>UNIVERSITY</div>
                 <nav className="nav">
                     <Link to="/welcome" className="active">Dashboard</Link>
                     <Link to="/student">Student</Link>
