@@ -15,6 +15,7 @@ return new class extends Migration {
             $table->string('course');
             $table->string('department');
             $table->string('gender');
+            $table->string('home_address');
             $table->string('phone')->nullable();
             $table->timestamps();
         });

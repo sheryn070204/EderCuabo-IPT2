@@ -72721,6 +72721,7 @@ function Student() {
       email: '',
       phone: '',
       gender: '',
+      home_address: '',
       course: '',
       department: ''
     }),
@@ -72888,6 +72889,7 @@ function Student() {
               email: '',
               phone: '',
               gender: '',
+              home_address: '',
               course: '',
               department: ''
             });
@@ -73172,6 +73174,11 @@ function Student() {
               style: {
                 padding: 8
               },
+              children: "Home Address"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("th", {
+              style: {
+                padding: 8
+              },
               children: "Course"
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("th", {
               style: {
@@ -73286,6 +73293,22 @@ function Student() {
                   padding: 8
                 },
                 children: editingId === s.id ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("input", {
+                  value: editValues.home_address || '',
+                  onChange: function onChange(e) {
+                    return setEditValues(_objectSpread(_objectSpread({}, editValues), {}, {
+                      home_address: e.target.value
+                    }));
+                  },
+                  style: {
+                    width: '100%',
+                    padding: 4
+                  }
+                }) : s.home_address
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("td", {
+                style: {
+                  padding: 8
+                },
+                children: editingId === s.id ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("input", {
                   value: editValues.course || '',
                   onChange: function onChange(e) {
                     return setEditValues(_objectSpread(_objectSpread({}, editValues), {}, {
@@ -73350,7 +73373,7 @@ function Student() {
             }, s.id);
           }), students.length === 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("tr", {
             children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("td", {
-              colSpan: "8",
+              colSpan: "9",
               style: {
                 padding: 12,
                 textAlign: 'center'
@@ -73504,6 +73527,29 @@ function Student() {
               value: "Female",
               children: "Female"
             })]
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("label", {
+            style: {
+              display: 'block',
+              marginBottom: 4,
+              fontWeight: 500
+            },
+            children: "Home Address"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("input", {
+            value: newStudent.home_address,
+            onChange: function onChange(e) {
+              return setNewStudent(_objectSpread(_objectSpread({}, newStudent), {}, {
+                home_address: e.target.value
+              }));
+            },
+            style: {
+              width: '100%',
+              padding: 8,
+              border: '1px solid #d1d5db',
+              borderRadius: 4
+            },
+            required: true
           })]
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("label", {

@@ -50,8 +50,10 @@ class StudentController extends Controller
                 'email' => 'required|email|unique:students,email',
                 'phone' => 'required|string|max:20',
                 'gender' => 'required|in:Male,Female',
+                'home_address' => 'required|string|max:255',
                 'course' => 'required|string|max:255',
                 'department' => 'required|string|max:255',
+                
             ]);
             $student = Student::create($data);
             return response()->json(['message' => 'Created', 'data' => $student], 201);
@@ -69,6 +71,7 @@ class StudentController extends Controller
                 'email' => 'sometimes|email|unique:students,email,' . $student->id,
                 'phone' => 'sometimes|string|max:20',
                 'gender' => 'sometimes|in:Male,Female',
+                'home_address' => 'required|string|max:255',
                 'course' => 'sometimes|string|max:255',
                 'department' => 'sometimes|string|max:255',
             ]);

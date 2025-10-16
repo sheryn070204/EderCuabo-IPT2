@@ -15,6 +15,7 @@ function Student() {
         email: '',
         phone: '',
         gender: '',
+        home_address: '',
         course: '',
         department: ''
     });
@@ -90,7 +91,7 @@ function Student() {
             if (data && data.data) {
                 setStudents(prev => [data.data, ...prev]);
             }
-            setNewStudent({ name: '', student_id: '', email: '', phone: '', gender: '', course: '', department: '' });
+            setNewStudent({ name: '', student_id: '', email: '', phone: '', gender: '', home_address: '', course: '', department: '' });
         } catch (e) {
             console.error(e);
             setError('Network error');
@@ -182,6 +183,7 @@ function Student() {
                             <th style={{ padding: 8 }}>Email</th>
                             <th style={{ padding: 8 }}>Phone</th>
                             <th style={{ padding: 8 }}>Gender</th>
+                            <th style={{ padding: 8 }}>Home Address</th>
                             <th style={{ padding: 8 }}>Course</th>
                             <th style={{ padding: 8 }}>Department</th>
                             <th style={{ padding: 8 }}>Action</th>
@@ -210,6 +212,9 @@ function Student() {
                                     </select>
                                 ) : s.gender}</td>
                                 <td style={{ padding: 8 }}>{editingId === s.id ? (
+                                    <input value={editValues.home_address || ''} onChange={(e) => setEditValues({ ...editValues, home_address: e.target.value })} style={{ width: '100%', padding: 4 }} />
+                                ) : s.home_address}</td>
+                                <td style={{ padding: 8 }}>{editingId === s.id ? (
                                     <input value={editValues.course || ''} onChange={(e) => setEditValues({ ...editValues, course: e.target.value })} style={{ width: '100%', padding: 4 }} />
                                 ) : s.course}</td>
                                 <td style={{ padding: 8 }}>{editingId === s.id ? (
@@ -231,7 +236,7 @@ function Student() {
                             </tr>
                         ))}
                         {students.length === 0 && (
-                            <tr><td colSpan="8" style={{ padding: 12, textAlign: 'center' }}>{loading ? 'Loading…' : 'No students'}</td></tr>
+                            <tr><td colSpan="9" style={{ padding: 12, textAlign: 'center' }}>{loading ? 'Loading…' : 'No students'}</td></tr>
                         )}
                     </tbody>
                 </table>
@@ -263,6 +268,10 @@ function Student() {
                             <option value="Male">Male</option>
                             <option value="Female">Female</option>
                         </select>
+                    </div>
+                    <div>
+                        <label style={{ display: 'block', marginBottom: 4, fontWeight: 500 }}>Home Address</label>
+                        <input value={newStudent.home_address} onChange={(e) => setNewStudent({ ...newStudent, home_address: e.target.value })} style={{ width: '100%', padding: 8, border: '1px solid #d1d5db', borderRadius: 4 }} required />
                     </div>
                     <div>
                         <label style={{ display: 'block', marginBottom: 4, fontWeight: 500 }}>Department</label>
