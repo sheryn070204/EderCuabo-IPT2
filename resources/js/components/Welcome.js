@@ -31,6 +31,7 @@ function Welcome() {
 
     const maxStudents = Math.max(...Object.values(stats.students_by_department), 1);
     const departments = Object.entries(stats.students_by_department);
+    const maxFaculties = Math.max(...Object.values(stats.faculties_by_department || {}), 1);
 
     return (
         <div className="dashboard">
@@ -39,7 +40,7 @@ function Welcome() {
                 <nav className="nav">
                     <Link to="/welcome" className="active">Dashboard</Link>
                     <Link to="/student">Student</Link>
-                    <a href="#">Faculty</a>
+                    <Link to="/faculty">Faculty</Link>
                     <a href="#">Archive</a>
                     <Link to="/system-settings">System Settings</Link>
                     <a href="#">Profile Settings</a>

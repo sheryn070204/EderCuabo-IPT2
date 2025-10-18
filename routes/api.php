@@ -6,6 +6,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\SignupController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\DepartmentCourseController;
+use App\Http\Controllers\FacultyController;
 
 
 
@@ -27,6 +28,7 @@ Route::apiResource('signup', SignupController::class);
 Route::post('login', [SignupController::class, 'login']);
 Route::get('dashboard-stats', [SignupController::class, 'dashboardStats']);
 Route::apiResource('students', StudentController::class)->only(['index','store','update','destroy']);
+Route::apiResource('faculties', FacultyController::class)->only(['index','store','update','destroy']);
 // Departments & Courses
 Route::get('departments', [DepartmentCourseController::class, 'departments']);
 Route::post('departments', [DepartmentCourseController::class, 'createDepartment']);

@@ -10,6 +10,7 @@ import Signup from './Signup';
 import Login from './Login';
 import Student from './Student';
 import SystemSettings from './SystemSettings';
+import Faculty from './Faculty';
 function Routers() {
     return (
         <Router>
@@ -22,6 +23,7 @@ function Routers() {
                 <Route path="/userform" element={<UserForm />} />
                 <Route path="/welcome" element={<Welcome />} />
                 <Route path="/home" element={<Home />} />
+                <Route path="/faculty" element={<Faculty />} />    
             </Routes>
         </Router>
     );
