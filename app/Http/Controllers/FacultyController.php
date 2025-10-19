@@ -78,7 +78,11 @@ class FacultyController extends Controller
 
     public function destroy(Faculty $faculty)
     {
-        // UI-only delete: do not remove from DB; just return success
-        return response()->json(['message' => 'Deleted (UI only)']);
+        try {
+            $faculty->delete();
+            return response()->json(['message' => 'Faculty deleted successfully']);
+        } catch (\Exception $e) {
+            return response()->json(['message' => 'Error deleting faculty', 'error' => $e->getMessage()], 500);
+        }
     }
 }

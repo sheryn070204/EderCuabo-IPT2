@@ -2,7 +2,13 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 function Welcome() {
-    const [stats, setStats] = useState({ students: 0, departments: 0, faculties: 0, students_by_department: {} });
+    const [stats, setStats] = useState({ 
+        students: 0, 
+        departments: 0, 
+        faculties: 0, 
+        students_by_department: {},
+        faculties_by_department: {}
+    });
     const [loading, setLoading] = useState(true);
 
     const user = (() => {
@@ -31,7 +37,8 @@ function Welcome() {
 
     const maxStudents = Math.max(...Object.values(stats.students_by_department), 1);
     const departments = Object.entries(stats.students_by_department);
-    const maxFaculties = Math.max(...Object.values(stats.faculties_by_department || {}), 1);
+    const maxFaculties = Math.max(...Object.values(stats.faculties_by_department), 1);
+    const facultyDepartments = Object.entries(stats.faculties_by_department);
 
     return (
         <div className="dashboard">
@@ -43,14 +50,14 @@ function Welcome() {
                     <Link to="/faculty">Faculty</Link>
                     <a href="#">Archive</a>
                     <Link to="/system-settings">System Settings</Link>
-                    <a href="#">Profile Settings</a>
+                    <Link to="/profile-settings">Profile Settings</Link>
                 </nav>
             </aside>
 
             <main className="content">
                 <div className="topbar">
                     <div className="title">DASHBOARD</div>
-                    <div className="user-pill">{displayName}</div>
+                    <Link to="/profile-settings" className="user-pill">{displayName}</Link>
                 </div>
 
                 <section className="stats">
@@ -106,14 +113,31 @@ function Welcome() {
                     </div>
                     <div className="panel">
                         <div className="panel-title">Total Number of Faculty per Department</div>
-                        <div style={{ 
-                            height: '280px', 
-                            display: 'flex', 
-                            alignItems: 'center', 
-                            justifyContent: 'center',
-                            color: '#666'
-                        }}>
-                            Faculty data coming soon...
+                        <div style={{ padding: '20px', height: '280px', display: 'flex', alignItems: 'end', gap: '12px' }}>
+                            {facultyDepartments.length > 0 ? facultyDepartments.map(([dept, count]) => (
+                                <div key={dept} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', flex: 1 }}>
+                                    <div 
+                                        style={{ 
+                                            background: '#28a745', 
+                                            height: `${(count / maxFaculties) * 200}px`,
+                                            width: '100%',
+                                            minHeight: count > 0 ? '20px' : '0px',
+                                            borderRadius: '4px 4px 0 0',
+                                            marginBottom: '8px'
+                                        }}
+                                    />
+                                    <div style={{ fontSize: '12px', fontWeight: 'bold', textAlign: 'center' }}>
+                                        {count}
+                                    </div>
+                                    <div style={{ fontSize: '10px', textAlign: 'center', color: '#666' }}>
+                                        {dept.length > 15 ? dept.substring(0, 15) + '...' : dept}
+                                    </div>
+                                </div>
+                            )) : (
+                                <div style={{ textAlign: 'center', color: '#666', width: '100%', padding: '40px' }}>
+                                    No faculty found. Add faculty members to see the chart.
+                                </div>
+                            )}
                         </div>
                     </div>
                 </section>

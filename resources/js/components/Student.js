@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 
 function Student() {
     const [students, setStudents] = useState([]);
@@ -8,6 +9,9 @@ function Student() {
     const [filters, setFilters] = useState({ department: '', course: '', search: '' });
     const [deptList, setDeptList] = useState([]);
     const [courseList, setCourseList] = useState([]);
+    
+    // Add stats state for dynamic tally boxes
+    const [stats, setStats] = useState({ students: 0, faculties: 0, departments: 0 });
 
     const [newStudent, setNewStudent] = useState({
         name: '',
@@ -30,6 +34,23 @@ function Student() {
                 setDeptList(d);
             } catch (_) {}
         })();
+    }, []);
+
+    // Add function to fetch stats
+    const fetchStats = async () => {
+        try {
+            const response = await fetch('/api/dashboard-stats');
+            const data = await response.json();
+            if (response.ok) {
+                setStats(data);
+            }
+        } catch (error) {
+            console.error('Failed to fetch stats:', error);
+        }
+    };
+
+    useEffect(() => {
+        fetchStats();
     }, []);
 
     useEffect(() => {
@@ -90,6 +111,8 @@ function Student() {
             }
             if (data && data.data) {
                 setStudents(prev => [data.data, ...prev]);
+                // Update stats after adding new student
+                fetchStats();
             }
             setNewStudent({ name: '', student_id: '', email: '', phone: '', gender: '', home_address: '', course: '', department: '' });
         } catch (e) {
@@ -139,21 +162,58 @@ function Student() {
     const deleteUi = async (id) => {
         try {
             await fetch(`/api/students/${id}`, { method: 'DELETE' });
+            // Update stats after deleting student
+            fetchStats();
         } catch (_) {}
         setStudents(prev => prev.filter(p => p.id !== id));
     };
 
-    return (
-        <div className="content" style={{ padding: 20 }}>
-            <div className="topbar" style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 12 }}>
-                <div className="title">STUDENTS TAB</div>
-            </div>
+    const user = (() => {
+        try { return JSON.parse(localStorage.getItem('currentUser')) || null; } catch (_) { return null; }
+    })();
 
-            <section className="stats" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 12, marginBottom: 16 }}>
-                <div className="card"><div><div className="label">Total number of Students</div><div className="value">{students.length.toLocaleString()}</div></div></div>
-                <div className="card"><div><div className="label">Total number of Faculties</div><div className="value">93</div></div></div>
-                <div className="card"><div><div className="label">Total number of Department</div><div className="value">6</div></div></div>
-            </section>
+    const displayName = user ? `${user.first_name} ${user.last_name}` : 'Guest';
+
+    return (
+        <div className="dashboard">
+            <aside className="sidebar">
+                <div className="brand">CONNETICUT<br/>UNIVERSITY</div>
+                <nav className="nav">
+                    <Link to="/welcome">Dashboard</Link>
+                    <Link to="/student" className="active">Student</Link>
+                    <Link to="/faculty">Faculty</Link>
+                    <a href="#">Archive</a>
+                    <Link to="/system-settings">System Settings</Link>
+                    <Link to="/profile-settings">Profile Settings</Link>
+                </nav>
+            </aside>
+
+            <main className="content">
+                <div className="topbar">
+                    <div className="title">STUDENTS TAB</div>
+                    <Link to="/profile-settings" className="user-pill">{displayName}</Link>
+                </div>
+
+                <section className="stats">
+                    <div className="card">
+                        <div>
+                            <div className="label">Total number of Students</div>
+                            <div className="value">{stats.students.toLocaleString()}</div>
+                        </div>
+                    </div>
+                    <div className="card">
+                        <div>
+                            <div className="label">Total number of Faculties</div>
+                            <div className="value">{stats.faculties.toLocaleString()}</div>
+                        </div>
+                    </div>
+                    <div className="card">
+                        <div>
+                            <div className="label">Total number of Department</div>
+                            <div className="value">{stats.departments.toLocaleString()}</div>
+                        </div>
+                    </div>
+                </section>
 
             <div style={{ display: 'flex', gap: 12, alignItems: 'center', marginBottom: 12 }}>
                 <input
@@ -294,6 +354,7 @@ function Student() {
                     </button>
                 </div>
             </div>
+            </main>
         </div>
     );
 }

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 
 function SystemSettings() {
     const [departments, setDepartments] = useState([]);
@@ -136,11 +137,31 @@ function SystemSettings() {
         }
     };
 
+    const user = (() => {
+        try { return JSON.parse(localStorage.getItem('currentUser')) || null; } catch (_) { return null; }
+    })();
+
+    const displayName = user ? `${user.first_name} ${user.last_name}` : 'Guest';
+
     return (
-        <div className="content" style={{ padding: 20 }}>
-            <div className="topbar" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-                <div className="title">SYSTEM SETTINGS</div>
-            </div>
+        <div className="dashboard">
+            <aside className="sidebar">
+                <div className="brand">CONNETICUT<br/>UNIVERSITY</div>
+                <nav className="nav">
+                    <Link to="/welcome">Dashboard</Link>
+                    <Link to="/student">Student</Link>
+                    <Link to="/faculty">Faculty</Link>
+                    <a href="#">Archive</a>
+                    <Link to="/system-settings" className="active">System Settings</Link>
+                    <Link to="/profile-settings">Profile Settings</Link>
+                </nav>
+            </aside>
+
+            <main className="content">
+                <div className="topbar">
+                    <div className="title">SYSTEM SETTINGS</div>
+                    <Link to="/profile-settings" className="user-pill">{displayName}</Link>
+                </div>
 
             {error ? <div style={{ color: 'red', marginBottom: 10 }}>{error}</div> : null}
 
@@ -235,6 +256,7 @@ function SystemSettings() {
                     </tbody>
                 </table>
             </section>
+            </main>
         </div>
     );
 }

@@ -25,6 +25,9 @@ class SignupController extends Controller
                 'password'   => 'required|string|min:6'
             ]);
 
+            // Generate unique admin_id
+            $validatedData['admin_id'] = $this->generateAdminId($validatedData['first_name'], $validatedData['last_name']);
+
             // Model will handle password hashing automatically
             $signup = Signup::create($validatedData);
 
@@ -111,6 +114,25 @@ class SignupController extends Controller
         }
     }
 
+    private function generateAdminId($firstName, $lastName)
+    {
+        // Generate admin ID format: ADM + first 3 letters of first name + first 3 letters of last name + random 3 digits
+        $prefix = 'ADM';
+        $firstPart = strtoupper(substr($firstName, 0, 3));
+        $lastPart = strtoupper(substr($lastName, 0, 3));
+        $randomDigits = str_pad(rand(1, 999), 3, '0', STR_PAD_LEFT);
+        
+        $adminId = $prefix . $firstPart . $lastPart . $randomDigits;
+        
+        // Ensure uniqueness
+        while (Signup::where('admin_id', $adminId)->exists()) {
+            $randomDigits = str_pad(rand(1, 999), 3, '0', STR_PAD_LEFT);
+            $adminId = $prefix . $firstPart . $lastPart . $randomDigits;
+        }
+        
+        return $adminId;
+    }
+
     // POST - Login using email/password (simple session-less demo)
     public function login(Request $request)
     {
@@ -134,6 +156,7 @@ class SignupController extends Controller
                 'message' => 'Login successful',
                 'data' => [
                     'id' => $user->id,
+                    'admin_id' => $user->admin_id,
                     'first_name' => $user->first_name,
                     'last_name' => $user->last_name,
                     'email' => $user->email
@@ -158,10 +181,16 @@ class SignupController extends Controller
         try {
             $studentCount = \App\Models\Student::count();
             $departmentCount = \App\Models\Department::count();
-            $facultyCount = 0; // Placeholder - add faculty model later
+            $facultyCount = \App\Models\Faculty::count(); // Fixed: Now properly counts faculties
             
             // Students per department for bar chart
             $studentsByDept = \App\Models\Student::selectRaw('department, COUNT(*) as count')
+                ->groupBy('department')
+                ->get()
+                ->pluck('count', 'department');
+
+            // Faculties per department for bar chart
+            $facultiesByDept = \App\Models\Faculty::selectRaw('department, COUNT(*) as count')
                 ->groupBy('department')
                 ->get()
                 ->pluck('count', 'department');
@@ -170,7 +199,8 @@ class SignupController extends Controller
                 'students' => $studentCount,
                 'departments' => $departmentCount,
                 'faculties' => $facultyCount,
-                'students_by_department' => $studentsByDept
+                'students_by_department' => $studentsByDept,
+                'faculties_by_department' => $facultiesByDept
             ]);
         } catch (\Exception $e) {
             return response()->json([
@@ -179,6 +209,5 @@ class SignupController extends Controller
             ], 500);
         }
     }
+
 }
-
-

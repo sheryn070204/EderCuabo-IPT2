@@ -13,6 +13,7 @@ class Signup extends Model
     protected $table = 'signup';
     
     protected $fillable = [
+        'admin_id',
         'first_name',
         'last_name', 
         'email',
