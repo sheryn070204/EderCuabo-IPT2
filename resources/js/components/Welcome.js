@@ -48,7 +48,7 @@ function Welcome() {
                     <Link to="/welcome" className="active">Dashboard</Link>
                     <Link to="/student">Student</Link>
                     <Link to="/faculty">Faculty</Link>
-                    <a href="#">Archive</a>
+                    <Link to="/archive">Archive</Link>
                     <Link to="/system-settings">System Settings</Link>
                     <Link to="/profile-settings">Profile Settings</Link>
                 </nav>

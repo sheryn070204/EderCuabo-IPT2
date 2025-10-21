@@ -178,10 +178,10 @@ class SignupController extends Controller
     // GET - Dashboard statistics
     public function dashboardStats()
     {
-        try {
+        try { //To count the students, departments, and faculties chucuh
             $studentCount = \App\Models\Student::count();
             $departmentCount = \App\Models\Department::count();
-            $facultyCount = \App\Models\Faculty::count(); // Fixed: Now properly counts faculties
+            $facultyCount = \App\Models\Faculty::count(); 
             
             // Students per department for bar chart
             $studentsByDept = \App\Models\Student::selectRaw('department, COUNT(*) as count')
