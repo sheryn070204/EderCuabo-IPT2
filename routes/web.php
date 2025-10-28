@@ -29,9 +29,9 @@ use Illuminate\Http\Request;
 
 
 
-Route::get('/{any?}', function () {
-    return view('welcome');
-})->where('any', '^(?!api).*$');
+//Route::get('/{any?}', function () {
+//    return view('welcome');
+//})->where('any', '^(?!api).*$');
 
 
 
@@ -43,3 +43,9 @@ Route::get('/{any?}', function () {
 //Route::get('/{any}', function () {
   //  return view('app'); // Make sure this is the Blade file containing your <div id="app"></div>
 //})->where('any', '.*');
+
+
+// Specific routes for your React app pages
+Route::get('/{any}', function () {
+    return view('welcome'); // Ensure 'app.blade.php' contains your React app's root div
+})->where('any', '^(?!api).*$');

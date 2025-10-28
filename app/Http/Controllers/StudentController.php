@@ -13,6 +13,11 @@ class StudentController extends Controller
         try {
             $query = Student::query();
 
+            // Filter out archived records unless specifically requested
+            if (!$request->boolean('include_archived')) {
+                $query->where('is_archived', false);
+            }
+
             if ($request->filled('department')) {
                 $deptFilter = $request->input('department');
                 \Log::info('Department filter:', ['filter' => $deptFilter]);
@@ -84,7 +89,12 @@ class StudentController extends Controller
 
     public function destroy(Student $student)
     {
-        // UI-only delete: do not remove from DB; just return success
-        return response()->json(['message' => 'Deleted (UI only)']);
+        try {
+            // Archive instead of delete
+            $student->update(['is_archived' => true]);
+            return response()->json(['message' => 'Student archived successfully']);
+        } catch (\Exception $e) {
+            return response()->json(['message' => 'Error archiving student', 'error' => $e->getMessage()], 500);
+        }
     }
 }

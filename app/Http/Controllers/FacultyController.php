@@ -13,6 +13,11 @@ class FacultyController extends Controller
         try {
             $query = Faculty::query();
 
+            // Filter out archived records unless specifically requested
+            if (!$request->boolean('include_archived')) {
+                $query->where('is_archived', false);
+            }
+
             if ($request->filled('department')) {
                 $deptFilter = $request->input('department');
                 \Log::info('Department filter:', ['filter' => $deptFilter]);
@@ -79,10 +84,11 @@ class FacultyController extends Controller
     public function destroy(Faculty $faculty)
     {
         try {
-            $faculty->delete();
-            return response()->json(['message' => 'Faculty deleted successfully']);
+            // Archive instead of delete
+            $faculty->update(['is_archived' => true]);
+            return response()->json(['message' => 'Faculty archived successfully']);
         } catch (\Exception $e) {
-            return response()->json(['message' => 'Error deleting faculty', 'error' => $e->getMessage()], 500);
+            return response()->json(['message' => 'Error archiving faculty', 'error' => $e->getMessage()], 500);
         }
     }
 }

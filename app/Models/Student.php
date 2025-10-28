@@ -18,6 +18,7 @@ class Student extends Model
         'gender',
         'home_address',
         'phone',
+        'is_archived',
     ];
 }
 

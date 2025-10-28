@@ -159,10 +159,10 @@ function Student() {
         }
     };
 
-    const deleteUi = async (id) => {
+    const archiveStudent = async (id) => {
         try {
             await fetch(`/api/students/${id}`, { method: 'DELETE' });
-            // Update stats after deleting student
+            // Update stats after archiving student
             fetchStats();
         } catch (_) {}
         setStudents(prev => prev.filter(p => p.id !== id));
@@ -182,7 +182,7 @@ function Student() {
                     <Link to="/welcome">Dashboard</Link>
                     <Link to="/student" className="active">Student</Link>
                     <Link to="/faculty">Faculty</Link>
-                    <a href="#">Archive</a>
+                    <Link to="/archive">Archive</Link>
                     <Link to="/system-settings">System Settings</Link>
                     <Link to="/profile-settings">Profile Settings</Link>
                 </nav>
@@ -289,7 +289,7 @@ function Student() {
                                     ) : (
                                         <>
                                             <button onClick={() => startEdit(s)} style={{ marginRight: 6 }}>Edit</button>
-                                            <button onClick={() => deleteUi(s.id)}>Delete</button>
+                                            <button onClick={() => archiveStudent(s.id)} style={{ background: '#dc2626', color: 'white' }}>Archive</button>
                                         </>
                                     )}
                                 </td>
