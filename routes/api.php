@@ -7,6 +7,7 @@ use App\Http\Controllers\SignupController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\DepartmentCourseController;
 use App\Http\Controllers\FacultyController;
+use App\Http\Controllers\ReportController;
 
 
 
@@ -37,3 +38,7 @@ Route::patch('departments/{department}', [DepartmentCourseController::class, 'up
 Route::get('courses', [DepartmentCourseController::class, 'courses']);
 Route::post('courses', [DepartmentCourseController::class, 'createCourse']);
 Route::patch('courses/{course}', [DepartmentCourseController::class, 'updateCourse']);
+
+// Reports
+Route::get('reports/students', [ReportController::class, 'students']);
+Route::get('reports/faculties', [ReportController::class, 'faculties']);

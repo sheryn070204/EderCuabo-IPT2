@@ -169,6 +169,7 @@ function Faculty() {
                     <Link to="/student">Student</Link>
                     <Link to="/faculty" className="active">Faculty</Link>
                     <Link to="/archive">Archive</Link>
+                    <Link to="/reports">Reports</Link>
                     <Link to="/system-settings">System Settings</Link>
                     <Link to="/profile-settings">Profile Settings</Link>
                 </nav>

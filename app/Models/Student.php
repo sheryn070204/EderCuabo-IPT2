@@ -16,9 +16,15 @@ class Student extends Model
         'course',
         'department',
         'gender',
+        'date_of_birth',
         'home_address',
         'phone',
         'is_archived',
+    ];
+
+    protected $casts = [
+        'date_of_birth' => 'date',
+        'is_archived' => 'boolean',
     ];
 }
 

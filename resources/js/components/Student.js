@@ -19,10 +19,12 @@ function Student() {
         email: '',
         phone: '',
         gender: '',
+        date_of_birth: '',
         home_address: '',
         course: '',
         department: ''
     });
+    const [dob, setDob] = useState({ day: '', month: '', year: '' });
 
     const [editingId, setEditingId] = useState(null);
     const [editValues, setEditValues] = useState({});
@@ -114,7 +116,8 @@ function Student() {
                 // Update stats after adding new student
                 fetchStats();
             }
-            setNewStudent({ name: '', student_id: '', email: '', phone: '', gender: '', home_address: '', course: '', department: '' });
+            setNewStudent({ name: '', student_id: '', email: '', phone: '', gender: '', date_of_birth: '', home_address: '', course: '', department: '' });
+            setDob({ day: '', month: '', year: '' });
         } catch (e) {
             console.error(e);
             setError('Network error');
@@ -183,6 +186,7 @@ function Student() {
                     <Link to="/student" className="active">Student</Link>
                     <Link to="/faculty">Faculty</Link>
                     <Link to="/archive">Archive</Link>
+                    <Link to="/reports">Reports</Link>
                     <Link to="/system-settings">System Settings</Link>
                     <Link to="/profile-settings">Profile Settings</Link>
                 </nav>
@@ -328,6 +332,23 @@ function Student() {
                             <option value="Male">Male</option>
                             <option value="Female">Female</option>
                         </select>
+                    </div>
+                    <div>
+                        <label style={{ display: 'block', marginBottom: 4, fontWeight: 500 }}>Date of Birth</label>
+                        <div style={{ display: 'flex', gap: 8 }}>
+                            <select value={dob.month} onChange={(e) => { const v = e.target.value; setDob({ ...dob, month: v }); const date = (dob.year && v && dob.day) ? `${dob.year}-${String(v).padStart(2,'0')}-${String(dob.day).padStart(2,'0')}` : ''; setNewStudent({ ...newStudent, date_of_birth: date }); }} style={{ flex: 1, padding: 8, border: '1px solid #d1d5db', borderRadius: 4 }}>
+                                <option value="">Month</option>
+                                {Array.from({ length: 12 }, (_, i) => i + 1).map(m => <option key={m} value={m}>{m}</option>)}
+                            </select>
+                            <select value={dob.day} onChange={(e) => { const v = e.target.value; setDob({ ...dob, day: v }); const date = (dob.year && dob.month && v) ? `${dob.year}-${String(dob.month).padStart(2,'0')}-${String(v).padStart(2,'0')}` : ''; setNewStudent({ ...newStudent, date_of_birth: date }); }} style={{ flex: 1, padding: 8, border: '1px solid #d1d5db', borderRadius: 4 }}>
+                                <option value="">Day</option>
+                                {Array.from({ length: 31 }, (_, i) => i + 1).map(d => <option key={d} value={d}>{d}</option>)}
+                            </select>
+                            <select value={dob.year} onChange={(e) => { const v = e.target.value; setDob({ ...dob, year: v }); const date = (v && dob.month && dob.day) ? `${v}-${String(dob.month).padStart(2,'0')}-${String(dob.day).padStart(2,'0')}` : ''; setNewStudent({ ...newStudent, date_of_birth: date }); }} style={{ flex: 1, padding: 8, border: '1px solid #d1d5db', borderRadius: 4 }}>
+                                <option value="">Year</option>
+                                {Array.from({ length: 70 }, (_, i) => new Date().getFullYear() - i - 10).map(y => <option key={y} value={y}>{y}</option>)}
+                            </select>
+                        </div>
                     </div>
                     <div>
                         <label style={{ display: 'block', marginBottom: 4, fontWeight: 500 }}>Home Address</label>
