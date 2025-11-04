@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration {
     public function up(): void
     {
-        Schema::create('courses', function (Blueprint $table) {
+        Schema::create('courses', function (Blueprint $table) { //this creates the courses table
             $table->id();
             $table->foreignId('department_id')->constrained()->cascadeOnDelete();
             $table->string('name');

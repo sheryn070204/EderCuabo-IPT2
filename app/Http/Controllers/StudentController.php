@@ -46,10 +46,10 @@ class StudentController extends Controller
         }
     }
 
-    public function store(Request $request)
+    public function store(Request $request)  //this creates new student
     {
         try {
-            $data = $request->validate([
+            $data = $request->validate([ //validating the input data
                 'student_id' => 'required|string|max:50|unique:students,student_id',
                 'name' => 'required|string|max:255',
                 'email' => 'required|email|unique:students,email',
@@ -68,10 +68,10 @@ class StudentController extends Controller
         }
     }
 
-    public function update(Request $request, Student $student)
+    public function update(Request $request, Student $student) //this updates existing student
     {
         try {
-            $data = $request->validate([
+            $data = $request->validate([ //validating the input data
                 'student_id' => 'sometimes|string|max:50|unique:students,student_id,' . $student->id,
                 'name' => 'sometimes|string|max:255',
                 'email' => 'sometimes|email|unique:students,email,' . $student->id,
@@ -89,7 +89,7 @@ class StudentController extends Controller
         }
     }
 
-    public function destroy(Student $student)
+    public function destroy(Student $student) //this archives a student record
     {
         try {
             // Archive instead of delete

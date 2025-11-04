@@ -13,7 +13,7 @@ class CreateSignupTable extends Migration
      */
     public function up()
     {
-        Schema::create('signup', function (Blueprint $table) {
+        Schema::create('signup', function (Blueprint $table) { // this creates the signup table
             $table->id();
             $table->timestamps();
             $table->string('first_name');

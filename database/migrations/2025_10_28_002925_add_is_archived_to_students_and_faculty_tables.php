@@ -13,7 +13,7 @@ class AddIsArchivedToStudentsAndFacultyTables extends Migration
      */
     public function up()
     {
-        Schema::table('students', function (Blueprint $table) {
+        Schema::table('students', function (Blueprint $table) { //this adds is_archived column to students table
             $table->boolean('is_archived')->default(false)->after('phone');
         });
 

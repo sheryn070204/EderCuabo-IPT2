@@ -10,9 +10,9 @@ class User extends Model
 {
     use HasFactory;
 
-    protected $table = 'users';
+    protected $table = 'users'; //specifying the table name
     
-    protected $fillable = [
+    protected $fillable = [ // the fillable attributes for the User model
         'first_name',
         'last_name', 
         'email',

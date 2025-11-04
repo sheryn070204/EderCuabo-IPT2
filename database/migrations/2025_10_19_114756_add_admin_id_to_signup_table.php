@@ -13,7 +13,7 @@ class AddAdminIdToSignupTable extends Migration
      */
     public function up()
     {
-        Schema::table('signup', function (Blueprint $table) {
+        Schema::table('signup', function (Blueprint $table) { // adding admin_id column to signup table
             $table->string('admin_id', 20)->unique()->after('id');
         });
     }

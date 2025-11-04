@@ -9,9 +9,9 @@ class Faculty extends Model
 {
     use HasFactory;
 
-    protected $table = 'faculty';
+    protected $table = 'faculty'; //specifying the table name
 
-    protected $fillable = [
+    protected $fillable = [ // the fillable attributes for the Faculty model
         'faculty_id',
         'name',
         'email',

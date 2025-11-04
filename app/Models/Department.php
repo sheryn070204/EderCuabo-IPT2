@@ -9,9 +9,9 @@ class Department extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['name'];
+    protected $fillable = ['name']; //the fillable attribute for the Department model
 
-    public function courses()
+    public function courses() //the relationship between Department and Course
     {
         return $this->hasMany(Course::class);
     }

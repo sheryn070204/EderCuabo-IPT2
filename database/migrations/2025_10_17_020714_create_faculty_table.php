@@ -13,7 +13,7 @@ class CreateFacultyTable extends Migration
      */
     public function up()
     {
-        Schema::create('faculty', function (Blueprint $table) {
+        Schema::create('faculty', function (Blueprint $table) { //this creates the faculty table
             $table->id();
             $table->string('faculty_id')->unique();
             $table->string('name');

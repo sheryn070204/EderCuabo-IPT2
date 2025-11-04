@@ -10,9 +10,9 @@ class Signup extends Model
 {
     use HasFactory;
 
-    protected $table = 'signup';
+    protected $table = 'signup'; //specifying the table name
     
-    protected $fillable = [
+    protected $fillable = [ // the fillable attributes for the Signup model
         'admin_id',
         'first_name',
         'last_name', 
