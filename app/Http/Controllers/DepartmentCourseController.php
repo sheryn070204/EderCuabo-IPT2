@@ -64,13 +64,13 @@ class DepartmentCourseController extends Controller
     {
         try {
             $data = $request->validate([ //validating the input data
-                'department_id' => 'sometimes|exists:departments,id', //department_id must exist in departments table if provided
-                'name' => 'required|string|max:255',
+                'department_id' => 'sometimes|exists:departments,id', //department selection
+                'name' => 'required|string|max:255', 
             ]);
             $course->update($data); //updating the course
-            $course->load('department'); //eager loading the department relationship
-            return response()->json(['message' => 'Updated', 'data' => $course]); //returning success response
-        } catch (ValidationException $e) { //catching validation exceptions
+            $course->load('department'); 
+            return response()->json(['message' => 'Updated', 'data' => $course]); // success response
+        } catch (ValidationException $e) { 
             return response()->json(['message' => 'Validation failed', 'errors' => $e->errors()], 422); //returning error response
         }
     }
