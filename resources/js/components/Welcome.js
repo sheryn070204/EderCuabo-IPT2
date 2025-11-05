@@ -40,18 +40,54 @@ function Welcome() {
     const maxFaculties = Math.max(...Object.values(stats.faculties_by_department), 1);
     const facultyDepartments = Object.entries(stats.faculties_by_department);
 
+    // Color palette for different departments
+    const departmentColors = [
+        '#007bff', // Blue
+        '#28a745', // Green
+        '#ffc107', // Amber
+        '#dc3545', // Red
+        '#17a2b8', // Cyan
+        '#6f42c1', // Purple
+        '#fd7e14', // Orange
+        '#20c997', // Teal
+        '#e83e8c', // Pink
+        '#6c757d', // Gray
+        '#0056b3', // Dark Blue
+        '#155724', // Dark Green
+        '#856404', // Dark Amber
+        '#721c24', // Dark Red
+        '#0c5460', // Dark Cyan
+        '#4a148c', // Dark Purple
+        '#b84300', // Dark Orange
+        '#0d6efd', // Primary Blue
+        '#198754', // Success Green
+        '#ff006e', // Hot Pink
+    ];
+
+    // Function to get color for a department based on department name
+    // This ensures the same department gets the same color in both charts
+    const getDepartmentColor = (deptName) => {
+        // Create a simple hash from the department name to get a consistent index
+        let hash = 0;
+        for (let i = 0; i < deptName.length; i++) {
+            hash = deptName.charCodeAt(i) + ((hash << 5) - hash);
+        }
+        const index = Math.abs(hash) % departmentColors.length;
+        return departmentColors[index];
+    };
+
     return (
         <div className="dashboard">
             <aside className="sidebar">
                 <div className="brand">CONNETICUT<br/>UNIVERSITY</div>
                 <nav className="nav">
-                    <Link to="/welcome" className="active">Dashboard</Link>
-                    <Link to="/student">Student</Link>
-                    <Link to="/faculty">Faculty</Link>
-                    <Link to="/archive">Archive</Link>
-                    <Link to="/reports">Reports</Link>
-                    <Link to="/system-settings">System Settings</Link>
-                    <Link to="/profile-settings">Profile Settings</Link>
+                    <Link to="/welcome" className="active"><span className="nav-icon">📊</span> Dashboard</Link>
+                    <Link to="/student"><span className="nav-icon">🎓</span> Student</Link>
+                    <Link to="/faculty"><span className="nav-icon">👨‍🏫</span> Faculty</Link>
+                    <Link to="/archive"><span className="nav-icon">📦</span> Archive</Link>
+                    <Link to="/reports"><span className="nav-icon">📄</span> Reports</Link>
+                    <Link to="/system-settings"><span className="nav-icon">⚙️</span> System Settings</Link>
+                    <Link to="/profile-settings"><span className="nav-icon">👤</span> Profile Settings</Link>
                 </nav>
             </aside>
 
@@ -85,28 +121,26 @@ function Welcome() {
                 <section className="panels">
                     <div className="panel">
                         <div className="panel-title">Total Number of Students per Department</div>
-                        <div style={{ padding: '20px', height: '280px', display: 'flex', alignItems: 'end', gap: '12px' }}>
-                            {departments.length > 0 ? departments.map(([dept, count]) => (
-                                <div key={dept} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', flex: 1 }}>
+                        <div className="chart-container">
+                            {departments.length > 0 ? departments.map(([dept, count], index) => (
+                                <div key={dept} className="chart-bar-item">
                                     <div 
+                                        className="chart-bar"
                                         style={{ 
-                                            background: '#007bff', 
+                                            background: getDepartmentColor(dept), 
                                             height: `${(count / maxStudents) * 200}px`,
-                                            width: '100%',
-                                            minHeight: count > 0 ? '20px' : '0px',
-                                            borderRadius: '4px 4px 0 0',
-                                            marginBottom: '8px'
+                                            minHeight: count > 0 ? '20px' : '0px'
                                         }}
                                     />
-                                    <div style={{ fontSize: '12px', fontWeight: 'bold', textAlign: 'center' }}>
+                                    <div className="chart-count">
                                         {count}
                                     </div>
-                                    <div style={{ fontSize: '10px', textAlign: 'center', color: '#666' }}>
+                                    <div className="chart-label">
                                         {dept.length > 15 ? dept.substring(0, 15) + '...' : dept}
                                     </div>
                                 </div>
                             )) : (
-                                <div style={{ textAlign: 'center', color: '#666', width: '100%', padding: '40px' }}>
+                                <div className="chart-empty">
                                     No students found. Add students to see the chart.
                                 </div>
                             )}
@@ -114,28 +148,26 @@ function Welcome() {
                     </div>
                     <div className="panel">
                         <div className="panel-title">Total Number of Faculty per Department</div>
-                        <div style={{ padding: '20px', height: '280px', display: 'flex', alignItems: 'end', gap: '12px' }}>
-                            {facultyDepartments.length > 0 ? facultyDepartments.map(([dept, count]) => (
-                                <div key={dept} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', flex: 1 }}>
+                        <div className="chart-container">
+                            {facultyDepartments.length > 0 ? facultyDepartments.map(([dept, count], index) => (
+                                <div key={dept} className="chart-bar-item">
                                     <div 
+                                        className="chart-bar"
                                         style={{ 
-                                            background: '#28a745', 
+                                            background: getDepartmentColor(dept), 
                                             height: `${(count / maxFaculties) * 200}px`,
-                                            width: '100%',
-                                            minHeight: count > 0 ? '20px' : '0px',
-                                            borderRadius: '4px 4px 0 0',
-                                            marginBottom: '8px'
+                                            minHeight: count > 0 ? '20px' : '0px'
                                         }}
                                     />
-                                    <div style={{ fontSize: '12px', fontWeight: 'bold', textAlign: 'center' }}>
+                                    <div className="chart-count">
                                         {count}
                                     </div>
-                                    <div style={{ fontSize: '10px', textAlign: 'center', color: '#666' }}>
+                                    <div className="chart-label">
                                         {dept.length > 15 ? dept.substring(0, 15) + '...' : dept}
                                     </div>
                                 </div>
                             )) : (
-                                <div style={{ textAlign: 'center', color: '#666', width: '100%', padding: '40px' }}>
+                                <div className="chart-empty">
                                     No faculty found. Add faculty members to see the chart.
                                 </div>
                             )}

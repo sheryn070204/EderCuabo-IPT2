@@ -54,13 +54,13 @@ function Archive() {
             <aside className="sidebar">
                 <div className="brand">CONNETICUT<br/>UNIVERSITY</div>
                 <nav className="nav">
-                    <Link to="/welcome">Dashboard</Link>
-                    <Link to="/student">Student</Link>
-                    <Link to="/faculty">Faculty</Link>
-                    <Link to="/archive" className="active">Archive</Link>
-                    <Link to="/reports">Reports</Link>
-                    <Link to="/system-settings">System Settings</Link>
-                    <Link to="/profile-settings">Profile Settings</Link>
+                    <Link to="/welcome"><span className="nav-icon">📊</span> Dashboard</Link>
+                    <Link to="/student"><span className="nav-icon">🎓</span> Student</Link>
+                    <Link to="/faculty"><span className="nav-icon">👨‍🏫</span> Faculty</Link>
+                    <Link to="/archive" className="active"><span className="nav-icon">📦</span> Archive</Link>
+                    <Link to="/reports"><span className="nav-icon">📄</span> Reports</Link>
+                    <Link to="/system-settings"><span className="nav-icon">⚙️</span> System Settings</Link>
+                    <Link to="/profile-settings"><span className="nav-icon">👤</span> Profile Settings</Link>
                 </nav>
             </aside>
 
@@ -70,72 +70,54 @@ function Archive() {
                     <Link to="/profile-settings" className="user-pill">{displayName}</Link>
                 </div>
 
-                <div style={{ display: 'flex', gap: 8, marginBottom: 20, borderBottom: '2px solid #e5e7eb' }}>
+                <div className="archive-tabs">
                     <button
                         onClick={() => setActiveTab('students')}
-                        style={{
-                            padding: '12px 24px',
-                            background: activeTab === 'students' ? '#3b82f6' : 'transparent',
-                            color: activeTab === 'students' ? 'white' : '#6b7280',
-                            border: 'none',
-                            borderBottom: activeTab === 'students' ? '3px solid #3b82f6' : '3px solid transparent',
-                            cursor: 'pointer',
-                            fontWeight: 500,
-                            transition: 'all 0.2s'
-                        }}
+                        className={activeTab === 'students' ? 'archive-tab-button archive-tab-button-active' : 'archive-tab-button'}
                     >
                         Archived Students ({students.length})
                     </button>
                     <button
                         onClick={() => setActiveTab('faculties')}
-                        style={{
-                            padding: '12px 24px',
-                            background: activeTab === 'faculties' ? '#3b82f6' : 'transparent',
-                            color: activeTab === 'faculties' ? 'white' : '#6b7280',
-                            border: 'none',
-                            borderBottom: activeTab === 'faculties' ? '3px solid #3b82f6' : '3px solid transparent',
-                            cursor: 'pointer',
-                            fontWeight: 500,
-                            transition: 'all 0.2s'
-                        }}
+                        className={activeTab === 'faculties' ? 'archive-tab-button archive-tab-button-active' : 'archive-tab-button'}
                     >
                         Archived Faculties ({faculties.length})
                     </button>
                 </div>
 
-                {error ? <div style={{ color: 'red', marginBottom: 10 }}>{error}</div> : null}
+                {error ? <div className="error-message" style={{ marginBottom: 10 }}>{error}</div> : null}
 
                 {activeTab === 'students' && (
-                    <div style={{ overflowX: 'auto', background: '#fff', border: '1px solid #e5e7eb', borderRadius: 8 }}>
-                        <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+                    <div className="table-wrapper" style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 8 }}>
+                        <table className="table">
                             <thead>
-                                <tr style={{ background: '#f3f4f6' }}>
-                                    <th style={{ padding: 12, textAlign: 'left' }}>Student ID</th>
-                                    <th style={{ padding: 12, textAlign: 'left' }}>Name</th>
-                                    <th style={{ padding: 12, textAlign: 'left' }}>Email</th>
-                                    <th style={{ padding: 12, textAlign: 'left' }}>Phone</th>
-                                    <th style={{ padding: 12, textAlign: 'left' }}>Gender</th>
-                                    <th style={{ padding: 12, textAlign: 'left' }}>Course</th>
-                                    <th style={{ padding: 12, textAlign: 'left' }}>Department</th>
+                                <tr className="table-header">
+                                    <th>Student ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Gender</th>
+                                    <th>Course</th>
+                                    <th>Department</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 {students.length === 0 ? (
                                     <tr>
-                                        <td colSpan="7" style={{ padding: 40, textAlign: 'center', color: '#6b7280' }}>
+                                        <td colSpan="7" className="table-empty-large">
                                             {loading ? 'Loading...' : 'No archived students'}
                                         </td>
                                     </tr>
                                 ) : (
                                     students.map(s => (
-                                        <tr key={s.id} style={{ borderTop: '1px solid #e5e7eb' }}>
-                                            <td style={{ padding: 12 }}>{s.student_id}</td>
-                                            <td style={{ padding: 12 }}>{s.name}</td>
-                                            <td style={{ padding: 12 }}>{s.email}</td>
-                                            <td style={{ padding: 12 }}>{s.phone}</td>
-                                            <td style={{ padding: 12 }}>{s.gender}</td>
-                                            <td style={{ padding: 12 }}>{s.course}</td>
-                                            <td style={{ padding: 12 }}>{s.department}</td>
+                                        <tr key={s.id} className="table-row">
+                                            <td>{s.student_id}</td>
+                                            <td>{s.name}</td>
+                                            <td>{s.email}</td>
+                                            <td>{s.phone}</td>
+                                            <td>{s.gender}</td>
+                                            <td>{s.course}</td>
+                                            <td>{s.department}</td>
                                         </tr>
                                     ))
                                 )}
@@ -145,34 +127,34 @@ function Archive() {
                 )}
 
                 {activeTab === 'faculties' && (
-                    <div style={{ overflowX: 'auto', background: '#fff', border: '1px solid #e5e7eb', borderRadius: 8 }}>
-                        <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+                    <div className="table-wrapper" style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 8 }}>
+                        <table className="table">
                             <thead>
-                                <tr style={{ background: '#f3f4f6' }}>
-                                    <th style={{ padding: 12, textAlign: 'left' }}>Faculty ID</th>
-                                    <th style={{ padding: 12, textAlign: 'left' }}>Name</th>
-                                    <th style={{ padding: 12, textAlign: 'left' }}>Email</th>
-                                    <th style={{ padding: 12, textAlign: 'left' }}>Phone</th>
-                                    <th style={{ padding: 12, textAlign: 'left' }}>Gender</th>
-                                    <th style={{ padding: 12, textAlign: 'left' }}>Department</th>
+                                <tr className="table-header">
+                                    <th>Faculty ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Gender</th>
+                                    <th>Department</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 {faculties.length === 0 ? (
                                     <tr>
-                                        <td colSpan="6" style={{ padding: 40, textAlign: 'center', color: '#6b7280' }}>
+                                        <td colSpan="6" className="table-empty-large">
                                             {loading ? 'Loading...' : 'No archived faculties'}
                                         </td>
                                     </tr>
                                 ) : (
                                     faculties.map(f => (
-                                        <tr key={f.id} style={{ borderTop: '1px solid #e5e7eb' }}>
-                                            <td style={{ padding: 12 }}>{f.faculty_id}</td>
-                                            <td style={{ padding: 12 }}>{f.name}</td>
-                                            <td style={{ padding: 12 }}>{f.email}</td>
-                                            <td style={{ padding: 12 }}>{f.phone}</td>
-                                            <td style={{ padding: 12 }}>{f.gender}</td>
-                                            <td style={{ padding: 12 }}>{f.department}</td>
+                                        <tr key={f.id} className="table-row">
+                                            <td>{f.faculty_id}</td>
+                                            <td>{f.name}</td>
+                                            <td>{f.email}</td>
+                                            <td>{f.phone}</td>
+                                            <td>{f.gender}</td>
+                                            <td>{f.department}</td>
                                         </tr>
                                     ))
                                 )}

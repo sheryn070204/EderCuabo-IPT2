@@ -73,93 +73,73 @@ function Signup() {
     };
 
     return (
-        <div style={{ maxWidth: '400px', margin: '50px auto', padding: '20px' }}>
-            <h2>Sign Up</h2>
+        <div className="auth-container auth-container-large">
+            <h2 className="auth-title">Sign Up</h2>
 
-            <form onSubmit={handleSubmit}>
-                <div style={{ marginBottom: '15px' }}>
-                    <label>First Name:</label>
+            <form onSubmit={handleSubmit} className="auth-form">
+                <div className="auth-field auth-field-large">
+                    <label className="auth-label">First Name:</label>
                     <input
                         type="text"
                         name="first_name"
                         value={formData.first_name}
                         onChange={handleChange}
-                        style={{ 
-                            width: '100%', 
-                            padding: '8px', 
-                            marginTop: '5px',
-                            border: errors.first_name ? '1px solid red' : '1px solid #ccc'
-                        }}
+                        className={errors.first_name ? 'auth-input auth-input-error' : 'auth-input'}
                         required
                     />
                     {errors.first_name && (
-                        <span style={{ color: 'red', fontSize: '14px' }}>
+                        <span className="auth-error-inline">
                             {errors.first_name[0]}
                         </span>
                     )}
                 </div>
 
-                <div style={{ marginBottom: '15px' }}>
-                    <label>Last Name:</label>
+                <div className="auth-field auth-field-large">
+                    <label className="auth-label">Last Name:</label>
                     <input
                         type="text"
                         name="last_name"
                         value={formData.last_name}
                         onChange={handleChange}
-                        style={{ 
-                            width: '100%', 
-                            padding: '8px', 
-                            marginTop: '5px',
-                            border: errors.last_name ? '1px solid red' : '1px solid #ccc'
-                        }}
+                        className={errors.last_name ? 'auth-input auth-input-error' : 'auth-input'}
                         required
                     />
                     {errors.last_name && (
-                        <span style={{ color: 'red', fontSize: '14px' }}>
+                        <span className="auth-error-inline">
                             {errors.last_name[0]}
                         </span>
                     )}
                 </div>
 
-                <div style={{ marginBottom: '15px' }}>
-                    <label>Email:</label>
+                <div className="auth-field auth-field-large">
+                    <label className="auth-label">Email:</label>
                     <input
                         type="email"
                         name="email"
                         value={formData.email}
                         onChange={handleChange}
-                        style={{ 
-                            width: '100%', 
-                            padding: '8px', 
-                            marginTop: '5px',
-                            border: errors.email ? '1px solid red' : '1px solid #ccc'
-                        }}
+                        className={errors.email ? 'auth-input auth-input-error' : 'auth-input'}
                         required
                     />
                     {errors.email && (
-                        <span style={{ color: 'red', fontSize: '14px' }}>
+                        <span className="auth-error-inline">
                             {errors.email[0]}
                         </span>
                     )}
                 </div>
 
-                <div style={{ marginBottom: '20px' }}>
-                    <label>Password:</label>
+                <div className="auth-field auth-field-large">
+                    <label className="auth-label">Password:</label>
                     <input
                         type="password"
                         name="password"
                         value={formData.password}
                         onChange={handleChange}
-                        style={{ 
-                            width: '100%', 
-                            padding: '8px', 
-                            marginTop: '5px',
-                            border: errors.password ? '1px solid red' : '1px solid #ccc'
-                        }}
+                        className={errors.password ? 'auth-input auth-input-error' : 'auth-input'}
                         required
                     />
                     {errors.password && (
-                        <span style={{ color: 'red', fontSize: '14px' }}>
+                        <span className="auth-error-inline">
                             {errors.password[0]}
                         </span>
                     )}
@@ -168,15 +148,7 @@ function Signup() {
                 <button 
                     type="submit" 
                     disabled={loading}
-                    style={{
-                        width: '100%',
-                        padding: '10px',
-                        backgroundColor: loading ? '#ccc' : '#007bff',
-                        color: 'white',
-                        border: 'none',
-                        borderRadius: '4px',
-                        cursor: loading ? 'not-allowed' : 'pointer'
-                    }}
+                    className="auth-button auth-button-primary"
                 >
                     {loading ? 'Signing up...' : 'Sign Up'}
                 </button>

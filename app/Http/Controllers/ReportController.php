@@ -23,7 +23,7 @@ class ReportController extends Controller //the ReportController handles generat
             $query->where('course', $course); //filtering by course
         }
         $students = $query->orderBy('id', 'desc')->get([ //selecting specific fields
-            'student_id', 'name', 'email', 'phone', 'gender', 'date_of_birth', 'course', 'department' //fields to include in the report
+            'student_id', 'name', 'email', 'phone', 'gender', 'date_of_birth', 'course', 'department', 'home_address' //fields to include in the report
         ]);
 
         if ($format === 'csv') { //generating CSV report
@@ -73,7 +73,7 @@ class ReportController extends Controller //the ReportController handles generat
             $query->where('department', $department); //filtering by department
         }
         $faculties = $query->orderBy('id', 'desc')->get([ //selecting specific fields
-            'faculty_id', 'name', 'email', 'phone', 'gender', 'department' //fields to include in the report
+            'faculty_id', 'name', 'email', 'phone', 'gender', 'department', 'home_address' //fields to include in the report
         ]);
 
         if ($format === 'csv') { //generating CSV report

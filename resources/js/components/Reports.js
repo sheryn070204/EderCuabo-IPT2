@@ -83,18 +83,33 @@ function Reports() {
         window.open('/api/reports/faculties?' + params.toString(), '_blank');
     };
 
+    // Format date of birth to show only the date part (YYYY-MM-DD)
+    const formatDateOfBirth = (dateString) => {
+        if (!dateString) return '—';
+        try {
+            // If it's in ISO format (2005-05-02T00:00:00.000000Z), extract just the date part
+            if (dateString.includes('T')) {
+                return dateString.split('T')[0];
+            }
+            // If it's already in YYYY-MM-DD format, return as is
+            return dateString;
+        } catch (e) {
+            return dateString; // Return original if parsing fails
+        }
+    };
+
     return (
         <div className="dashboard">
             <aside className="sidebar">
                 <div className="brand">CONNETICUT<br/>UNIVERSITY</div>
                 <nav className="nav">
-                    <Link to="/welcome">Dashboard</Link>
-                    <Link to="/student">Student</Link>
-                    <Link to="/faculty">Faculty</Link>
-                    <Link to="/archive">Archive</Link>
-                    <Link to="/reports" className="active">Reports</Link>
-                    <Link to="/system-settings">System Settings</Link>
-                    <Link to="/profile-settings">Profile Settings</Link>
+                    <Link to="/welcome"><span className="nav-icon">📊</span> Dashboard</Link>
+                    <Link to="/student"><span className="nav-icon">🎓</span> Student</Link>
+                    <Link to="/faculty"><span className="nav-icon">👨‍🏫</span> Faculty</Link>
+                    <Link to="/archive"><span className="nav-icon">📦</span> Archive</Link>
+                    <Link to="/reports" className="active"><span className="nav-icon">📄</span> Reports</Link>
+                    <Link to="/system-settings"><span className="nav-icon">⚙️</span> System Settings</Link>
+                    <Link to="/profile-settings"><span className="nav-icon">👤</span> Profile Settings</Link>
                 </nav>
             </aside>
 
@@ -104,143 +119,177 @@ function Reports() {
                     <Link to="/profile-settings" className="user-pill">{displayName}</Link>
                 </div>
 
-                <div style={{ display: 'flex', gap: 8, marginBottom: 20, borderBottom: '2px solid #e5e7eb' }}>
+                <div className="tab-nav">
                     <button
                         onClick={() => setActiveTab('students')}
-                        style={{
-                            padding: '12px 24px',
-                            background: activeTab === 'students' ? '#3b82f6' : 'transparent',
-                            color: activeTab === 'students' ? 'white' : '#6b7280',
-                            border: 'none',
-                            borderBottom: activeTab === 'students' ? '3px solid #3b82f6' : '3px solid transparent',
-                            cursor: 'pointer',
-                            fontWeight: 500,
-                            transition: 'all 0.2s'
-                        }}
+                        className={activeTab === 'students' ? 'tab-button tab-button-active' : 'tab-button'}
                     >
                         Students Report
                     </button>
                     <button
                         onClick={() => setActiveTab('faculties')}
-                        style={{
-                            padding: '12px 24px',
-                            background: activeTab === 'faculties' ? '#3b82f6' : 'transparent',
-                            color: activeTab === 'faculties' ? 'white' : '#6b7280',
-                            border: 'none',
-                            borderBottom: activeTab === 'faculties' ? '3px solid #3b82f6' : '3px solid transparent',
-                            cursor: 'pointer',
-                            fontWeight: 500,
-                            transition: 'all 0.2s'
-                        }}
+                        className={activeTab === 'faculties' ? 'tab-button tab-button-active' : 'tab-button'}
                     >
                         Faculty Report
                     </button>
                 </div>
 
                 {activeTab === 'students' && (
-                    <div style={{ background: '#fff', padding: 16, border: '1px solid #e5e7eb', borderRadius: 8 }}>
-                        <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-                            <select value={selectedCourse} onChange={(e) => setSelectedCourse(e.target.value)}>
+                    <div className="report-panel">
+                        <div className="report-controls">
+                            <select value={selectedCourse} onChange={(e) => setSelectedCourse(e.target.value)} className="form-select">
                                 <option value="">All Courses</option>
                                 {courses.map(c => (
                                     <option key={c.id} value={c.name}>{c.name}</option>
                                 ))}
                             </select>
-                            <div style={{ display: 'flex', gap: 8 }}>
-                                <button onClick={exportStudentsCsv} style={{ padding: '8px 16px', background: '#3b82f6', color: 'white', border: 'none', borderRadius: 4, cursor: 'pointer' }}>
+                            <div className="report-controls-buttons">
+                                <button onClick={exportStudentsCsv} className="btn-export btn-export-csv">
                                     Export CSV
                                 </button>
-                                <button onClick={exportStudentsPdf} style={{ padding: '8px 16px', background: '#10b981', color: 'white', border: 'none', borderRadius: 4, cursor: 'pointer' }}>
+                                <button onClick={exportStudentsPdf} className="btn-export btn-export-pdf">
                                     Export PDF
                                 </button>
                             </div>
                         </div>
 
-                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: 16, marginTop: 16 }}>
+                        <div className="report-grid">
                             {loading ? (
                                 <div>Loading…</div>
                             ) : students.map((s, idx) => (
-                                <button key={idx} onClick={() => setDetailItem({ type: 'student', item: s })} style={{ cursor: 'pointer', padding: 0, border: 'none', background: 'transparent' }}>
-                                    <div style={{ background: '#e5e7eb', padding: 16, borderRadius: 8 }}>
-                                        <div style={{ width: 96, height: 96, borderRadius: '50%', background: '#1f2937', margin: '0 auto 12px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontSize: 42 }}>👤</div>
-                                        <div style={{ textAlign: 'center', fontWeight: 700 }}>{s.name}</div>
+                                <button key={idx} onClick={() => setDetailItem({ type: 'student', item: s })} className="report-card-button">
+                                    <div className="report-card">
+                                        <div className="report-card-avatar">👤</div>
+                                        <div className="report-card-name">{s.name}</div>
                                     </div>
                                 </button>
                             ))}
                             {!loading && students.length === 0 && (
-                                <div style={{ color: '#6b7280' }}>No students found.</div>
+                                <div className="report-empty">No students found.</div>
                             )}
                         </div>
                     </div>
                 )}
 
                 {activeTab === 'faculties' && (
-                    <div style={{ background: '#fff', padding: 16, border: '1px solid #e5e7eb', borderRadius: 8 }}>
-                        <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-                            <select value={selectedDepartment} onChange={(e) => setSelectedDepartment(e.target.value)}>
+                    <div className="report-panel">
+                        <div className="report-controls">
+                            <select value={selectedDepartment} onChange={(e) => setSelectedDepartment(e.target.value)} className="form-select">
                                 <option value="">All Departments</option>
                                 {departments.map(d => (
                                     <option key={d.id} value={d.name}>{d.name}</option>
                                 ))}
                             </select>
-                            <div style={{ display: 'flex', gap: 8 }}>
-                                <button onClick={exportFacultiesCsv} style={{ padding: '8px 16px', background: '#3b82f6', color: 'white', border: 'none', borderRadius: 4, cursor: 'pointer' }}>
+                            <div className="report-controls-buttons">
+                                <button onClick={exportFacultiesCsv} className="btn-export btn-export-csv">
                                     Export CSV
                                 </button>
-                                <button onClick={exportFacultiesPdf} style={{ padding: '8px 16px', background: '#10b981', color: 'white', border: 'none', borderRadius: 4, cursor: 'pointer' }}>
+                                <button onClick={exportFacultiesPdf} className="btn-export btn-export-pdf">
                                     Export PDF
                                 </button>
                             </div>
                         </div>
-                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: 16, marginTop: 16 }}>
+                        <div className="report-grid">
                             {loading ? (
                                 <div>Loading…</div>
                             ) : faculties.map((f, idx) => (
-                                <button key={idx} onClick={() => setDetailItem({ type: 'faculty', item: f })} style={{ cursor: 'pointer', padding: 0, border: 'none', background: 'transparent' }}>
-                                    <div style={{ background: '#e5e7eb', padding: 16, borderRadius: 8 }}>
-                                        <div style={{ width: 96, height: 96, borderRadius: '50%', background: '#1f2937', margin: '0 auto 12px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontSize: 42 }}>👤</div>
-                                        <div style={{ textAlign: 'center', fontWeight: 700 }}>{f.name}</div>
+                                <button key={idx} onClick={() => setDetailItem({ type: 'faculty', item: f })} className="report-card-button">
+                                    <div className="report-card">
+                                        <div className="report-card-avatar">👤</div>
+                                        <div className="report-card-name">{f.name}</div>
                                     </div>
                                 </button>
                             ))}
                             {!loading && faculties.length === 0 && (
-                                <div style={{ color: '#6b7280' }}>No faculty found.</div>
+                                <div className="report-empty">No faculty found.</div>
                             )}
                         </div>
                     </div>
                 )}
 
                 {detailItem && (
-                    <div onClick={() => setDetailItem(null)} style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.4)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}>
-                        <div onClick={(e) => e.stopPropagation()} style={{ background: '#fff', width: 'min(520px, 96%)', borderRadius: 8, padding: 20 }}>
-                            <div style={{ fontSize: 18, fontWeight: 700, marginBottom: 12 }}>
-                                {detailItem.type === 'student' ? 'Student' : 'Faculty'} Details
+                    <div onClick={() => setDetailItem(null)} className="modal-overlay">
+                        <div onClick={(e) => e.stopPropagation()} className="modal-content">
+                            <div className="modal-header">
+                                <div className="modal-title">
+                                    {detailItem.type === 'student' ? 'Student' : 'Faculty'} Details
+                                </div>
                             </div>
-                            {detailItem.type === 'student' ? (
-                                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-                                    <div><strong>Name:</strong> {detailItem.item.name}</div>
-                                    <div><strong>ID:</strong> {detailItem.item.student_id}</div>
-                                    <div><strong>Email:</strong> {detailItem.item.email}</div>
-                                    <div><strong>Phone:</strong> {detailItem.item.phone}</div>
-                                    <div><strong>Gender:</strong> {detailItem.item.gender}</div>
-                                    <div><strong>Date of Birth:</strong> {detailItem.item.date_of_birth || '—'}</div>
-                                    <div><strong>Course:</strong> {detailItem.item.course}</div>
-                                    <div><strong>Department:</strong> {detailItem.item.department}</div>
-                                    <div style={{ gridColumn: '1 / -1' }}><strong>Address:</strong> {detailItem.item.home_address}</div>
-                                </div>
-                            ) : (
-                                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-                                    <div><strong>Name:</strong> {detailItem.item.name}</div>
-                                    <div><strong>ID:</strong> {detailItem.item.faculty_id}</div>
-                                    <div><strong>Email:</strong> {detailItem.item.email}</div>
-                                    <div><strong>Phone:</strong> {detailItem.item.phone}</div>
-                                    <div><strong>Gender:</strong> {detailItem.item.gender}</div>
-                                    <div><strong>Department:</strong> {detailItem.item.department}</div>
-                                    <div style={{ gridColumn: '1 / -1' }}><strong>Address:</strong> {detailItem.item.home_address}</div>
-                                </div>
-                            )}
-                            <div style={{ textAlign: 'right', marginTop: 16 }}>
-                                <button onClick={() => setDetailItem(null)} style={{ padding: '8px 14px' }}>Close</button>
+                            <div className="modal-body-container">
+                                {detailItem.type === 'student' ? (
+                                    <div className="modal-body">
+                                        <div>
+                                            <strong>Name</strong>
+                                            <div>{detailItem.item.name || '—'}</div>
+                                        </div>
+                                        <div>
+                                            <strong>ID</strong>
+                                            <div>{detailItem.item.student_id || '—'}</div>
+                                        </div>
+                                        <div>
+                                            <strong>Email</strong>
+                                            <div>{detailItem.item.email || '—'}</div>
+                                        </div>
+                                        <div>
+                                            <strong>Phone</strong>
+                                            <div>{detailItem.item.phone || '—'}</div>
+                                        </div>
+                                        <div>
+                                            <strong>Gender</strong>
+                                            <div>{detailItem.item.gender || '—'}</div>
+                                        </div>
+                                        <div>
+                                            <strong>Date of Birth</strong>
+                                            <div>{formatDateOfBirth(detailItem.item.date_of_birth)}</div>
+                                        </div>
+                                        <div>
+                                            <strong>Course</strong>
+                                            <div>{detailItem.item.course || '—'}</div>
+                                        </div>
+                                        <div>
+                                            <strong>Department</strong>
+                                            <div>{detailItem.item.department || '—'}</div>
+                                        </div>
+                                        <div className="modal-body-full-width">
+                                            <strong>Address</strong>
+                                            <div>{detailItem.item.home_address || '—'}</div>
+                                        </div>
+                                    </div>
+                                ) : (
+                                    <div className="modal-body">
+                                        <div>
+                                            <strong>Name</strong>
+                                            <div>{detailItem.item.name || '—'}</div>
+                                        </div>
+                                        <div>
+                                            <strong>ID</strong>
+                                            <div>{detailItem.item.faculty_id || '—'}</div>
+                                        </div>
+                                        <div>
+                                            <strong>Email</strong>
+                                            <div>{detailItem.item.email || '—'}</div>
+                                        </div>
+                                        <div>
+                                            <strong>Phone</strong>
+                                            <div>{detailItem.item.phone || '—'}</div>
+                                        </div>
+                                        <div>
+                                            <strong>Gender</strong>
+                                            <div>{detailItem.item.gender || '—'}</div>
+                                        </div>
+                                        <div>
+                                            <strong>Department</strong>
+                                            <div>{detailItem.item.department || '—'}</div>
+                                        </div>
+                                        <div className="modal-body-full-width">
+                                            <strong>Address</strong>
+                                            <div>{detailItem.item.home_address || '—'}</div>
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
+                            <div className="modal-footer">
+                                <button onClick={() => setDetailItem(null)} className="modal-close-btn">Close</button>
                             </div>
                         </div>
                     </div>

@@ -148,12 +148,13 @@ function SystemSettings() {
             <aside className="sidebar">
                 <div className="brand">CONNETICUT<br/>UNIVERSITY</div>
                 <nav className="nav">
-                    <Link to="/welcome">Dashboard</Link>
-                    <Link to="/student">Student</Link>
-                    <Link to="/faculty">Faculty</Link>
-                    <a href="#">Archive</a>
-                    <Link to="/system-settings" className="active">System Settings</Link>
-                    <Link to="/profile-settings">Profile Settings</Link>
+                    <Link to="/welcome"><span className="nav-icon">📊</span> Dashboard</Link>
+                    <Link to="/student"><span className="nav-icon">🎓</span> Student</Link>
+                    <Link to="/faculty"><span className="nav-icon">👨‍🏫</span> Faculty</Link>
+                    <Link to="/archive"><span className="nav-icon">📦</span> Archive</Link>
+                    <Link to="/reports"><span className="nav-icon">📄</span> Reports</Link>
+                    <Link to="/system-settings" className="active"><span className="nav-icon">⚙️</span> System Settings</Link>
+                    <Link to="/profile-settings"><span className="nav-icon">👤</span> Profile Settings</Link>
                 </nav>
             </aside>
 
@@ -163,43 +164,43 @@ function SystemSettings() {
                     <Link to="/profile-settings" className="user-pill">{displayName}</Link>
                 </div>
 
-            {error ? <div style={{ color: 'red', marginBottom: 10 }}>{error}</div> : null}
+            {error ? <div className="error-message" style={{ marginBottom: 10 }}>{error}</div> : null}
 
-            <section className="panel" style={{ background: '#fff', padding: 16, border: '1px solid #e5e7eb', borderRadius: 8, marginBottom: 20 }}>
-                <div className="panel-title" style={{ fontWeight: 800, marginBottom: 10 }}>Departments</div>
-                <div style={{ display: 'flex', gap: 8, marginBottom: 12 }}>
-                    <input placeholder="Add department" value={newDept} onChange={(e) => setNewDept(e.target.value)} style={{ padding: 8, flex: 1 }} />
-                    <button onClick={addDepartment} disabled={loading}>Add Department</button>
+            <section className="panel settings-panel">
+                <div className="panel-title settings-panel-title">Departments</div>
+                <div className="settings-input-group">
+                    <input placeholder="Add department" value={newDept} onChange={(e) => setNewDept(e.target.value)} className="settings-input" />
+                    <button onClick={addDepartment} disabled={loading} className="btn-primary">Add Department</button>
                 </div>
-                <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+                <table className="table">
                     <thead>
-                        <tr style={{ background: '#f3f4f6' }}>
-                            <th style={{ textAlign: 'left', padding: 8 }}>Department Name</th>
-                            <th style={{ padding: 8 }}>Action</th>
+                        <tr className="table-header">
+                            <th>Department Name</th>
+                            <th>Action</th>
                         </tr>
                     </thead>
                     <tbody>
                         {departments.map(d => (
-                            <tr key={d.id} style={{ borderTop: '1px solid #e5e7eb' }}>
-                                <td style={{ padding: 8 }}>
+                            <tr key={d.id} className="table-row">
+                                <td>
                                     {editingDept === d.id ? (
                                         <input 
                                             value={editValues.name || d.name} 
                                             onChange={(e) => setEditValues({ ...editValues, name: e.target.value })} 
-                                            style={{ width: '100%', padding: 6 }} 
+                                            className="table-edit-input" 
                                         />
                                     ) : (
                                         d.name
                                     )}
                                 </td>
-                                <td style={{ padding: 8, textAlign: 'center' }}>
+                                <td className="table-cell-center">
                                     {editingDept === d.id ? (
                                         <>
-                                            <button onClick={() => updateDepartment(d.id, editValues.name)} disabled={loading} style={{ marginRight: 6, padding: '4px 8px' }}>Save</button>
-                                            <button onClick={() => { setEditingDept(null); setEditValues({}); }} style={{ padding: '4px 8px' }}>Cancel</button>
+                                            <button onClick={() => updateDepartment(d.id, editValues.name)} disabled={loading} className="table-action-btn">Save</button>
+                                            <button onClick={() => { setEditingDept(null); setEditValues({}); }} className="table-action-btn table-action-btn-cancel">Cancel</button>
                                         </>
                                     ) : (
-                                        <button onClick={() => { setEditingDept(d.id); setEditValues({ name: d.name }); }} style={{ padding: '4px 8px' }}>Edit</button>
+                                        <button onClick={() => { setEditingDept(d.id); setEditValues({ name: d.name }); }} className="table-action-btn">Edit</button>
                                     )}
                                 </td>
                             </tr>
@@ -208,47 +209,47 @@ function SystemSettings() {
                 </table>
             </section>
 
-            <section className="panel" style={{ background: '#fff', padding: 16, border: '1px solid #e5e7eb', borderRadius: 8 }}>
-                <div className="panel-title" style={{ fontWeight: 800, marginBottom: 10 }}>Courses</div>
-                <div style={{ display: 'flex', gap: 8, marginBottom: 12, alignItems: 'center' }}>
-                    <select value={selectedDeptId} onChange={(e) => setSelectedDeptId(e.target.value)}>
+            <section className="panel settings-panel">
+                <div className="panel-title settings-panel-title">Courses</div>
+                <div className="settings-input-group">
+                    <select value={selectedDeptId} onChange={(e) => setSelectedDeptId(e.target.value)} className="form-select">
                         <option value="">Select department</option>
                         {departments.map(d => <option key={d.id} value={d.id}>{d.name}</option>)}
                     </select>
-                    <input placeholder="Add course" value={newCourse} onChange={(e) => setNewCourse(e.target.value)} style={{ padding: 8, flex: 1 }} />
-                    <button onClick={addCourse} disabled={loading || !selectedDeptId}>Add Course</button>
+                    <input placeholder="Add course" value={newCourse} onChange={(e) => setNewCourse(e.target.value)} className="settings-input" />
+                    <button onClick={addCourse} disabled={loading || !selectedDeptId} className="btn-primary">Add Course</button>
                 </div>
-                <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+                <table className="table">
                     <thead>
-                        <tr style={{ background: '#f3f4f6' }}>
-                            <th style={{ textAlign: 'left', padding: 8 }}>Course Name</th>
-                            <th style={{ textAlign: 'left', padding: 8 }}>Department</th>
-                            <th style={{ padding: 8 }}>Action</th>
+                        <tr className="table-header">
+                            <th>Course Name</th>
+                            <th>Department</th>
+                            <th>Action</th>
                         </tr>
                     </thead>
                     <tbody>
                         {courses.map(c => (
-                            <tr key={c.id} style={{ borderTop: '1px solid #e5e7eb' }}>
-                                <td style={{ padding: 8 }}>
+                            <tr key={c.id} className="table-row">
+                                <td>
                                     {editingCourse === c.id ? (
                                         <input 
                                             value={editValues.name || c.name} 
                                             onChange={(e) => setEditValues({ ...editValues, name: e.target.value })} 
-                                            style={{ width: '100%', padding: 6 }} 
+                                            className="table-edit-input" 
                                         />
                                     ) : (
                                         c.name
                                     )}
                                 </td>
-                                <td style={{ padding: 8 }}>{c.department ? c.department.name : ''}</td>
-                                <td style={{ padding: 8, textAlign: 'center' }}>
+                                <td>{c.department ? c.department.name : ''}</td>
+                                <td className="table-cell-center">
                                     {editingCourse === c.id ? (
                                         <>
-                                            <button onClick={() => updateCourse(c.id, editValues.name)} disabled={loading} style={{ marginRight: 6, padding: '4px 8px' }}>Save</button>
-                                            <button onClick={() => { setEditingCourse(null); setEditValues({}); }} style={{ padding: '4px 8px' }}>Cancel</button>
+                                            <button onClick={() => updateCourse(c.id, editValues.name)} disabled={loading} className="table-action-btn">Save</button>
+                                            <button onClick={() => { setEditingCourse(null); setEditValues({}); }} className="table-action-btn table-action-btn-cancel">Cancel</button>
                                         </>
                                     ) : (
-                                        <button onClick={() => { setEditingCourse(c.id); setEditValues({ name: c.name }); }} style={{ padding: '4px 8px' }}>Edit</button>
+                                        <button onClick={() => { setEditingCourse(c.id); setEditValues({ name: c.name }); }} className="table-action-btn">Edit</button>
                                     )}
                                 </td>
                             </tr>

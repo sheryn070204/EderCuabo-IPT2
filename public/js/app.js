@@ -72233,28 +72233,49 @@ function Archive() {
         children: ["CONNETICUT", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("br", {}), "UNIVERSITY"]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("nav", {
         className: "nav",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
           to: "/welcome",
-          children: "Dashboard"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "nav-icon",
+            children: "\uD83D\uDCCA"
+          }), " Dashboard"]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
           to: "/student",
-          children: "Student"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "nav-icon",
+            children: "\uD83C\uDF93"
+          }), " Student"]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
           to: "/faculty",
-          children: "Faculty"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "nav-icon",
+            children: "\uD83D\uDC68\u200D\uD83C\uDFEB"
+          }), " Faculty"]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
           to: "/archive",
           className: "active",
-          children: "Archive"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "nav-icon",
+            children: "\uD83D\uDCE6"
+          }), " Archive"]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
           to: "/reports",
-          children: "Reports"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "nav-icon",
+            children: "\uD83D\uDCC4"
+          }), " Reports"]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
           to: "/system-settings",
-          children: "System Settings"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "nav-icon",
+            children: "\u2699\uFE0F"
+          }), " System Settings"]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
           to: "/profile-settings",
-          children: "Profile Settings"
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "nav-icon",
+            children: "\uD83D\uDC64"
+          }), " Profile Settings"]
         })]
       })]
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("main", {
@@ -72270,107 +72291,51 @@ function Archive() {
           children: displayName
         })]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-        style: {
-          display: 'flex',
-          gap: 8,
-          marginBottom: 20,
-          borderBottom: '2px solid #e5e7eb'
-        },
+        className: "archive-tabs",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("button", {
           onClick: function onClick() {
             return setActiveTab('students');
           },
-          style: {
-            padding: '12px 24px',
-            background: activeTab === 'students' ? '#3b82f6' : 'transparent',
-            color: activeTab === 'students' ? 'white' : '#6b7280',
-            border: 'none',
-            borderBottom: activeTab === 'students' ? '3px solid #3b82f6' : '3px solid transparent',
-            cursor: 'pointer',
-            fontWeight: 500,
-            transition: 'all 0.2s'
-          },
+          className: activeTab === 'students' ? 'archive-tab-button archive-tab-button-active' : 'archive-tab-button',
           children: ["Archived Students (", students.length, ")"]
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("button", {
           onClick: function onClick() {
             return setActiveTab('faculties');
           },
-          style: {
-            padding: '12px 24px',
-            background: activeTab === 'faculties' ? '#3b82f6' : 'transparent',
-            color: activeTab === 'faculties' ? 'white' : '#6b7280',
-            border: 'none',
-            borderBottom: activeTab === 'faculties' ? '3px solid #3b82f6' : '3px solid transparent',
-            cursor: 'pointer',
-            fontWeight: 500,
-            transition: 'all 0.2s'
-          },
+          className: activeTab === 'faculties' ? 'archive-tab-button archive-tab-button-active' : 'archive-tab-button',
           children: ["Archived Faculties (", faculties.length, ")"]
         })]
       }), error ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+        className: "error-message",
         style: {
-          color: 'red',
           marginBottom: 10
         },
         children: error
       }) : null, activeTab === 'students' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+        className: "table-wrapper",
         style: {
-          overflowX: 'auto',
           background: '#fff',
           border: '1px solid #e5e7eb',
           borderRadius: 8
         },
         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("table", {
-          style: {
-            width: '100%',
-            borderCollapse: 'collapse'
-          },
+          className: "table",
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("thead", {
             children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("tr", {
-              style: {
-                background: '#f3f4f6'
-              },
+              className: "table-header",
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
-                style: {
-                  padding: 12,
-                  textAlign: 'left'
-                },
                 children: "Student ID"
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
-                style: {
-                  padding: 12,
-                  textAlign: 'left'
-                },
                 children: "Name"
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
-                style: {
-                  padding: 12,
-                  textAlign: 'left'
-                },
                 children: "Email"
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
-                style: {
-                  padding: 12,
-                  textAlign: 'left'
-                },
                 children: "Phone"
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
-                style: {
-                  padding: 12,
-                  textAlign: 'left'
-                },
                 children: "Gender"
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
-                style: {
-                  padding: 12,
-                  textAlign: 'left'
-                },
                 children: "Course"
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
-                style: {
-                  padding: 12,
-                  textAlign: 'left'
-                },
                 children: "Department"
               })]
             })
@@ -72378,52 +72343,25 @@ function Archive() {
             children: students.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("tr", {
               children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
                 colSpan: "7",
-                style: {
-                  padding: 40,
-                  textAlign: 'center',
-                  color: '#6b7280'
-                },
+                className: "table-empty-large",
                 children: loading ? 'Loading...' : 'No archived students'
               })
             }) : students.map(function (s) {
               return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("tr", {
-                style: {
-                  borderTop: '1px solid #e5e7eb'
-                },
+                className: "table-row",
                 children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
-                  style: {
-                    padding: 12
-                  },
                   children: s.student_id
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
-                  style: {
-                    padding: 12
-                  },
                   children: s.name
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
-                  style: {
-                    padding: 12
-                  },
                   children: s.email
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
-                  style: {
-                    padding: 12
-                  },
                   children: s.phone
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
-                  style: {
-                    padding: 12
-                  },
                   children: s.gender
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
-                  style: {
-                    padding: 12
-                  },
                   children: s.course
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
-                  style: {
-                    padding: 12
-                  },
                   children: s.department
                 })]
               }, s.id);
@@ -72431,57 +72369,28 @@ function Archive() {
           })]
         })
       }), activeTab === 'faculties' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+        className: "table-wrapper",
         style: {
-          overflowX: 'auto',
           background: '#fff',
           border: '1px solid #e5e7eb',
           borderRadius: 8
         },
         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("table", {
-          style: {
-            width: '100%',
-            borderCollapse: 'collapse'
-          },
+          className: "table",
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("thead", {
             children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("tr", {
-              style: {
-                background: '#f3f4f6'
-              },
+              className: "table-header",
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
-                style: {
-                  padding: 12,
-                  textAlign: 'left'
-                },
                 children: "Faculty ID"
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
-                style: {
-                  padding: 12,
-                  textAlign: 'left'
-                },
                 children: "Name"
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
-                style: {
-                  padding: 12,
-                  textAlign: 'left'
-                },
                 children: "Email"
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
-                style: {
-                  padding: 12,
-                  textAlign: 'left'
-                },
                 children: "Phone"
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
-                style: {
-                  padding: 12,
-                  textAlign: 'left'
-                },
                 children: "Gender"
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
-                style: {
-                  padding: 12,
-                  textAlign: 'left'
-                },
                 children: "Department"
               })]
             })
@@ -72489,47 +72398,23 @@ function Archive() {
             children: faculties.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("tr", {
               children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
                 colSpan: "6",
-                style: {
-                  padding: 40,
-                  textAlign: 'center',
-                  color: '#6b7280'
-                },
+                className: "table-empty-large",
                 children: loading ? 'Loading...' : 'No archived faculties'
               })
             }) : faculties.map(function (f) {
               return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("tr", {
-                style: {
-                  borderTop: '1px solid #e5e7eb'
-                },
+                className: "table-row",
                 children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
-                  style: {
-                    padding: 12
-                  },
                   children: f.faculty_id
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
-                  style: {
-                    padding: 12
-                  },
                   children: f.name
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
-                  style: {
-                    padding: 12
-                  },
                   children: f.email
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
-                  style: {
-                    padding: 12
-                  },
                   children: f.phone
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
-                  style: {
-                    padding: 12
-                  },
                   children: f.gender
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
-                  style: {
-                    padding: 12
-                  },
                   children: f.department
                 })]
               }, f.id);
@@ -72941,28 +72826,49 @@ function Faculty() {
         children: ["CONNETICUT", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("br", {}), "UNIVERSITY"]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("nav", {
         className: "nav",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
           to: "/welcome",
-          children: "Dashboard"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "nav-icon",
+            children: "\uD83D\uDCCA"
+          }), " Dashboard"]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
           to: "/student",
-          children: "Student"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "nav-icon",
+            children: "\uD83C\uDF93"
+          }), " Student"]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
           to: "/faculty",
           className: "active",
-          children: "Faculty"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "nav-icon",
+            children: "\uD83D\uDC68\u200D\uD83C\uDFEB"
+          }), " Faculty"]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
           to: "/archive",
-          children: "Archive"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "nav-icon",
+            children: "\uD83D\uDCE6"
+          }), " Archive"]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
           to: "/reports",
-          children: "Reports"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "nav-icon",
+            children: "\uD83D\uDCC4"
+          }), " Reports"]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
           to: "/system-settings",
-          children: "System Settings"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "nav-icon",
+            children: "\u2699\uFE0F"
+          }), " System Settings"]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
           to: "/profile-settings",
-          children: "Profile Settings"
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "nav-icon",
+            children: "\uD83D\uDC64"
+          }), " Profile Settings"]
         })]
       })]
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("main", {
@@ -73014,12 +72920,7 @@ function Faculty() {
           })
         })]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-        style: {
-          display: 'flex',
-          gap: 12,
-          alignItems: 'center',
-          marginBottom: 12
-        },
+        className: "filter-bar",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
           placeholder: "Search name or ID",
           value: filters.search,
@@ -73028,10 +72929,7 @@ function Faculty() {
               search: e.target.value
             }));
           },
-          style: {
-            flex: 1,
-            padding: 8
-          }
+          className: "filter-search"
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("select", {
           value: filters.department,
           onChange: function onChange(e) {
@@ -73039,6 +72937,7 @@ function Faculty() {
               department: e.target.value
             }));
           },
+          className: "form-select",
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("option", {
             value: "",
             children: "Department"
@@ -73050,80 +72949,41 @@ function Faculty() {
           })]
         })]
       }), error ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+        className: "error-message",
         style: {
-          color: 'red',
           marginBottom: 10
         },
         children: error
       }) : null, /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-        style: {
-          overflowX: 'auto',
-          marginBottom: 16
-        },
+        className: "table-wrapper",
         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("table", {
-          style: {
-            width: '100%',
-            borderCollapse: 'collapse',
-            background: '#fff'
-          },
+          className: "table",
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("thead", {
             children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("tr", {
-              style: {
-                textAlign: 'left',
-                background: '#f3f4f6'
-              },
+              className: "table-header",
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
-                style: {
-                  padding: 8
-                },
                 children: "Faculty ID"
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
-                style: {
-                  padding: 8
-                },
                 children: "Name"
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
-                style: {
-                  padding: 8
-                },
                 children: "Email"
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
-                style: {
-                  padding: 8
-                },
                 children: "Phone"
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
-                style: {
-                  padding: 8
-                },
                 children: "Gender"
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
-                style: {
-                  padding: 8
-                },
                 children: "Home Address"
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
-                style: {
-                  padding: 8
-                },
                 children: "Department"
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
-                style: {
-                  padding: 8
-                },
                 children: "Action"
               })]
             })
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("tbody", {
             children: [faculties.map(function (f) {
               return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("tr", {
-                style: {
-                  borderTop: '1px solid #e5e7eb'
-                },
+                className: "table-row",
                 children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
-                  style: {
-                    padding: 8
-                  },
                   children: editingId === f.id ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
                     value: editValues.faculty_id || '',
                     onChange: function onChange(e) {
@@ -73131,15 +72991,9 @@ function Faculty() {
                         faculty_id: e.target.value
                       }));
                     },
-                    style: {
-                      width: '100%',
-                      padding: 4
-                    }
+                    className: "table-edit-input"
                   }) : f.faculty_id
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
-                  style: {
-                    padding: 8
-                  },
                   children: editingId === f.id ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
                     value: editValues.name || '',
                     onChange: function onChange(e) {
@@ -73147,15 +73001,9 @@ function Faculty() {
                         name: e.target.value
                       }));
                     },
-                    style: {
-                      width: '100%',
-                      padding: 4
-                    }
+                    className: "table-edit-input"
                   }) : f.name
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
-                  style: {
-                    padding: 8
-                  },
                   children: editingId === f.id ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
                     value: editValues.email || '',
                     onChange: function onChange(e) {
@@ -73163,15 +73011,9 @@ function Faculty() {
                         email: e.target.value
                       }));
                     },
-                    style: {
-                      width: '100%',
-                      padding: 4
-                    }
+                    className: "table-edit-input"
                   }) : f.email
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
-                  style: {
-                    padding: 8
-                  },
                   children: editingId === f.id ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
                     value: editValues.phone || '',
                     onChange: function onChange(e) {
@@ -73179,15 +73021,9 @@ function Faculty() {
                         phone: e.target.value
                       }));
                     },
-                    style: {
-                      width: '100%',
-                      padding: 4
-                    }
+                    className: "table-edit-input"
                   }) : f.phone
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
-                  style: {
-                    padding: 8
-                  },
                   children: editingId === f.id ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("select", {
                     value: editValues.gender || '',
                     onChange: function onChange(e) {
@@ -73195,10 +73031,7 @@ function Faculty() {
                         gender: e.target.value
                       }));
                     },
-                    style: {
-                      width: '100%',
-                      padding: 4
-                    },
+                    className: "table-edit-input",
                     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("option", {
                       value: "",
                       children: "Select"
@@ -73211,9 +73044,6 @@ function Faculty() {
                     })]
                   }) : f.gender
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
-                  style: {
-                    padding: 8
-                  },
                   children: editingId === f.id ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
                     value: editValues.home_address || '',
                     onChange: function onChange(e) {
@@ -73221,15 +73051,9 @@ function Faculty() {
                         home_address: e.target.value
                       }));
                     },
-                    style: {
-                      width: '100%',
-                      padding: 4
-                    }
+                    className: "table-edit-input"
                   }) : f.home_address
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
-                  style: {
-                    padding: 8
-                  },
                   children: editingId === f.id ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
                     value: editValues.department || '',
                     onChange: function onChange(e) {
@@ -73237,26 +73061,19 @@ function Faculty() {
                         department: e.target.value
                       }));
                     },
-                    style: {
-                      width: '100%',
-                      padding: 4
-                    }
+                    className: "table-edit-input"
                   }) : f.department
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
-                  style: {
-                    padding: 8,
-                    whiteSpace: 'nowrap'
-                  },
+                  className: "table-cell-nowrap",
                   children: editingId === f.id ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.Fragment, {
                     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
                       onClick: saveEdit,
                       disabled: loading,
-                      style: {
-                        marginRight: 6
-                      },
+                      className: "table-action-btn",
                       children: "Save"
                     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
                       onClick: cancelEdit,
+                      className: "table-action-btn table-action-btn-cancel",
                       children: "Cancel"
                     })]
                   }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.Fragment, {
@@ -73264,18 +73081,13 @@ function Faculty() {
                       onClick: function onClick() {
                         return startEdit(f);
                       },
-                      style: {
-                        marginRight: 6
-                      },
+                      className: "table-action-btn",
                       children: "Edit"
                     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
                       onClick: function onClick() {
                         return archiveFaculty(f.id);
                       },
-                      style: {
-                        background: '#dc2626',
-                        color: 'white'
-                      },
+                      className: "btn-archive",
                       children: "Archive"
                     })]
                   })
@@ -73284,40 +73096,23 @@ function Faculty() {
             }), faculties.length === 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("tr", {
               children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
                 colSpan: "8",
-                style: {
-                  padding: 12,
-                  textAlign: 'center'
-                },
+                className: "table-empty",
                 children: loading ? 'Loading…' : 'No faculty members'
               })
             })]
           })]
         })
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-        style: {
-          background: '#fff',
-          padding: 16,
-          border: '1px solid #e5e7eb',
-          borderRadius: 8
-        },
+        className: "form-container",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h3", {
-          style: {
-            marginBottom: 16
-          },
+          className: "form-title",
           children: "Add New Faculty"
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-          style: {
-            display: 'grid',
-            gridTemplateColumns: '1fr 1fr',
-            gap: 12
-          },
+          className: "form-grid",
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+            className: "form-field",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("label", {
-              style: {
-                display: 'block',
-                marginBottom: 4,
-                fontWeight: 500
-              },
+              className: "form-label",
               children: "Faculty Name"
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
               value: newFaculty.name,
@@ -73326,21 +73121,13 @@ function Faculty() {
                   name: e.target.value
                 }));
               },
-              style: {
-                width: '100%',
-                padding: 8,
-                border: '1px solid #d1d5db',
-                borderRadius: 4
-              },
+              className: "form-input",
               required: true
             })]
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+            className: "form-field",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("label", {
-              style: {
-                display: 'block',
-                marginBottom: 4,
-                fontWeight: 500
-              },
+              className: "form-label",
               children: "Faculty ID"
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
               value: newFaculty.faculty_id,
@@ -73349,21 +73136,13 @@ function Faculty() {
                   faculty_id: e.target.value
                 }));
               },
-              style: {
-                width: '100%',
-                padding: 8,
-                border: '1px solid #d1d5db',
-                borderRadius: 4
-              },
+              className: "form-input",
               required: true
             })]
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+            className: "form-field",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("label", {
-              style: {
-                display: 'block',
-                marginBottom: 4,
-                fontWeight: 500
-              },
+              className: "form-label",
               children: "Email"
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
               type: "email",
@@ -73373,21 +73152,13 @@ function Faculty() {
                   email: e.target.value
                 }));
               },
-              style: {
-                width: '100%',
-                padding: 8,
-                border: '1px solid #d1d5db',
-                borderRadius: 4
-              },
+              className: "form-input",
               required: true
             })]
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+            className: "form-field",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("label", {
-              style: {
-                display: 'block',
-                marginBottom: 4,
-                fontWeight: 500
-              },
+              className: "form-label",
               children: "Phone Number"
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
               type: "tel",
@@ -73397,21 +73168,13 @@ function Faculty() {
                   phone: e.target.value
                 }));
               },
-              style: {
-                width: '100%',
-                padding: 8,
-                border: '1px solid #d1d5db',
-                borderRadius: 4
-              },
+              className: "form-input",
               required: true
             })]
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+            className: "form-field",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("label", {
-              style: {
-                display: 'block',
-                marginBottom: 4,
-                fontWeight: 500
-              },
+              className: "form-label",
               children: "Gender"
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("select", {
               value: newFaculty.gender,
@@ -73420,12 +73183,7 @@ function Faculty() {
                   gender: e.target.value
                 }));
               },
-              style: {
-                width: '100%',
-                padding: 8,
-                border: '1px solid #d1d5db',
-                borderRadius: 4
-              },
+              className: "form-select",
               required: true,
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("option", {
                 value: "",
@@ -73439,12 +73197,9 @@ function Faculty() {
               })]
             })]
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+            className: "form-field",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("label", {
-              style: {
-                display: 'block',
-                marginBottom: 4,
-                fontWeight: 500
-              },
+              className: "form-label",
               children: "Home Address"
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
               value: newFaculty.home_address,
@@ -73453,24 +73208,16 @@ function Faculty() {
                   home_address: e.target.value
                 }));
               },
-              style: {
-                width: '100%',
-                padding: 8,
-                border: '1px solid #d1d5db',
-                borderRadius: 4
-              },
+              className: "form-input",
               required: true
             })]
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+            className: "form-field",
             style: {
               gridColumn: '1 / -1'
             },
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("label", {
-              style: {
-                display: 'block',
-                marginBottom: 4,
-                fontWeight: 500
-              },
+              className: "form-label",
               children: "Department"
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("select", {
               value: newFaculty.department,
@@ -73479,12 +73226,7 @@ function Faculty() {
                   department: e.target.value
                 }));
               },
-              style: {
-                width: '100%',
-                padding: 8,
-                border: '1px solid #d1d5db',
-                borderRadius: 4
-              },
+              className: "form-select",
               required: true,
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("option", {
                 value: "",
@@ -73498,22 +73240,11 @@ function Faculty() {
             })]
           })]
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-          style: {
-            textAlign: 'right',
-            marginTop: 16
-          },
+          className: "form-button-container",
           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
             onClick: createFaculty,
             disabled: loading,
-            style: {
-              padding: '10px 20px',
-              background: '#3b82f6',
-              color: 'white',
-              border: 'none',
-              borderRadius: 4,
-              cursor: 'pointer',
-              fontWeight: 500
-            },
+            className: "btn-primary",
             children: loading ? 'Creating...' : 'Create Faculty'
           })
         })]
@@ -73665,82 +73396,50 @@ function Login() {
     };
   }();
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-    style: {
-      maxWidth: '380px',
-      margin: '60px auto',
-      background: '#fff',
-      padding: 20,
-      borderRadius: 8,
-      border: '1px solid #e5e7eb'
-    },
+    className: "auth-container",
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h2", {
-      style: {
-        marginBottom: 16
-      },
+      className: "auth-title",
       children: "Log in"
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("form", {
       onSubmit: handleSubmit,
+      className: "auth-form",
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-        style: {
-          marginBottom: 12
-        },
+        className: "auth-field",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("label", {
+          className: "auth-label",
           children: "Email"
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
           name: "email",
           type: "email",
           value: formData.email,
           onChange: handleChange,
-          style: {
-            width: '100%',
-            padding: 8,
-            marginTop: 6
-          },
+          className: "auth-input",
           required: true
         })]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-        style: {
-          marginBottom: 16
-        },
+        className: "auth-field auth-field-large",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("label", {
+          className: "auth-label",
           children: "Password"
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
           name: "password",
           type: "password",
           value: formData.password,
           onChange: handleChange,
-          style: {
-            width: '100%',
-            padding: 8,
-            marginTop: 6
-          },
+          className: "auth-input",
           required: true
         })]
       }), error ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-        style: {
-          color: 'red',
-          marginBottom: 12
-        },
+        className: "auth-error",
         children: error
       }) : null, /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
         type: "submit",
         disabled: loading,
-        style: {
-          width: '100%',
-          padding: 10,
-          background: '#0f62fe',
-          color: '#fff',
-          border: 'none',
-          borderRadius: 6,
-          cursor: loading ? 'not-allowed' : 'pointer'
-        },
+        className: "auth-button",
         children: loading ? 'Logging in…' : 'Log in'
       })]
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-      style: {
-        marginTop: 12,
-        textAlign: 'center'
-      },
+      className: "auth-link-section",
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
         children: "Don't have an account? "
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
@@ -73975,25 +73674,43 @@ function ProfileSettings() {
         children: ["CONNETICUT", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("br", {}), "UNIVERSITY"]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("nav", {
         className: "nav",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
           to: "/welcome",
-          children: "Dashboard"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "nav-icon",
+            children: "\uD83D\uDCCA"
+          }), " Dashboard"]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
           to: "/student",
-          children: "Student"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "nav-icon",
+            children: "\uD83C\uDF93"
+          }), " Student"]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
           to: "/faculty",
-          children: "Faculty"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("a", {
-          href: "#",
-          children: "Archive"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "nav-icon",
+            children: "\uD83D\uDC68\u200D\uD83C\uDFEB"
+          }), " Faculty"]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
+          to: "/archive",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "nav-icon",
+            children: "\uD83D\uDCE6"
+          }), " Archive"]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
           to: "/system-settings",
-          children: "System Settings"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "nav-icon",
+            children: "\u2699\uFE0F"
+          }), " System Settings"]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
           to: "/profile-settings",
           className: "active",
-          children: "Profile Settings"
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "nav-icon",
+            children: "\uD83D\uDC64"
+          }), " Profile Settings"]
         })]
       })]
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("main", {
@@ -74439,6 +74156,21 @@ function Reports() {
     params.append('format', 'pdf');
     window.open('/api/reports/faculties?' + params.toString(), '_blank');
   };
+
+  // Format date of birth to show only the date part (YYYY-MM-DD)
+  var formatDateOfBirth = function formatDateOfBirth(dateString) {
+    if (!dateString) return '—';
+    try {
+      // If it's in ISO format (2005-05-02T00:00:00.000000Z), extract just the date part
+      if (dateString.includes('T')) {
+        return dateString.split('T')[0];
+      }
+      // If it's already in YYYY-MM-DD format, return as is
+      return dateString;
+    } catch (e) {
+      return dateString; // Return original if parsing fails
+    }
+  };
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
     className: "dashboard",
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("aside", {
@@ -74448,28 +74180,49 @@ function Reports() {
         children: ["CONNETICUT", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("br", {}), "UNIVERSITY"]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("nav", {
         className: "nav",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
           to: "/welcome",
-          children: "Dashboard"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "nav-icon",
+            children: "\uD83D\uDCCA"
+          }), " Dashboard"]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
           to: "/student",
-          children: "Student"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "nav-icon",
+            children: "\uD83C\uDF93"
+          }), " Student"]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
           to: "/faculty",
-          children: "Faculty"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "nav-icon",
+            children: "\uD83D\uDC68\u200D\uD83C\uDFEB"
+          }), " Faculty"]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
           to: "/archive",
-          children: "Archive"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "nav-icon",
+            children: "\uD83D\uDCE6"
+          }), " Archive"]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
           to: "/reports",
           className: "active",
-          children: "Reports"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "nav-icon",
+            children: "\uD83D\uDCC4"
+          }), " Reports"]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
           to: "/system-settings",
-          children: "System Settings"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "nav-icon",
+            children: "\u2699\uFE0F"
+          }), " System Settings"]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
           to: "/profile-settings",
-          children: "Profile Settings"
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "nav-icon",
+            children: "\uD83D\uDC64"
+          }), " Profile Settings"]
         })]
       })]
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("main", {
@@ -74485,61 +74238,30 @@ function Reports() {
           children: displayName
         })]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-        style: {
-          display: 'flex',
-          gap: 8,
-          marginBottom: 20,
-          borderBottom: '2px solid #e5e7eb'
-        },
+        className: "tab-nav",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
           onClick: function onClick() {
             return setActiveTab('students');
           },
-          style: {
-            padding: '12px 24px',
-            background: activeTab === 'students' ? '#3b82f6' : 'transparent',
-            color: activeTab === 'students' ? 'white' : '#6b7280',
-            border: 'none',
-            borderBottom: activeTab === 'students' ? '3px solid #3b82f6' : '3px solid transparent',
-            cursor: 'pointer',
-            fontWeight: 500,
-            transition: 'all 0.2s'
-          },
+          className: activeTab === 'students' ? 'tab-button tab-button-active' : 'tab-button',
           children: "Students Report"
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
           onClick: function onClick() {
             return setActiveTab('faculties');
           },
-          style: {
-            padding: '12px 24px',
-            background: activeTab === 'faculties' ? '#3b82f6' : 'transparent',
-            color: activeTab === 'faculties' ? 'white' : '#6b7280',
-            border: 'none',
-            borderBottom: activeTab === 'faculties' ? '3px solid #3b82f6' : '3px solid transparent',
-            cursor: 'pointer',
-            fontWeight: 500,
-            transition: 'all 0.2s'
-          },
+          className: activeTab === 'faculties' ? 'tab-button tab-button-active' : 'tab-button',
           children: "Faculty Report"
         })]
       }), activeTab === 'students' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-        style: {
-          background: '#fff',
-          padding: 16,
-          border: '1px solid #e5e7eb',
-          borderRadius: 8
-        },
+        className: "report-panel",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-          style: {
-            display: 'flex',
-            gap: 12,
-            alignItems: 'center'
-          },
+          className: "report-controls",
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("select", {
             value: selectedCourse,
             onChange: function onChange(e) {
               return setSelectedCourse(e.target.value);
             },
+            className: "form-select",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("option", {
               value: "",
               children: "All Courses"
@@ -74550,41 +74272,19 @@ function Reports() {
               }, c.id);
             })]
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-            style: {
-              display: 'flex',
-              gap: 8
-            },
+            className: "report-controls-buttons",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
               onClick: exportStudentsCsv,
-              style: {
-                padding: '8px 16px',
-                background: '#3b82f6',
-                color: 'white',
-                border: 'none',
-                borderRadius: 4,
-                cursor: 'pointer'
-              },
+              className: "btn-export btn-export-csv",
               children: "Export CSV"
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
               onClick: exportStudentsPdf,
-              style: {
-                padding: '8px 16px',
-                background: '#10b981',
-                color: 'white',
-                border: 'none',
-                borderRadius: 4,
-                cursor: 'pointer'
-              },
+              className: "btn-export btn-export-pdf",
               children: "Export PDF"
             })]
           })]
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-          style: {
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))',
-            gap: 16,
-            marginTop: 16
-          },
+          className: "report-grid",
           children: [loading ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
             children: "Loading\u2026"
           }) : students.map(function (s, idx) {
@@ -74595,66 +74295,33 @@ function Reports() {
                   item: s
                 });
               },
-              style: {
-                cursor: 'pointer',
-                padding: 0,
-                border: 'none',
-                background: 'transparent'
-              },
+              className: "report-card-button",
               children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-                style: {
-                  background: '#e5e7eb',
-                  padding: 16,
-                  borderRadius: 8
-                },
+                className: "report-card",
                 children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-                  style: {
-                    width: 96,
-                    height: 96,
-                    borderRadius: '50%',
-                    background: '#1f2937',
-                    margin: '0 auto 12px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    color: 'white',
-                    fontSize: 42
-                  },
+                  className: "report-card-avatar",
                   children: "\uD83D\uDC64"
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-                  style: {
-                    textAlign: 'center',
-                    fontWeight: 700
-                  },
+                  className: "report-card-name",
                   children: s.name
                 })]
               })
             }, idx);
           }), !loading && students.length === 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-            style: {
-              color: '#6b7280'
-            },
+            className: "report-empty",
             children: "No students found."
           })]
         })]
       }), activeTab === 'faculties' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-        style: {
-          background: '#fff',
-          padding: 16,
-          border: '1px solid #e5e7eb',
-          borderRadius: 8
-        },
+        className: "report-panel",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-          style: {
-            display: 'flex',
-            gap: 12,
-            alignItems: 'center'
-          },
+          className: "report-controls",
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("select", {
             value: selectedDepartment,
             onChange: function onChange(e) {
               return setSelectedDepartment(e.target.value);
             },
+            className: "form-select",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("option", {
               value: "",
               children: "All Departments"
@@ -74665,41 +74332,19 @@ function Reports() {
               }, d.id);
             })]
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-            style: {
-              display: 'flex',
-              gap: 8
-            },
+            className: "report-controls-buttons",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
               onClick: exportFacultiesCsv,
-              style: {
-                padding: '8px 16px',
-                background: '#3b82f6',
-                color: 'white',
-                border: 'none',
-                borderRadius: 4,
-                cursor: 'pointer'
-              },
+              className: "btn-export btn-export-csv",
               children: "Export CSV"
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
               onClick: exportFacultiesPdf,
-              style: {
-                padding: '8px 16px',
-                background: '#10b981',
-                color: 'white',
-                border: 'none',
-                borderRadius: 4,
-                cursor: 'pointer'
-              },
+              className: "btn-export btn-export-pdf",
               children: "Export PDF"
             })]
           })]
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-          style: {
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))',
-            gap: 16,
-            marginTop: 16
-          },
+          className: "report-grid",
           children: [loading ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
             children: "Loading\u2026"
           }) : faculties.map(function (f, idx) {
@@ -74710,45 +74355,20 @@ function Reports() {
                   item: f
                 });
               },
-              style: {
-                cursor: 'pointer',
-                padding: 0,
-                border: 'none',
-                background: 'transparent'
-              },
+              className: "report-card-button",
               children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-                style: {
-                  background: '#e5e7eb',
-                  padding: 16,
-                  borderRadius: 8
-                },
+                className: "report-card",
                 children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-                  style: {
-                    width: 96,
-                    height: 96,
-                    borderRadius: '50%',
-                    background: '#1f2937',
-                    margin: '0 auto 12px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    color: 'white',
-                    fontSize: 42
-                  },
+                  className: "report-card-avatar",
                   children: "\uD83D\uDC64"
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-                  style: {
-                    textAlign: 'center',
-                    fontWeight: 700
-                  },
+                  className: "report-card-name",
                   children: f.name
                 })]
               })
             }, idx);
           }), !loading && faculties.length === 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-            style: {
-              color: '#6b7280'
-            },
+            className: "report-empty",
             children: "No faculty found."
           })]
         })]
@@ -74756,128 +74376,132 @@ function Reports() {
         onClick: function onClick() {
           return setDetailItem(null);
         },
-        style: {
-          position: 'fixed',
-          inset: 0,
-          background: 'rgba(0,0,0,0.4)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          padding: 16
-        },
+        className: "modal-overlay",
         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
           onClick: function onClick(e) {
             return e.stopPropagation();
           },
-          style: {
-            background: '#fff',
-            width: 'min(520px, 96%)',
-            borderRadius: 8,
-            padding: 20
-          },
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-            style: {
-              fontSize: 18,
-              fontWeight: 700,
-              marginBottom: 12
-            },
-            children: [detailItem.type === 'student' ? 'Student' : 'Faculty', " Details"]
-          }), detailItem.type === 'student' ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-            style: {
-              display: 'grid',
-              gridTemplateColumns: '1fr 1fr',
-              gap: 8
-            },
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("strong", {
-                children: "Name:"
-              }), " ", detailItem.item.name]
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("strong", {
-                children: "ID:"
-              }), " ", detailItem.item.student_id]
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("strong", {
-                children: "Email:"
-              }), " ", detailItem.item.email]
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("strong", {
-                children: "Phone:"
-              }), " ", detailItem.item.phone]
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("strong", {
-                children: "Gender:"
-              }), " ", detailItem.item.gender]
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("strong", {
-                children: "Date of Birth:"
-              }), " ", detailItem.item.date_of_birth || '—']
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("strong", {
-                children: "Course:"
-              }), " ", detailItem.item.course]
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("strong", {
-                children: "Department:"
-              }), " ", detailItem.item.department]
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-              style: {
-                gridColumn: '1 / -1'
-              },
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("strong", {
-                children: "Address:"
-              }), " ", detailItem.item.home_address]
-            })]
-          }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-            style: {
-              display: 'grid',
-              gridTemplateColumns: '1fr 1fr',
-              gap: 8
-            },
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("strong", {
-                children: "Name:"
-              }), " ", detailItem.item.name]
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("strong", {
-                children: "ID:"
-              }), " ", detailItem.item.faculty_id]
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("strong", {
-                children: "Email:"
-              }), " ", detailItem.item.email]
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("strong", {
-                children: "Phone:"
-              }), " ", detailItem.item.phone]
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("strong", {
-                children: "Gender:"
-              }), " ", detailItem.item.gender]
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("strong", {
-                children: "Department:"
-              }), " ", detailItem.item.department]
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-              style: {
-                gridColumn: '1 / -1'
-              },
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("strong", {
-                children: "Address:"
-              }), " ", detailItem.item.home_address]
-            })]
+          className: "modal-content",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+            className: "modal-header",
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+              className: "modal-title",
+              children: [detailItem.type === 'student' ? 'Student' : 'Faculty', " Details"]
+            })
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-            style: {
-              textAlign: 'right',
-              marginTop: 16
-            },
+            className: "modal-body-container",
+            children: detailItem.type === 'student' ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+              className: "modal-body",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("strong", {
+                  children: "Name"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+                  children: detailItem.item.name || '—'
+                })]
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("strong", {
+                  children: "ID"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+                  children: detailItem.item.student_id || '—'
+                })]
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("strong", {
+                  children: "Email"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+                  children: detailItem.item.email || '—'
+                })]
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("strong", {
+                  children: "Phone"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+                  children: detailItem.item.phone || '—'
+                })]
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("strong", {
+                  children: "Gender"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+                  children: detailItem.item.gender || '—'
+                })]
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("strong", {
+                  children: "Date of Birth"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+                  children: formatDateOfBirth(detailItem.item.date_of_birth)
+                })]
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("strong", {
+                  children: "Course"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+                  children: detailItem.item.course || '—'
+                })]
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("strong", {
+                  children: "Department"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+                  children: detailItem.item.department || '—'
+                })]
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+                className: "modal-body-full-width",
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("strong", {
+                  children: "Address"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+                  children: detailItem.item.home_address || '—'
+                })]
+              })]
+            }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+              className: "modal-body",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("strong", {
+                  children: "Name"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+                  children: detailItem.item.name || '—'
+                })]
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("strong", {
+                  children: "ID"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+                  children: detailItem.item.faculty_id || '—'
+                })]
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("strong", {
+                  children: "Email"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+                  children: detailItem.item.email || '—'
+                })]
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("strong", {
+                  children: "Phone"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+                  children: detailItem.item.phone || '—'
+                })]
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("strong", {
+                  children: "Gender"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+                  children: detailItem.item.gender || '—'
+                })]
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("strong", {
+                  children: "Department"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+                  children: detailItem.item.department || '—'
+                })]
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+                className: "modal-body-full-width",
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("strong", {
+                  children: "Address"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+                  children: detailItem.item.home_address || '—'
+                })]
+              })]
+            })
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+            className: "modal-footer",
             children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
               onClick: function onClick() {
                 return setDetailItem(null);
               },
-              style: {
-                padding: '8px 14px'
-              },
+              className: "modal-close-btn",
               children: "Close"
             })
           })]
@@ -75134,127 +74758,81 @@ function Signup() {
     };
   }();
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-    style: {
-      maxWidth: '400px',
-      margin: '50px auto',
-      padding: '20px'
-    },
+    className: "auth-container auth-container-large",
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h2", {
+      className: "auth-title",
       children: "Sign Up"
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("form", {
       onSubmit: handleSubmit,
+      className: "auth-form",
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-        style: {
-          marginBottom: '15px'
-        },
+        className: "auth-field auth-field-large",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("label", {
+          className: "auth-label",
           children: "First Name:"
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
           type: "text",
           name: "first_name",
           value: formData.first_name,
           onChange: handleChange,
-          style: {
-            width: '100%',
-            padding: '8px',
-            marginTop: '5px',
-            border: errors.first_name ? '1px solid red' : '1px solid #ccc'
-          },
+          className: errors.first_name ? 'auth-input auth-input-error' : 'auth-input',
           required: true
         }), errors.first_name && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
-          style: {
-            color: 'red',
-            fontSize: '14px'
-          },
+          className: "auth-error-inline",
           children: errors.first_name[0]
         })]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-        style: {
-          marginBottom: '15px'
-        },
+        className: "auth-field auth-field-large",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("label", {
+          className: "auth-label",
           children: "Last Name:"
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
           type: "text",
           name: "last_name",
           value: formData.last_name,
           onChange: handleChange,
-          style: {
-            width: '100%',
-            padding: '8px',
-            marginTop: '5px',
-            border: errors.last_name ? '1px solid red' : '1px solid #ccc'
-          },
+          className: errors.last_name ? 'auth-input auth-input-error' : 'auth-input',
           required: true
         }), errors.last_name && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
-          style: {
-            color: 'red',
-            fontSize: '14px'
-          },
+          className: "auth-error-inline",
           children: errors.last_name[0]
         })]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-        style: {
-          marginBottom: '15px'
-        },
+        className: "auth-field auth-field-large",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("label", {
+          className: "auth-label",
           children: "Email:"
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
           type: "email",
           name: "email",
           value: formData.email,
           onChange: handleChange,
-          style: {
-            width: '100%',
-            padding: '8px',
-            marginTop: '5px',
-            border: errors.email ? '1px solid red' : '1px solid #ccc'
-          },
+          className: errors.email ? 'auth-input auth-input-error' : 'auth-input',
           required: true
         }), errors.email && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
-          style: {
-            color: 'red',
-            fontSize: '14px'
-          },
+          className: "auth-error-inline",
           children: errors.email[0]
         })]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-        style: {
-          marginBottom: '20px'
-        },
+        className: "auth-field auth-field-large",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("label", {
+          className: "auth-label",
           children: "Password:"
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
           type: "password",
           name: "password",
           value: formData.password,
           onChange: handleChange,
-          style: {
-            width: '100%',
-            padding: '8px',
-            marginTop: '5px',
-            border: errors.password ? '1px solid red' : '1px solid #ccc'
-          },
+          className: errors.password ? 'auth-input auth-input-error' : 'auth-input',
           required: true
         }), errors.password && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
-          style: {
-            color: 'red',
-            fontSize: '14px'
-          },
+          className: "auth-error-inline",
           children: errors.password[0]
         })]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
         type: "submit",
         disabled: loading,
-        style: {
-          width: '100%',
-          padding: '10px',
-          backgroundColor: loading ? '#ccc' : '#007bff',
-          color: 'white',
-          border: 'none',
-          borderRadius: '4px',
-          cursor: loading ? 'not-allowed' : 'pointer'
-        },
+        className: "auth-button auth-button-primary",
         children: loading ? 'Signing up...' : 'Sign Up'
       })]
     })]
@@ -75711,28 +75289,49 @@ function Student() {
         children: ["CONNETICUT", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("br", {}), "UNIVERSITY"]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("nav", {
         className: "nav",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
           to: "/welcome",
-          children: "Dashboard"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "nav-icon",
+            children: "\uD83D\uDCCA"
+          }), " Dashboard"]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
           to: "/student",
           className: "active",
-          children: "Student"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "nav-icon",
+            children: "\uD83C\uDF93"
+          }), " Student"]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
           to: "/faculty",
-          children: "Faculty"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "nav-icon",
+            children: "\uD83D\uDC68\u200D\uD83C\uDFEB"
+          }), " Faculty"]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
           to: "/archive",
-          children: "Archive"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "nav-icon",
+            children: "\uD83D\uDCE6"
+          }), " Archive"]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
           to: "/reports",
-          children: "Reports"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "nav-icon",
+            children: "\uD83D\uDCC4"
+          }), " Reports"]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
           to: "/system-settings",
-          children: "System Settings"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "nav-icon",
+            children: "\u2699\uFE0F"
+          }), " System Settings"]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
           to: "/profile-settings",
-          children: "Profile Settings"
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "nav-icon",
+            children: "\uD83D\uDC64"
+          }), " Profile Settings"]
         })]
       })]
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("main", {
@@ -75784,12 +75383,7 @@ function Student() {
           })
         })]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-        style: {
-          display: 'flex',
-          gap: 12,
-          alignItems: 'center',
-          marginBottom: 12
-        },
+        className: "filter-bar",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
           placeholder: "Search name or ID",
           value: filters.search,
@@ -75798,10 +75392,7 @@ function Student() {
               search: e.target.value
             }));
           },
-          style: {
-            flex: 1,
-            padding: 8
-          }
+          className: "filter-search"
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("select", {
           value: filters.department,
           onChange: function onChange(e) {
@@ -75810,6 +75401,7 @@ function Student() {
               course: ''
             }));
           },
+          className: "form-select",
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("option", {
             value: "",
             children: "Department"
@@ -75826,6 +75418,7 @@ function Student() {
               course: e.target.value
             }));
           },
+          className: "form-select",
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("option", {
             value: "",
             children: "Course"
@@ -75837,85 +75430,43 @@ function Student() {
           })]
         })]
       }), error ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+        className: "error-message",
         style: {
-          color: 'red',
           marginBottom: 10
         },
         children: error
       }) : null, /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-        style: {
-          overflowX: 'auto',
-          marginBottom: 16
-        },
+        className: "table-wrapper",
         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("table", {
-          style: {
-            width: '100%',
-            borderCollapse: 'collapse',
-            background: '#fff'
-          },
+          className: "table",
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("thead", {
             children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("tr", {
-              style: {
-                textAlign: 'left',
-                background: '#f3f4f6'
-              },
+              className: "table-header",
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
-                style: {
-                  padding: 8
-                },
                 children: "Student ID"
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
-                style: {
-                  padding: 8
-                },
                 children: "Name"
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
-                style: {
-                  padding: 8
-                },
                 children: "Email"
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
-                style: {
-                  padding: 8
-                },
                 children: "Phone"
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
-                style: {
-                  padding: 8
-                },
                 children: "Gender"
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
-                style: {
-                  padding: 8
-                },
                 children: "Home Address"
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
-                style: {
-                  padding: 8
-                },
                 children: "Course"
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
-                style: {
-                  padding: 8
-                },
                 children: "Department"
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
-                style: {
-                  padding: 8
-                },
                 children: "Action"
               })]
             })
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("tbody", {
             children: [students.map(function (s) {
               return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("tr", {
-                style: {
-                  borderTop: '1px solid #e5e7eb'
-                },
+                className: "table-row",
                 children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
-                  style: {
-                    padding: 8
-                  },
                   children: editingId === s.id ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
                     value: editValues.student_id || '',
                     onChange: function onChange(e) {
@@ -75923,15 +75474,9 @@ function Student() {
                         student_id: e.target.value
                       }));
                     },
-                    style: {
-                      width: '100%',
-                      padding: 4
-                    }
+                    className: "table-edit-input"
                   }) : s.student_id
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
-                  style: {
-                    padding: 8
-                  },
                   children: editingId === s.id ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
                     value: editValues.name || '',
                     onChange: function onChange(e) {
@@ -75939,15 +75484,9 @@ function Student() {
                         name: e.target.value
                       }));
                     },
-                    style: {
-                      width: '100%',
-                      padding: 4
-                    }
+                    className: "table-edit-input"
                   }) : s.name
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
-                  style: {
-                    padding: 8
-                  },
                   children: editingId === s.id ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
                     value: editValues.email || '',
                     onChange: function onChange(e) {
@@ -75955,15 +75494,9 @@ function Student() {
                         email: e.target.value
                       }));
                     },
-                    style: {
-                      width: '100%',
-                      padding: 4
-                    }
+                    className: "table-edit-input"
                   }) : s.email
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
-                  style: {
-                    padding: 8
-                  },
                   children: editingId === s.id ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
                     value: editValues.phone || '',
                     onChange: function onChange(e) {
@@ -75971,15 +75504,9 @@ function Student() {
                         phone: e.target.value
                       }));
                     },
-                    style: {
-                      width: '100%',
-                      padding: 4
-                    }
+                    className: "table-edit-input"
                   }) : s.phone
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
-                  style: {
-                    padding: 8
-                  },
                   children: editingId === s.id ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("select", {
                     value: editValues.gender || '',
                     onChange: function onChange(e) {
@@ -75987,10 +75514,7 @@ function Student() {
                         gender: e.target.value
                       }));
                     },
-                    style: {
-                      width: '100%',
-                      padding: 4
-                    },
+                    className: "table-edit-input",
                     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("option", {
                       value: "",
                       children: "Select"
@@ -76003,9 +75527,6 @@ function Student() {
                     })]
                   }) : s.gender
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
-                  style: {
-                    padding: 8
-                  },
                   children: editingId === s.id ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
                     value: editValues.home_address || '',
                     onChange: function onChange(e) {
@@ -76013,15 +75534,9 @@ function Student() {
                         home_address: e.target.value
                       }));
                     },
-                    style: {
-                      width: '100%',
-                      padding: 4
-                    }
+                    className: "table-edit-input"
                   }) : s.home_address
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
-                  style: {
-                    padding: 8
-                  },
                   children: editingId === s.id ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
                     value: editValues.course || '',
                     onChange: function onChange(e) {
@@ -76029,15 +75544,9 @@ function Student() {
                         course: e.target.value
                       }));
                     },
-                    style: {
-                      width: '100%',
-                      padding: 4
-                    }
+                    className: "table-edit-input"
                   }) : s.course
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
-                  style: {
-                    padding: 8
-                  },
                   children: editingId === s.id ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
                     value: editValues.department || '',
                     onChange: function onChange(e) {
@@ -76045,26 +75554,19 @@ function Student() {
                         department: e.target.value
                       }));
                     },
-                    style: {
-                      width: '100%',
-                      padding: 4
-                    }
+                    className: "table-edit-input"
                   }) : s.department
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
-                  style: {
-                    padding: 8,
-                    whiteSpace: 'nowrap'
-                  },
+                  className: "table-cell-nowrap",
                   children: editingId === s.id ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.Fragment, {
                     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
                       onClick: saveEdit,
                       disabled: loading,
-                      style: {
-                        marginRight: 6
-                      },
+                      className: "table-action-btn",
                       children: "Save"
                     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
                       onClick: cancelEdit,
+                      className: "table-action-btn table-action-btn-cancel",
                       children: "Cancel"
                     })]
                   }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.Fragment, {
@@ -76072,18 +75574,13 @@ function Student() {
                       onClick: function onClick() {
                         return startEdit(s);
                       },
-                      style: {
-                        marginRight: 6
-                      },
+                      className: "table-action-btn",
                       children: "Edit"
                     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
                       onClick: function onClick() {
                         return archiveStudent(s.id);
                       },
-                      style: {
-                        background: '#dc2626',
-                        color: 'white'
-                      },
+                      className: "btn-archive",
                       children: "Archive"
                     })]
                   })
@@ -76092,40 +75589,23 @@ function Student() {
             }), students.length === 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("tr", {
               children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
                 colSpan: "9",
-                style: {
-                  padding: 12,
-                  textAlign: 'center'
-                },
+                className: "table-empty",
                 children: loading ? 'Loading…' : 'No students'
               })
             })]
           })]
         })
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-        style: {
-          background: '#fff',
-          padding: 16,
-          border: '1px solid #e5e7eb',
-          borderRadius: 8
-        },
+        className: "form-container",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h3", {
-          style: {
-            marginBottom: 16
-          },
+          className: "form-title",
           children: "Add New Student"
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-          style: {
-            display: 'grid',
-            gridTemplateColumns: '1fr 1fr',
-            gap: 12
-          },
+          className: "form-grid",
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+            className: "form-field",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("label", {
-              style: {
-                display: 'block',
-                marginBottom: 4,
-                fontWeight: 500
-              },
+              className: "form-label",
               children: "Student Name"
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
               value: newStudent.name,
@@ -76134,21 +75614,13 @@ function Student() {
                   name: e.target.value
                 }));
               },
-              style: {
-                width: '100%',
-                padding: 8,
-                border: '1px solid #d1d5db',
-                borderRadius: 4
-              },
+              className: "form-input",
               required: true
             })]
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+            className: "form-field",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("label", {
-              style: {
-                display: 'block',
-                marginBottom: 4,
-                fontWeight: 500
-              },
+              className: "form-label",
               children: "Student ID"
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
               value: newStudent.student_id,
@@ -76157,21 +75629,13 @@ function Student() {
                   student_id: e.target.value
                 }));
               },
-              style: {
-                width: '100%',
-                padding: 8,
-                border: '1px solid #d1d5db',
-                borderRadius: 4
-              },
+              className: "form-input",
               required: true
             })]
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+            className: "form-field",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("label", {
-              style: {
-                display: 'block',
-                marginBottom: 4,
-                fontWeight: 500
-              },
+              className: "form-label",
               children: "Email"
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
               type: "email",
@@ -76181,21 +75645,13 @@ function Student() {
                   email: e.target.value
                 }));
               },
-              style: {
-                width: '100%',
-                padding: 8,
-                border: '1px solid #d1d5db',
-                borderRadius: 4
-              },
+              className: "form-input",
               required: true
             })]
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+            className: "form-field",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("label", {
-              style: {
-                display: 'block',
-                marginBottom: 4,
-                fontWeight: 500
-              },
+              className: "form-label",
               children: "Phone Number"
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
               type: "tel",
@@ -76205,21 +75661,13 @@ function Student() {
                   phone: e.target.value
                 }));
               },
-              style: {
-                width: '100%',
-                padding: 8,
-                border: '1px solid #d1d5db',
-                borderRadius: 4
-              },
+              className: "form-input",
               required: true
             })]
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+            className: "form-field",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("label", {
-              style: {
-                display: 'block',
-                marginBottom: 4,
-                fontWeight: 500
-              },
+              className: "form-label",
               children: "Gender"
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("select", {
               value: newStudent.gender,
@@ -76228,12 +75676,7 @@ function Student() {
                   gender: e.target.value
                 }));
               },
-              style: {
-                width: '100%',
-                padding: 8,
-                border: '1px solid #d1d5db',
-                borderRadius: 4
-              },
+              className: "form-select",
               required: true,
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("option", {
                 value: "",
@@ -76247,18 +75690,12 @@ function Student() {
               })]
             })]
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+            className: "form-field",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("label", {
-              style: {
-                display: 'block',
-                marginBottom: 4,
-                fontWeight: 500
-              },
+              className: "form-label",
               children: "Date of Birth"
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-              style: {
-                display: 'flex',
-                gap: 8
-              },
+              className: "dob-group",
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("select", {
                 value: dob.month,
                 onChange: function onChange(e) {
@@ -76271,12 +75708,7 @@ function Student() {
                     date_of_birth: date
                   }));
                 },
-                style: {
-                  flex: 1,
-                  padding: 8,
-                  border: '1px solid #d1d5db',
-                  borderRadius: 4
-                },
+                className: "dob-select",
                 children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("option", {
                   value: "",
                   children: "Month"
@@ -76302,12 +75734,7 @@ function Student() {
                     date_of_birth: date
                   }));
                 },
-                style: {
-                  flex: 1,
-                  padding: 8,
-                  border: '1px solid #d1d5db',
-                  borderRadius: 4
-                },
+                className: "dob-select",
                 children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("option", {
                   value: "",
                   children: "Day"
@@ -76333,12 +75760,7 @@ function Student() {
                     date_of_birth: date
                   }));
                 },
-                style: {
-                  flex: 1,
-                  padding: 8,
-                  border: '1px solid #d1d5db',
-                  borderRadius: 4
-                },
+                className: "dob-select",
                 children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("option", {
                   value: "",
                   children: "Year"
@@ -76355,12 +75777,9 @@ function Student() {
               })]
             })]
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+            className: "form-field",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("label", {
-              style: {
-                display: 'block',
-                marginBottom: 4,
-                fontWeight: 500
-              },
+              className: "form-label",
               children: "Home Address"
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
               value: newStudent.home_address,
@@ -76369,21 +75788,13 @@ function Student() {
                   home_address: e.target.value
                 }));
               },
-              style: {
-                width: '100%',
-                padding: 8,
-                border: '1px solid #d1d5db',
-                borderRadius: 4
-              },
+              className: "form-input",
               required: true
             })]
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+            className: "form-field",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("label", {
-              style: {
-                display: 'block',
-                marginBottom: 4,
-                fontWeight: 500
-              },
+              className: "form-label",
               children: "Department"
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("select", {
               value: newStudent.department,
@@ -76393,12 +75804,7 @@ function Student() {
                   course: ''
                 }));
               },
-              style: {
-                width: '100%',
-                padding: 8,
-                border: '1px solid #d1d5db',
-                borderRadius: 4
-              },
+              className: "form-select",
               required: true,
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("option", {
                 value: "",
@@ -76411,12 +75817,9 @@ function Student() {
               })]
             })]
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+            className: "form-field",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("label", {
-              style: {
-                display: 'block',
-                marginBottom: 4,
-                fontWeight: 500
-              },
+              className: "form-label",
               children: "Course"
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("select", {
               value: newStudent.course,
@@ -76425,12 +75828,7 @@ function Student() {
                   course: e.target.value
                 }));
               },
-              style: {
-                width: '100%',
-                padding: 8,
-                border: '1px solid #d1d5db',
-                borderRadius: 4
-              },
+              className: "form-select",
               required: true,
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("option", {
                 value: "",
@@ -76444,22 +75842,11 @@ function Student() {
             })]
           })]
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-          style: {
-            textAlign: 'right',
-            marginTop: 16
-          },
+          className: "form-button-container",
           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
             onClick: createStudent,
             disabled: loading,
-            style: {
-              padding: '10px 20px',
-              background: '#3b82f6',
-              color: 'white',
-              border: 'none',
-              borderRadius: 4,
-              cursor: 'pointer',
-              fontWeight: 500
-            },
+            className: "btn-primary",
             children: loading ? 'Creating...' : 'Create Student'
           })
         })]
@@ -76856,25 +76243,49 @@ function SystemSettings() {
         children: ["CONNETICUT", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("br", {}), "UNIVERSITY"]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("nav", {
         className: "nav",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
           to: "/welcome",
-          children: "Dashboard"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "nav-icon",
+            children: "\uD83D\uDCCA"
+          }), " Dashboard"]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
           to: "/student",
-          children: "Student"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "nav-icon",
+            children: "\uD83C\uDF93"
+          }), " Student"]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
           to: "/faculty",
-          children: "Faculty"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("a", {
-          href: "#",
-          children: "Archive"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "nav-icon",
+            children: "\uD83D\uDC68\u200D\uD83C\uDFEB"
+          }), " Faculty"]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
+          to: "/archive",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "nav-icon",
+            children: "\uD83D\uDCE6"
+          }), " Archive"]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
+          to: "/reports",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "nav-icon",
+            children: "\uD83D\uDCC4"
+          }), " Reports"]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
           to: "/system-settings",
           className: "active",
-          children: "System Settings"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "nav-icon",
+            children: "\u2699\uFE0F"
+          }), " System Settings"]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
           to: "/profile-settings",
-          children: "Profile Settings"
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "nav-icon",
+            children: "\uD83D\uDC64"
+          }), " Profile Settings"]
         })]
       })]
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("main", {
@@ -76890,81 +76301,47 @@ function SystemSettings() {
           children: displayName
         })]
       }), error ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+        className: "error-message",
         style: {
-          color: 'red',
           marginBottom: 10
         },
         children: error
       }) : null, /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("section", {
-        className: "panel",
-        style: {
-          background: '#fff',
-          padding: 16,
-          border: '1px solid #e5e7eb',
-          borderRadius: 8,
-          marginBottom: 20
-        },
+        className: "panel settings-panel",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-          className: "panel-title",
-          style: {
-            fontWeight: 800,
-            marginBottom: 10
-          },
+          className: "panel-title settings-panel-title",
           children: "Departments"
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-          style: {
-            display: 'flex',
-            gap: 8,
-            marginBottom: 12
-          },
+          className: "settings-input-group",
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
             placeholder: "Add department",
             value: newDept,
             onChange: function onChange(e) {
               return setNewDept(e.target.value);
             },
-            style: {
-              padding: 8,
-              flex: 1
-            }
+            className: "settings-input"
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
             onClick: addDepartment,
             disabled: loading,
+            className: "btn-primary",
             children: "Add Department"
           })]
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("table", {
-          style: {
-            width: '100%',
-            borderCollapse: 'collapse'
-          },
+          className: "table",
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("thead", {
             children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("tr", {
-              style: {
-                background: '#f3f4f6'
-              },
+              className: "table-header",
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
-                style: {
-                  textAlign: 'left',
-                  padding: 8
-                },
                 children: "Department Name"
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
-                style: {
-                  padding: 8
-                },
                 children: "Action"
               })]
             })
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("tbody", {
             children: departments.map(function (d) {
               return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("tr", {
-                style: {
-                  borderTop: '1px solid #e5e7eb'
-                },
+                className: "table-row",
                 children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
-                  style: {
-                    padding: 8
-                  },
                   children: editingDept === d.id ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
                     value: editValues.name || d.name,
                     onChange: function onChange(e) {
@@ -76972,35 +76349,24 @@ function SystemSettings() {
                         name: e.target.value
                       }));
                     },
-                    style: {
-                      width: '100%',
-                      padding: 6
-                    }
+                    className: "table-edit-input"
                   }) : d.name
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
-                  style: {
-                    padding: 8,
-                    textAlign: 'center'
-                  },
+                  className: "table-cell-center",
                   children: editingDept === d.id ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.Fragment, {
                     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
                       onClick: function onClick() {
                         return updateDepartment(d.id, editValues.name);
                       },
                       disabled: loading,
-                      style: {
-                        marginRight: 6,
-                        padding: '4px 8px'
-                      },
+                      className: "table-action-btn",
                       children: "Save"
                     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
                       onClick: function onClick() {
                         setEditingDept(null);
                         setEditValues({});
                       },
-                      style: {
-                        padding: '4px 8px'
-                      },
+                      className: "table-action-btn table-action-btn-cancel",
                       children: "Cancel"
                     })]
                   }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
@@ -77010,9 +76376,7 @@ function SystemSettings() {
                         name: d.name
                       });
                     },
-                    style: {
-                      padding: '4px 8px'
-                    },
+                    className: "table-action-btn",
                     children: "Edit"
                   })
                 })]
@@ -77021,32 +76385,18 @@ function SystemSettings() {
           })]
         })]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("section", {
-        className: "panel",
-        style: {
-          background: '#fff',
-          padding: 16,
-          border: '1px solid #e5e7eb',
-          borderRadius: 8
-        },
+        className: "panel settings-panel",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-          className: "panel-title",
-          style: {
-            fontWeight: 800,
-            marginBottom: 10
-          },
+          className: "panel-title settings-panel-title",
           children: "Courses"
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-          style: {
-            display: 'flex',
-            gap: 8,
-            marginBottom: 12,
-            alignItems: 'center'
-          },
+          className: "settings-input-group",
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("select", {
             value: selectedDeptId,
             onChange: function onChange(e) {
               return setSelectedDeptId(e.target.value);
             },
+            className: "form-select",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("option", {
               value: "",
               children: "Select department"
@@ -77062,54 +76412,31 @@ function SystemSettings() {
             onChange: function onChange(e) {
               return setNewCourse(e.target.value);
             },
-            style: {
-              padding: 8,
-              flex: 1
-            }
+            className: "settings-input"
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
             onClick: addCourse,
             disabled: loading || !selectedDeptId,
+            className: "btn-primary",
             children: "Add Course"
           })]
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("table", {
-          style: {
-            width: '100%',
-            borderCollapse: 'collapse'
-          },
+          className: "table",
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("thead", {
             children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("tr", {
-              style: {
-                background: '#f3f4f6'
-              },
+              className: "table-header",
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
-                style: {
-                  textAlign: 'left',
-                  padding: 8
-                },
                 children: "Course Name"
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
-                style: {
-                  textAlign: 'left',
-                  padding: 8
-                },
                 children: "Department"
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
-                style: {
-                  padding: 8
-                },
                 children: "Action"
               })]
             })
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("tbody", {
             children: courses.map(function (c) {
               return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("tr", {
-                style: {
-                  borderTop: '1px solid #e5e7eb'
-                },
+                className: "table-row",
                 children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
-                  style: {
-                    padding: 8
-                  },
                   children: editingCourse === c.id ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
                     value: editValues.name || c.name,
                     onChange: function onChange(e) {
@@ -77117,40 +76444,26 @@ function SystemSettings() {
                         name: e.target.value
                       }));
                     },
-                    style: {
-                      width: '100%',
-                      padding: 6
-                    }
+                    className: "table-edit-input"
                   }) : c.name
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
-                  style: {
-                    padding: 8
-                  },
                   children: c.department ? c.department.name : ''
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
-                  style: {
-                    padding: 8,
-                    textAlign: 'center'
-                  },
+                  className: "table-cell-center",
                   children: editingCourse === c.id ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.Fragment, {
                     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
                       onClick: function onClick() {
                         return updateCourse(c.id, editValues.name);
                       },
                       disabled: loading,
-                      style: {
-                        marginRight: 6,
-                        padding: '4px 8px'
-                      },
+                      className: "table-action-btn",
                       children: "Save"
                     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
                       onClick: function onClick() {
                         setEditingCourse(null);
                         setEditValues({});
                       },
-                      style: {
-                        padding: '4px 8px'
-                      },
+                      className: "table-action-btn table-action-btn-cancel",
                       children: "Cancel"
                     })]
                   }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
@@ -77160,9 +76473,7 @@ function SystemSettings() {
                         name: c.name
                       });
                     },
-                    style: {
-                      padding: '4px 8px'
-                    },
+                    className: "table-action-btn",
                     children: "Edit"
                   })
                 })]
@@ -77821,6 +77132,60 @@ function Welcome() {
   var departments = Object.entries(stats.students_by_department);
   var maxFaculties = Math.max.apply(Math, _toConsumableArray(Object.values(stats.faculties_by_department)).concat([1]));
   var facultyDepartments = Object.entries(stats.faculties_by_department);
+
+  // Color palette for different departments
+  var departmentColors = ['#007bff',
+  // Blue
+  '#28a745',
+  // Green
+  '#ffc107',
+  // Amber
+  '#dc3545',
+  // Red
+  '#17a2b8',
+  // Cyan
+  '#6f42c1',
+  // Purple
+  '#fd7e14',
+  // Orange
+  '#20c997',
+  // Teal
+  '#e83e8c',
+  // Pink
+  '#6c757d',
+  // Gray
+  '#0056b3',
+  // Dark Blue
+  '#155724',
+  // Dark Green
+  '#856404',
+  // Dark Amber
+  '#721c24',
+  // Dark Red
+  '#0c5460',
+  // Dark Cyan
+  '#4a148c',
+  // Dark Purple
+  '#b84300',
+  // Dark Orange
+  '#0d6efd',
+  // Primary Blue
+  '#198754',
+  // Success Green
+  '#ff006e' // Hot Pink
+  ];
+
+  // Function to get color for a department based on department name
+  // This ensures the same department gets the same color in both charts
+  var getDepartmentColor = function getDepartmentColor(deptName) {
+    // Create a simple hash from the department name to get a consistent index
+    var hash = 0;
+    for (var i = 0; i < deptName.length; i++) {
+      hash = deptName.charCodeAt(i) + ((hash << 5) - hash);
+    }
+    var index = Math.abs(hash) % departmentColors.length;
+    return departmentColors[index];
+  };
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
     className: "dashboard",
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("aside", {
@@ -77830,28 +77195,49 @@ function Welcome() {
         children: ["CONNETICUT", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("br", {}), "UNIVERSITY"]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("nav", {
         className: "nav",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
           to: "/welcome",
           className: "active",
-          children: "Dashboard"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "nav-icon",
+            children: "\uD83D\uDCCA"
+          }), " Dashboard"]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
           to: "/student",
-          children: "Student"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "nav-icon",
+            children: "\uD83C\uDF93"
+          }), " Student"]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
           to: "/faculty",
-          children: "Faculty"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "nav-icon",
+            children: "\uD83D\uDC68\u200D\uD83C\uDFEB"
+          }), " Faculty"]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
           to: "/archive",
-          children: "Archive"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "nav-icon",
+            children: "\uD83D\uDCE6"
+          }), " Archive"]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
           to: "/reports",
-          children: "Reports"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "nav-icon",
+            children: "\uD83D\uDCC4"
+          }), " Reports"]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
           to: "/system-settings",
-          children: "System Settings"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "nav-icon",
+            children: "\u2699\uFE0F"
+          }), " System Settings"]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
           to: "/profile-settings",
-          children: "Profile Settings"
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "nav-icon",
+            children: "\uD83D\uDC64"
+          }), " Profile Settings"]
         })]
       })]
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("main", {
@@ -77910,56 +77296,30 @@ function Welcome() {
             className: "panel-title",
             children: "Total Number of Students per Department"
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-            style: {
-              padding: '20px',
-              height: '280px',
-              display: 'flex',
-              alignItems: 'end',
-              gap: '12px'
-            },
-            children: departments.length > 0 ? departments.map(function (_ref2) {
+            className: "chart-container",
+            children: departments.length > 0 ? departments.map(function (_ref2, index) {
               var _ref3 = _slicedToArray(_ref2, 2),
                 dept = _ref3[0],
                 count = _ref3[1];
               return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-                style: {
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  flex: 1
-                },
+                className: "chart-bar-item",
                 children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+                  className: "chart-bar",
                   style: {
-                    background: '#007bff',
+                    background: getDepartmentColor(dept),
                     height: "".concat(count / maxStudents * 200, "px"),
-                    width: '100%',
-                    minHeight: count > 0 ? '20px' : '0px',
-                    borderRadius: '4px 4px 0 0',
-                    marginBottom: '8px'
+                    minHeight: count > 0 ? '20px' : '0px'
                   }
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-                  style: {
-                    fontSize: '12px',
-                    fontWeight: 'bold',
-                    textAlign: 'center'
-                  },
+                  className: "chart-count",
                   children: count
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-                  style: {
-                    fontSize: '10px',
-                    textAlign: 'center',
-                    color: '#666'
-                  },
+                  className: "chart-label",
                   children: dept.length > 15 ? dept.substring(0, 15) + '...' : dept
                 })]
               }, dept);
             }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-              style: {
-                textAlign: 'center',
-                color: '#666',
-                width: '100%',
-                padding: '40px'
-              },
+              className: "chart-empty",
               children: "No students found. Add students to see the chart."
             })
           })]
@@ -77969,56 +77329,30 @@ function Welcome() {
             className: "panel-title",
             children: "Total Number of Faculty per Department"
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-            style: {
-              padding: '20px',
-              height: '280px',
-              display: 'flex',
-              alignItems: 'end',
-              gap: '12px'
-            },
-            children: facultyDepartments.length > 0 ? facultyDepartments.map(function (_ref4) {
+            className: "chart-container",
+            children: facultyDepartments.length > 0 ? facultyDepartments.map(function (_ref4, index) {
               var _ref5 = _slicedToArray(_ref4, 2),
                 dept = _ref5[0],
                 count = _ref5[1];
               return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-                style: {
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  flex: 1
-                },
+                className: "chart-bar-item",
                 children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+                  className: "chart-bar",
                   style: {
-                    background: '#28a745',
+                    background: getDepartmentColor(dept),
                     height: "".concat(count / maxFaculties * 200, "px"),
-                    width: '100%',
-                    minHeight: count > 0 ? '20px' : '0px',
-                    borderRadius: '4px 4px 0 0',
-                    marginBottom: '8px'
+                    minHeight: count > 0 ? '20px' : '0px'
                   }
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-                  style: {
-                    fontSize: '12px',
-                    fontWeight: 'bold',
-                    textAlign: 'center'
-                  },
+                  className: "chart-count",
                   children: count
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-                  style: {
-                    fontSize: '10px',
-                    textAlign: 'center',
-                    color: '#666'
-                  },
+                  className: "chart-label",
                   children: dept.length > 15 ? dept.substring(0, 15) + '...' : dept
                 })]
               }, dept);
             }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-              style: {
-                textAlign: 'center',
-                color: '#666',
-                width: '100%',
-                padding: '40px'
-              },
+              className: "chart-empty",
               children: "No faculty found. Add faculty members to see the chart."
             })
           })]

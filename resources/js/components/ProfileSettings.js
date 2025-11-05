@@ -123,12 +123,12 @@ function ProfileSettings() {
             <aside className="sidebar">
                 <div className="brand">CONNETICUT<br/>UNIVERSITY</div>
                 <nav className="nav">
-                    <Link to="/welcome">Dashboard</Link>
-                    <Link to="/student">Student</Link>
-                    <Link to="/faculty">Faculty</Link>
-                    <a href="#">Archive</a>
-                    <Link to="/system-settings">System Settings</Link>
-                    <Link to="/profile-settings" className="active">Profile Settings</Link>
+                    <Link to="/welcome"><span className="nav-icon">📊</span> Dashboard</Link>
+                    <Link to="/student"><span className="nav-icon">🎓</span> Student</Link>
+                    <Link to="/faculty"><span className="nav-icon">👨‍🏫</span> Faculty</Link>
+                    <Link to="/archive"><span className="nav-icon">📦</span> Archive</Link>
+                    <Link to="/system-settings"><span className="nav-icon">⚙️</span> System Settings</Link>
+                    <Link to="/profile-settings" className="active"><span className="nav-icon">👤</span> Profile Settings</Link>
                 </nav>
             </aside>
 

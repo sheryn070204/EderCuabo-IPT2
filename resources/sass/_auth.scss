@@ -1,0 +1,100 @@
+// Authentication pages (Login, Signup) styles
+
+// Auth container
+.auth-container {
+  max-width: 380px;
+  margin: 60px auto;
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+}
+
+.auth-container-large {
+  max-width: 400px;
+  margin: 50px auto;
+  padding: 20px;
+}
+
+// Auth title
+.auth-title {
+  margin-bottom: 16px;
+}
+
+// Auth form
+.auth-form {
+  // Empty - can be extended if needed
+}
+
+// Auth form field
+.auth-field {
+  margin-bottom: 12px;
+}
+
+.auth-field-large {
+  margin-bottom: 15px;
+}
+
+// Auth label
+.auth-label {
+  display: block;
+}
+
+// Auth input
+.auth-input {
+  width: 100%;
+  padding: 8px;
+  margin-top: 6px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.auth-input-error {
+  border: 1px solid red;
+}
+
+// Auth error message
+.auth-error {
+  color: red;
+  margin-bottom: 12px;
+}
+
+.auth-error-inline {
+  color: red;
+  font-size: 14px;
+}
+
+// Auth button
+.auth-button {
+  width: 100%;
+  padding: 10px;
+  background: #0f62fe;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.auth-button:hover {
+  background: #0050e6;
+}
+
+.auth-button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.auth-button-primary {
+  background: #007bff;
+}
+
+.auth-button-primary:hover {
+  background: #0056b3;
+}
+
+// Auth link section
+.auth-link-section {
+  margin-top: 12px;
+  text-align: center;
+}
+

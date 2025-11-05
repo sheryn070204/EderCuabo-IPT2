@@ -1,0 +1,85 @@
+// Shared table styles used across components
+
+// Table wrapper (for horizontal scroll)
+.table-wrapper {
+  overflow-x: auto;
+  margin-bottom: 16px;
+}
+
+// Table base styles
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+// Table header row
+.table-header {
+  text-align: left;
+  background: #f3f4f6;
+}
+
+.table-header th {
+  padding: 8px;
+}
+
+// Table body row
+.table-row {
+  border-top: 1px solid #e5e7eb;
+}
+
+.table-row td {
+  padding: 8px;
+}
+
+// Table cell with no wrap
+.table-cell-nowrap {
+  white-space: nowrap;
+}
+
+// Table cell with center alignment
+.table-cell-center {
+  text-align: center;
+}
+
+// Table empty state
+.table-empty {
+  padding: 12px;
+  text-align: center;
+}
+
+.table-empty-large {
+  padding: 40px;
+  text-align: center;
+  color: #6b7280;
+}
+
+// Inline edit input
+.table-edit-input {
+  width: 100%;
+  padding: 4px;
+}
+
+// Table action buttons
+.table-action-btn {
+  margin-right: 6px;
+  padding: 4px 8px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  background: #3b82f6;
+  color: white;
+}
+
+.table-action-btn:hover {
+  background: #2563eb;
+}
+
+.table-action-btn-cancel {
+  background: #6c757d;
+}
+
+.table-action-btn-cancel:hover {
+  background: #5a6268;
+}
+

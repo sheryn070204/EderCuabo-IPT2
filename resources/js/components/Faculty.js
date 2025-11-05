@@ -165,13 +165,13 @@ function Faculty() {
             <aside className="sidebar">
                 <div className="brand">CONNETICUT<br/>UNIVERSITY</div>
                 <nav className="nav">
-                    <Link to="/welcome">Dashboard</Link>
-                    <Link to="/student">Student</Link>
-                    <Link to="/faculty" className="active">Faculty</Link>
-                    <Link to="/archive">Archive</Link>
-                    <Link to="/reports">Reports</Link>
-                    <Link to="/system-settings">System Settings</Link>
-                    <Link to="/profile-settings">Profile Settings</Link>
+                    <Link to="/welcome"><span className="nav-icon">📊</span> Dashboard</Link>
+                    <Link to="/student"><span className="nav-icon">🎓</span> Student</Link>
+                    <Link to="/faculty" className="active"><span className="nav-icon">👨‍🏫</span> Faculty</Link>
+                    <Link to="/archive"><span className="nav-icon">📦</span> Archive</Link>
+                    <Link to="/reports"><span className="nav-icon">📄</span> Reports</Link>
+                    <Link to="/system-settings"><span className="nav-icon">⚙️</span> System Settings</Link>
+                    <Link to="/profile-settings"><span className="nav-icon">👤</span> Profile Settings</Link>
                 </nav>
             </aside>
 
@@ -202,126 +202,126 @@ function Faculty() {
                     </div>
                 </section>
 
-            <div style={{ display: 'flex', gap: 12, alignItems: 'center', marginBottom: 12 }}>
+            <div className="filter-bar">
                 <input
                     placeholder="Search name or ID"
                     value={filters.search}
                     onChange={(e) => setFilters({ ...filters, search: e.target.value })}
-                    style={{ flex: 1, padding: 8 }}
+                    className="filter-search"
                 />
-                <select value={filters.department} onChange={(e) => setFilters({ ...filters, department: e.target.value })}>
+                <select value={filters.department} onChange={(e) => setFilters({ ...filters, department: e.target.value })} className="form-select">
                     <option value="">Department</option>
                     {deptList.map(d => <option key={d.id} value={d.name}>{d.name}</option>)}
                 </select>
             </div>
 
-            {error ? <div style={{ color: 'red', marginBottom: 10 }}>{error}</div> : null}
+            {error ? <div className="error-message" style={{ marginBottom: 10 }}>{error}</div> : null}
 
-            <div style={{ overflowX: 'auto', marginBottom: 16 }}>
-                <table style={{ width: '100%', borderCollapse: 'collapse', background: '#fff' }}>
+            <div className="table-wrapper">
+                <table className="table">
                     <thead>
-                        <tr style={{ textAlign: 'left', background: '#f3f4f6' }}>
-                            <th style={{ padding: 8 }}>Faculty ID</th>
-                            <th style={{ padding: 8 }}>Name</th>
-                            <th style={{ padding: 8 }}>Email</th>
-                            <th style={{ padding: 8 }}>Phone</th>
-                            <th style={{ padding: 8 }}>Gender</th>
-                            <th style={{ padding: 8 }}>Home Address</th>
-                            <th style={{ padding: 8 }}>Department</th>
-                            <th style={{ padding: 8 }}>Action</th>
+                        <tr className="table-header">
+                            <th>Faculty ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Gender</th>
+                            <th>Home Address</th>
+                            <th>Department</th>
+                            <th>Action</th>
                         </tr>
                     </thead>
                     <tbody>
                         {faculties.map(f => (
-                            <tr key={f.id} style={{ borderTop: '1px solid #e5e7eb' }}>
-                                <td style={{ padding: 8 }}>{editingId === f.id ? (
-                                    <input value={editValues.faculty_id || ''} onChange={(e) => setEditValues({ ...editValues, faculty_id: e.target.value })} style={{ width: '100%', padding: 4 }} />
+                            <tr key={f.id} className="table-row">
+                                <td>{editingId === f.id ? (
+                                    <input value={editValues.faculty_id || ''} onChange={(e) => setEditValues({ ...editValues, faculty_id: e.target.value })} className="table-edit-input" />
                                 ) : f.faculty_id}</td>
-                                <td style={{ padding: 8 }}>{editingId === f.id ? (
-                                    <input value={editValues.name || ''} onChange={(e) => setEditValues({ ...editValues, name: e.target.value })} style={{ width: '100%', padding: 4 }} />
+                                <td>{editingId === f.id ? (
+                                    <input value={editValues.name || ''} onChange={(e) => setEditValues({ ...editValues, name: e.target.value })} className="table-edit-input" />
                                 ) : f.name}</td>
-                                <td style={{ padding: 8 }}>{editingId === f.id ? (
-                                    <input value={editValues.email || ''} onChange={(e) => setEditValues({ ...editValues, email: e.target.value })} style={{ width: '100%', padding: 4 }} />
+                                <td>{editingId === f.id ? (
+                                    <input value={editValues.email || ''} onChange={(e) => setEditValues({ ...editValues, email: e.target.value })} className="table-edit-input" />
                                 ) : f.email}</td>
-                                <td style={{ padding: 8 }}>{editingId === f.id ? (
-                                    <input value={editValues.phone || ''} onChange={(e) => setEditValues({ ...editValues, phone: e.target.value })} style={{ width: '100%', padding: 4 }} />
+                                <td>{editingId === f.id ? (
+                                    <input value={editValues.phone || ''} onChange={(e) => setEditValues({ ...editValues, phone: e.target.value })} className="table-edit-input" />
                                 ) : f.phone}</td>
-                                <td style={{ padding: 8 }}>{editingId === f.id ? (
-                                    <select value={editValues.gender || ''} onChange={(e) => setEditValues({ ...editValues, gender: e.target.value })} style={{ width: '100%', padding: 4 }}>
+                                <td>{editingId === f.id ? (
+                                    <select value={editValues.gender || ''} onChange={(e) => setEditValues({ ...editValues, gender: e.target.value })} className="table-edit-input">
                                         <option value="">Select</option>
                                         <option value="Male">Male</option>
                                         <option value="Female">Female</option>
                                     </select>
                                 ) : f.gender}</td>
-                                <td style={{ padding: 8 }}>{editingId === f.id ? (
-                                    <input value={editValues.home_address || ''} onChange={(e) => setEditValues({ ...editValues, home_address: e.target.value })} style={{ width: '100%', padding: 4 }} />
+                                <td>{editingId === f.id ? (
+                                    <input value={editValues.home_address || ''} onChange={(e) => setEditValues({ ...editValues, home_address: e.target.value })} className="table-edit-input" />
                                 ) : f.home_address}</td>
-                                <td style={{ padding: 8 }}>{editingId === f.id ? (
-                                    <input value={editValues.department || ''} onChange={(e) => setEditValues({ ...editValues, department: e.target.value })} style={{ width: '100%', padding: 4 }} />
+                                <td>{editingId === f.id ? (
+                                    <input value={editValues.department || ''} onChange={(e) => setEditValues({ ...editValues, department: e.target.value })} className="table-edit-input" />
                                 ) : f.department}</td>
-                                <td style={{ padding: 8, whiteSpace: 'nowrap' }}>
+                                <td className="table-cell-nowrap">
                                     {editingId === f.id ? (
                                         <>
-                                            <button onClick={saveEdit} disabled={loading} style={{ marginRight: 6 }}>Save</button>
-                                            <button onClick={cancelEdit}>Cancel</button>
+                                            <button onClick={saveEdit} disabled={loading} className="table-action-btn">Save</button>
+                                            <button onClick={cancelEdit} className="table-action-btn table-action-btn-cancel">Cancel</button>
                                         </>
                                     ) : (
                                         <>
-                                            <button onClick={() => startEdit(f)} style={{ marginRight: 6 }}>Edit</button>
-                                            <button onClick={() => archiveFaculty(f.id)} style={{ background: '#dc2626', color: 'white' }}>Archive</button>
+                                            <button onClick={() => startEdit(f)} className="table-action-btn">Edit</button>
+                                            <button onClick={() => archiveFaculty(f.id)} className="btn-archive">Archive</button>
                                         </>
                                     )}
                                 </td>
                             </tr>
                         ))}
                         {faculties.length === 0 && (
-                            <tr><td colSpan="8" style={{ padding: 12, textAlign: 'center' }}>{loading ? 'Loading…' : 'No faculty members'}</td></tr>
+                            <tr><td colSpan="8" className="table-empty">{loading ? 'Loading…' : 'No faculty members'}</td></tr>
                         )}
                     </tbody>
                 </table>
             </div>
 
-            <div style={{ background: '#fff', padding: 16, border: '1px solid #e5e7eb', borderRadius: 8 }}>
-                <h3 style={{ marginBottom: 16 }}>Add New Faculty</h3>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-                    <div>
-                        <label style={{ display: 'block', marginBottom: 4, fontWeight: 500 }}>Faculty Name</label>
-                        <input value={newFaculty.name} onChange={(e) => setNewFaculty({ ...newFaculty, name: e.target.value })} style={{ width: '100%', padding: 8, border: '1px solid #d1d5db', borderRadius: 4 }} required />
+            <div className="form-container">
+                <h3 className="form-title">Add New Faculty</h3>
+                <div className="form-grid">
+                    <div className="form-field">
+                        <label className="form-label">Faculty Name</label>
+                        <input value={newFaculty.name} onChange={(e) => setNewFaculty({ ...newFaculty, name: e.target.value })} className="form-input" required />
                     </div>
-                    <div>
-                        <label style={{ display: 'block', marginBottom: 4, fontWeight: 500 }}>Faculty ID</label>
-                        <input value={newFaculty.faculty_id} onChange={(e) => setNewFaculty({ ...newFaculty, faculty_id: e.target.value })} style={{ width: '100%', padding: 8, border: '1px solid #d1d5db', borderRadius: 4 }} required />
+                    <div className="form-field">
+                        <label className="form-label">Faculty ID</label>
+                        <input value={newFaculty.faculty_id} onChange={(e) => setNewFaculty({ ...newFaculty, faculty_id: e.target.value })} className="form-input" required />
                     </div>
-                    <div>
-                        <label style={{ display: 'block', marginBottom: 4, fontWeight: 500 }}>Email</label>
-                        <input type="email" value={newFaculty.email} onChange={(e) => setNewFaculty({ ...newFaculty, email: e.target.value })} style={{ width: '100%', padding: 8, border: '1px solid #d1d5db', borderRadius: 4 }} required />
+                    <div className="form-field">
+                        <label className="form-label">Email</label>
+                        <input type="email" value={newFaculty.email} onChange={(e) => setNewFaculty({ ...newFaculty, email: e.target.value })} className="form-input" required />
                     </div>
-                    <div>
-                        <label style={{ display: 'block', marginBottom: 4, fontWeight: 500 }}>Phone Number</label>
-                        <input type="tel" value={newFaculty.phone} onChange={(e) => setNewFaculty({ ...newFaculty, phone: e.target.value })} style={{ width: '100%', padding: 8, border: '1px solid #d1d5db', borderRadius: 4 }} required />
+                    <div className="form-field">
+                        <label className="form-label">Phone Number</label>
+                        <input type="tel" value={newFaculty.phone} onChange={(e) => setNewFaculty({ ...newFaculty, phone: e.target.value })} className="form-input" required />
                     </div>
-                    <div>
-                        <label style={{ display: 'block', marginBottom: 4, fontWeight: 500 }}>Gender</label>
-                        <select value={newFaculty.gender} onChange={(e) => setNewFaculty({ ...newFaculty, gender: e.target.value })} style={{ width: '100%', padding: 8, border: '1px solid #d1d5db', borderRadius: 4 }} required>
+                    <div className="form-field">
+                        <label className="form-label">Gender</label>
+                        <select value={newFaculty.gender} onChange={(e) => setNewFaculty({ ...newFaculty, gender: e.target.value })} className="form-select" required>
                             <option value="">Select gender</option>
                             <option value="Male">Male</option>
                             <option value="Female">Female</option>
                         </select>
                     </div>
-                    <div>
-                        <label style={{ display: 'block', marginBottom: 4, fontWeight: 500 }}>Home Address</label>
-                        <input value={newFaculty.home_address} onChange={(e) => setNewFaculty({ ...newFaculty, home_address: e.target.value })} style={{ width: '100%', padding: 8, border: '1px solid #d1d5db', borderRadius: 4 }} required />
+                    <div className="form-field">
+                        <label className="form-label">Home Address</label>
+                        <input value={newFaculty.home_address} onChange={(e) => setNewFaculty({ ...newFaculty, home_address: e.target.value })} className="form-input" required />
                     </div>
-                    <div style={{ gridColumn: '1 / -1' }}>
-                        <label style={{ display: 'block', marginBottom: 4, fontWeight: 500 }}>Department</label>
-                        <select value={newFaculty.department} onChange={(e) => setNewFaculty({ ...newFaculty, department: e.target.value })} style={{ width: '100%', padding: 8, border: '1px solid #d1d5db', borderRadius: 4 }} required>
+                    <div className="form-field" style={{ gridColumn: '1 / -1' }}>
+                        <label className="form-label">Department</label>
+                        <select value={newFaculty.department} onChange={(e) => setNewFaculty({ ...newFaculty, department: e.target.value })} className="form-select" required>
                             <option value="">Select department</option>
                             {deptList.map(d => <option key={d.id} value={String(d.name)}>{d.name}</option>)}
                         </select>
                     </div>
                 </div>
-                <div style={{ textAlign: 'right', marginTop: 16 }}>
-                    <button onClick={createFaculty} disabled={loading} style={{ padding: '10px 20px', background: '#3b82f6', color: 'white', border: 'none', borderRadius: 4, cursor: 'pointer', fontWeight: 500 }}>
+                <div className="form-button-container">
+                    <button onClick={createFaculty} disabled={loading} className="btn-primary">
                         {loading ? 'Creating...' : 'Create Faculty'}
                     </button>
                 </div>

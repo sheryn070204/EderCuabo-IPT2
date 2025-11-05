@@ -1,139 +1,268 @@
+// Main dashboard container - holds sidebar and main content
 .dashboard {
-  display: grid;
-  grid-template-columns: 260px 1fr;
-  min-height: 100vh;
-  background-color: #0f0f31;
+  display: grid; // Use CSS Grid layout to arrange items
+  grid-template-columns: 260px 1fr; // Sidebar is 260px wide, content takes remaining space
+  min-height: 100vh; // Make sure dashboard is at least full screen height
+  background-color: #0f0f31; // Dark blue background color
 
+  // Sidebar section - left navigation menu
   .sidebar {
-    background: #1b1b54;
-    color: #fff;
-    padding: 20px 16px;
+    background: #1b1b54; // Dark purple background for sidebar
+    color: #fff; // White text color
+    padding: 20px 16px; // Add space inside sidebar (top/bottom: 20px, left/right: 16px)
 
+    // University brand name/title
     .brand {
-      font-weight: 800;
-      font-size: 24px;
-      line-height: 1.2;
-      margin-bottom: 24px;
+      font-weight: 900; // Make text very bold
+      font-size: 32px; // Large text size
+      line-height: 1.2; // Space between lines of text
+      margin-bottom: 28px; // Add space below brand name
     }
 
+    // Navigation menu links
     .nav {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+      display: flex; // Use flexbox to arrange links
+      flex-direction: column; // Stack links vertically (one below another)
+      gap: 14px; // Space between each navigation link
 
+      // Individual navigation link styles
       a {
-        color: #fff;
-        text-decoration: none;
-        font-weight: 700;
-        padding: 10px 12px;
-        border-radius: 8px;
-        transition: background-color .2s ease;
+        color: #fff; // White text color for links
+        text-decoration: none; // Remove underline from links
+        font-weight: 700; // Make link text bold
+        font-size: 16px; // Larger text size for navigation links
+        padding: 10px 12px; // Add space inside links (top/bottom: 10px, left/right: 12px)
+        border-radius: 8px; // Round the corners of links
+        transition: background-color .2s ease; // Smooth color change when hovering (0.2 seconds)
+        display: flex; // Use flexbox to arrange icon and text
+        align-items: center; // Center items vertically
+        gap: 12px; // Space between icon and text (increased)
 
+        // Navigation icon styles
+        .nav-icon {
+          font-size: 22px; // Larger icon size (increased from 18px)
+          display: inline-block; // Make icon display properly
+          line-height: 1; // Remove extra line height
+        }
+
+        // When mouse hovers over link OR link is active/selected
         &:hover,
         &.active {
-          background-color: rgba(255,255,255,0.1);
+          background-color: rgba(255,255,255,0.1); // Light white background (10% opacity)
         }
       }
     }
   }
 
+  // Main content area - right side of dashboard
   .content {
-    background: #f6f7fb;
-    border-top-left-radius: 12px;
-    padding: 24px 28px;
+    background: #f6f7fb; // Light gray background
+    border-top-left-radius: 12px; // Round top-left corner
+    padding: 24px 28px; // Add space inside content area
 
+    // Top bar section - contains title and user info
     .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 18px;
+      display: flex; // Use flexbox to arrange items horizontally
+      justify-content: space-between; // Put items on opposite ends (left and right)
+      align-items: center; // Center items vertically
+      margin-bottom: 18px; // Add space below top bar
 
+      // Dashboard title text
       .title {
-        font-size: 20px;
-        font-weight: 800;
-        color: #222642;
+        font-size: 20px; // Medium-large text size
+        font-weight: 800; // Make text very bold
+        color: #222642; // Dark blue-gray text color
       }
 
+      // User name pill/button
       .user-pill {
-        background: #e9f3ff;
-        border: 1px solid #b9d8ff;
-        color: #222642;
-        padding: 6px 12px;
-        border-radius: 999px;
-        font-weight: 700;
-        font-size: 12px;
+        background: #e9f3ff; // Light blue background
+        border: 1px solid #b9d8ff; // Light blue border
+        color: #222642; // Dark blue-gray text color
+        padding: 6px 12px; // Add space inside pill
+        border-radius: 999px; // Make it fully rounded (pill shape)
+        font-weight: 700; // Make text bold
+        font-size: 12px; // Small text size
       }
     }
 
+    // Statistics cards section - shows totals (students, faculty, departments)
     .stats {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-      margin-bottom: 24px;
+      display: grid; // Use CSS Grid layout
+      grid-template-columns: repeat(3, minmax(0, 1fr)); // Create 3 equal columns
+      gap: 16px; // Space between each stat card
+      margin-bottom: 24px; // Add space below stats section
 
+      // Individual stat card
       .card {
-        background: #ffffff;
-        border: 1px solid #e5e7eb;
-        border-radius: 10px;
-        padding: 16px;
-        display: grid;
-        grid-template-columns: 1fr auto;
-        align-items: center;
+        background: #ffffff; // White background
+        border: 1px solid #e5e7eb; // Light gray border
+        border-radius: 10px; // Round the corners
+        padding: 16px; // Add space inside card
+        display: grid; // Use CSS Grid inside card
+        grid-template-columns: 1fr auto; // Two columns: label takes space, value auto-sizes
+        align-items: center; // Center items vertically
 
+        // Label text (e.g., "Total number of Students")
         .label {
-          font-weight: 800;
-          color: #384152;
-          font-size: 14px;
-          margin-bottom: 4px;
+          font-weight: 800; // Make text very bold
+          color: #384152; // Dark gray text color
+          font-size: 14px; // Medium text size
+          margin-bottom: 4px; // Small space below label
         }
 
+        // Value text (e.g., "150")
         .value {
-          font-weight: 900;
-          color: #0f1e3b;
-          font-size: 22px;
+          font-weight: 900; // Make text extra bold
+          color: #0f1e3b; // Very dark blue text color
+          font-size: 22px; // Large text size for numbers
         }
       }
     }
 
+    // Panels section - contains charts and other content panels
     .panels {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
+      display: grid; // Use CSS Grid layout
+      grid-template-columns: 1fr; // Single column (panels stack vertically)
+      gap: 20px; // Space between each panel
 
+      // Individual panel (e.g., chart panel)
       .panel {
-        background: #ffffff;
-        border: 1px solid #e5e7eb;
-        border-radius: 10px;
-        padding: 14px 16px;
+        background: #ffffff; // White background
+        border: 1px solid #e5e7eb; // Light gray border
+        border-radius: 10px; // Round the corners
+        padding: 14px 16px; // Add space inside panel
 
+        // Panel title text
         .panel-title {
-          font-weight: 800;
-          color: #222642;
-          margin-bottom: 10px;
+          font-weight: 800; // Make text very bold
+          color: #222642; // Dark blue-gray text color
+          margin-bottom: 10px; // Add space below title
         }
 
+        // Placeholder for empty chart area
         .chart-placeholder {
-          height: 320px;
-          background: repeating-linear-gradient(
-            45deg,
-            #f3f4f6,
-            #f3f4f6 10px,
-            #eceff3 10px,
-            #eceff3 20px
+          height: 320px; // Set fixed height
+          background: repeating-linear-gradient( // Create diagonal striped pattern
+            45deg, // Angle of stripes (45 degrees)
+            #f3f4f6, // First color (light gray)
+            #f3f4f6 10px, // First color for 10px
+            #eceff3 10px, // Second color starts at 10px (slightly darker gray)
+            #eceff3 20px // Second color until 20px, then repeat
           );
-          border-radius: 8px;
+          border-radius: 8px; // Round the corners
+        }
+
+        // Chart container - holds all chart bars
+        .chart-container {
+          padding: 20px; // Add space inside container
+          height: 280px; // Set fixed height for chart area
+          display: flex; // Use flexbox to arrange bars horizontally
+          align-items: flex-end; // Align bars to bottom (so they grow upward)
+          gap: 12px; // Space between each bar
+        }
+
+        // Individual bar item - contains one bar, count, and label
+        .chart-bar-item {
+          display: flex; // Use flexbox
+          flex-direction: column; // Stack bar, count, and label vertically
+          align-items: center; // Center items horizontally
+          flex: 1; // Make each bar take equal space
+        }
+
+        // The actual colored bar that shows the value
+        .chart-bar {
+          width: 100%; // Make bar full width of its container
+          border-radius: 4px 4px 0 0; // Round only top corners (top-left and top-right)
+          margin-bottom: 8px; // Add space below bar
+        }
+
+        // Number count text (shows the actual number)
+        .chart-count {
+          font-size: 12px; // Small text size
+          font-weight: bold; // Make text bold
+          text-align: center; // Center the text
+        }
+
+        // Department name label (below the count)
+        .chart-label {
+          font-size: 10px; // Very small text size
+          text-align: center; // Center the text
+          color: #666; // Medium gray text color
+        }
+
+        // Message shown when there's no data
+        .chart-empty {
+          text-align: center; // Center the text
+          color: #666; // Medium gray text color
+          width: 100%; // Take full width
+          padding: 40px; // Add space inside empty message
         }
       }
     }
   }
 }
 
+// Component-specific styles for Student, Faculty, Archive, SystemSettings pages
+
+// Archive tabs
+.archive-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.archive-tab-button {
+  padding: 12px 24px;
+  background: transparent;
+  color: #6b7280;
+  border: none;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.archive-tab-button-active {
+  background: #3b82f6;
+  color: white;
+  border-bottom: 3px solid #3b82f6;
+}
+
+// System settings panel
+.settings-panel {
+  background: #fff;
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.settings-panel-title {
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.settings-input-group {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  align-items: center;
+}
+
+.settings-input {
+  padding: 8px;
+  flex: 1;
+}
+
+// Media query - applies styles only on screens smaller than 1024px wide
 @media (max-width: 1024px) {
   .dashboard {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr; // Change to single column (sidebar hidden)
 
     .sidebar {
-      display: none;
+      display: none; // Hide sidebar on small screens
     }
   }
 }
