@@ -1,6 +1,5 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react'; 
 import { Link } from 'react-router-dom';
-
 function Archive() {
     const [students, setStudents] = useState([]);
     const [faculties, setFaculties] = useState([]);
