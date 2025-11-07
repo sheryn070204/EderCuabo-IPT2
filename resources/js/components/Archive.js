@@ -1,5 +1,8 @@
 import React, { useEffect, useState } from 'react'; 
 import { Link } from 'react-router-dom';
+// Imports authentication utility function
+// isAdmin: Checks if current user is admin (only admins can see Reports)
+import { isAdmin } from '../utils/auth';
 function Archive() {
     const [students, setStudents] = useState([]);
     const [faculties, setFaculties] = useState([]);
@@ -57,7 +60,8 @@ function Archive() {
                     <Link to="/student"><span className="nav-icon">🎓</span> Student</Link>
                     <Link to="/faculty"><span className="nav-icon">👨‍🏫</span> Faculty</Link>
                     <Link to="/archive" className="active"><span className="nav-icon">📦</span> Archive</Link>
-                    <Link to="/reports"><span className="nav-icon">📄</span> Reports</Link>
+                    {/* Reports link - only visible to admins */}
+                    {isAdmin() && <Link to="/reports"><span className="nav-icon">📄</span> Reports</Link>}
                     <Link to="/system-settings"><span className="nav-icon">⚙️</span> System Settings</Link>
                     <Link to="/profile-settings"><span className="nav-icon">👤</span> Profile Settings</Link>
                 </nav>

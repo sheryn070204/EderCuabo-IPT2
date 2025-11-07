@@ -1,6 +1,25 @@
+// Imports React library and hooks (useEffect, useState)
+// React is a JavaScript library for building user interfaces
+// useEffect: Runs code when component mounts or when dependencies change
+// useState: Manages component state (data that can change)
 import React, { useEffect, useState } from 'react';
+// Imports React Router Link component for navigation
+// Link: Creates clickable links that navigate between pages without page reload
 import { Link } from 'react-router-dom';
+// Imports authentication utility functions
+// canEdit: Checks if current user is admin (only admins can edit/add/delete)
+// canEditRecord: Checks if current user can edit a specific record (admin or own record)
+// canAddSelf: Checks if current user can add themselves (students/faculty)
+// canAddSelfAsStudent: Checks if current user can add themselves as a student (only students)
+// getUserEmail: Gets the current user's email
+// isOwnRecord: Checks if a record belongs to the current user
+import { canEdit, canEditRecord, canAddSelf, canAddSelfAsStudent, getUserEmail, isOwnRecord } from '../utils/auth';
 
+// Student Component
+// This component displays a list of students
+// Admins can add/edit/archive any student
+// Students can add themselves (if they don't have a record) and edit only their own record
+// Faculty can only view (read) the student list
 function Student() {
     const [students, setStudents] = useState([]);
     const [loading, setLoading] = useState(false);
@@ -93,16 +112,57 @@ function Student() {
 
     useEffect(() => { fetchStudents(); }, []);
     useEffect(() => { fetchStudents(); }, [filters.department, filters.course, filters.search]);
+    
+    // Pre-fill form fields when student is adding themselves
+    // Auto-fills email, first name, and last name from their signup account
+    useEffect(() => {
+        // If user is a student and can add themselves, pre-fill their information
+        // SECURITY: Only students can add themselves as students - faculty cannot
+        if (canAddSelfAsStudent() && !canEdit()) {
+            // Gets the current user from localStorage (signup account information)
+            const currentUser = (() => {
+                try {
+                    return JSON.parse(localStorage.getItem('currentUser')) || null;
+                } catch (_) {
+                    return null;
+                }
+            })();
+            
+            if (currentUser) {
+                // Pre-fills email from signup account
+                const userEmail = currentUser.email;
+                // Pre-fills name by combining first_name and last_name from signup account
+                const fullName = `${currentUser.first_name || ''} ${currentUser.last_name || ''}`.trim();
+                
+                // Only pre-fill if fields are empty (don't overwrite user input)
+                setNewStudent(prev => ({
+                    ...prev,
+                    email: prev.email || userEmail || '',  // Pre-fill email if empty
+                    name: prev.name || fullName || ''      // Pre-fill name if empty
+                }));
+            }
+        }
+    }, [students]); // Re-run when students list changes
 
     const createStudent = async (e) => {
         e.preventDefault();
         setLoading(true);
         setError('');
         try {
+            // Prepares the data to send to the API
+            // If user is not admin, remove student_id (admin will assign it later)
+            const studentData = { ...newStudent };
+            if (!canEdit()) {
+                // Students cannot set their own Student ID - remove it from the request
+                // Admin will assign the Student ID after enrollment
+                delete studentData.student_id;
+            }
+            
+            // Sends POST request to create a new student record
             const res = await fetch('/api/students', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(newStudent)
+                body: JSON.stringify(studentData)  // Sends data without student_id for non-admins
             });
             const text = await res.text();
             const data = text ? JSON.parse(text) : null;
@@ -185,7 +245,8 @@ function Student() {
                     <Link to="/welcome"><span className="nav-icon">📊</span> Dashboard</Link>
                     <Link to="/student" className="active"><span className="nav-icon">🎓</span> Student</Link>
                     <Link to="/faculty"><span className="nav-icon">👨‍🏫</span> Faculty</Link>
-                    <Link to="/reports"><span className="nav-icon">📄</span> Reports</Link>
+                    {/* Reports link - only visible to admins */}
+                    {canEdit() && <Link to="/reports"><span className="nav-icon">📄</span> Reports</Link>}
                     <Link to="/system-settings"><span className="nav-icon">⚙️</span> System Settings</Link>
                     <Link to="/profile-settings"><span className="nav-icon">👤</span> Profile Settings</Link>
                 </nav>
@@ -290,10 +351,20 @@ function Student() {
                                             <button onClick={cancelEdit} className="table-action-btn table-action-btn-cancel">Cancel</button>
                                         </>
                                     ) : (
-                                        <>
-                                            <button onClick={() => startEdit(s)} className="table-action-btn">Edit</button>
-                                            <button onClick={() => archiveStudent(s.id)} className="btn-archive">Archive</button>
-                                        </>
+                                        /* Show Edit button if user is admin OR if it's their own record */
+                                        /* Show Archive button only if user is admin */
+                                        canEditRecord(s) ? (
+                                            <>
+                                                <button onClick={() => startEdit(s)} className="table-action-btn">Edit</button>
+                                                {/* Only admins can archive records */}
+                                                {canEdit() && (
+                                                    <button onClick={() => archiveStudent(s.id)} className="btn-archive">Archive</button>
+                                                )}
+                                            </>
+                                        ) : (
+                                            /* Non-admins see "View Only" text for other records */
+                                            <span className="text-muted">View Only</span>
+                                        )
                                     )}
                                 </td>
                             </tr>
@@ -307,15 +378,38 @@ function Student() {
 
             <div className="form-container">
                 <h3 className="form-title">Add New Student</h3>
+                {/* NOTE: Student ID in this form is different from the ID shown in Profile Settings */}
+                {/* - Profile Settings shows "admin_id" (from signup table) - e.g., ADMSHECHA347 */}
+                {/* - This form needs "student_id" (for students table) - e.g., 000410 */}
+                {/* - These are separate identifiers for different purposes */}
                 <div className="form-grid">
                     <div className="form-field">
                         <label className="form-label">Student Name</label>
                         <input value={newStudent.name} onChange={(e) => setNewStudent({ ...newStudent, name: e.target.value })} className="form-input" required />
                     </div>
-                    <div className="form-field">
-                        <label className="form-label">Student ID</label>
-                        <input value={newStudent.student_id} onChange={(e) => setNewStudent({ ...newStudent, student_id: e.target.value })} className="form-input" required />
-                    </div>
+                    {/* Student ID field - only shown for admins */}
+                    {/* Students cannot set their own Student ID - it will be assigned by admin */}
+                    {canEdit() && (
+                        <div className="form-field">
+                            <label className="form-label">Student ID</label>
+                            {/* Admins can enter Student ID when creating a student */}
+                            <input 
+                                value={newStudent.student_id} 
+                                onChange={(e) => setNewStudent({ ...newStudent, student_id: e.target.value })} 
+                                className="form-input" 
+                                required 
+                                placeholder="Enter Student ID (e.g., 000410)"
+                            />
+                        </div>
+                    )}
+                    {/* Note for students about ID assignment - shown when they're enrolling themselves */}
+                    {!canEdit() && (
+                        <div className="form-field" style={{ gridColumn: '1 / -1' }}>
+                            <p style={{ fontSize: '13px', color: '#1976d2', marginTop: '10px', padding: '10px', backgroundColor: '#e3f2fd', borderRadius: '4px', fontStyle: 'italic' }}>
+                                <strong>Note:</strong> Your Student ID will be assigned by an administrator after enrollment. You don't need to provide it.
+                            </p>
+                        </div>
+                    )}
                     <div className="form-field">
                         <label className="form-label">Email</label>
                         <input type="email" value={newStudent.email} onChange={(e) => setNewStudent({ ...newStudent, email: e.target.value })} className="form-input" required />
@@ -368,11 +462,24 @@ function Student() {
                         </select>
                     </div>
                 </div>
-                <div className="form-button-container">
-                    <button onClick={createStudent} disabled={loading} className="btn-primary">
-                        {loading ? 'Creating...' : 'Create Student'}
-                    </button>
-                </div>
+                {/* Show Create Student button if user is admin OR if student can add themselves */}
+                {/* SECURITY: Only students can add themselves as students - faculty cannot */}
+                {/* Check if current user already has a student record */}
+                {(() => {
+                    const userEmail = getUserEmail();
+                    const hasOwnRecord = userEmail && students.some(s => s.email === userEmail);
+                    // Only admins can add anyone, or students can add themselves (if they don't have a record)
+                    // Faculty cannot add themselves as students
+                    const canAdd = canEdit() || (canAddSelfAsStudent() && !hasOwnRecord);
+                    
+                    return canAdd && (
+                        <div className="form-button-container">
+                            <button onClick={createStudent} disabled={loading} className="btn-primary">
+                                {loading ? 'Creating...' : canEdit() ? 'Create Student' : 'Enroll Myself'}
+                            </button>
+                        </div>
+                    );
+                })()}
             </div>
             </main>
         </div>

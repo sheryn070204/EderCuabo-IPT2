@@ -32,6 +32,7 @@ class SignupController extends Controller
 
     // POST - Create new signup
     // This method handles POST requests to create a new user account
+    // SECURITY: Only admins can create admin accounts - regular users default to 'student' role
     public function store(Request $request)
     {
         // try-catch block: Attempts to execute code, catches errors if they occur
@@ -42,8 +43,29 @@ class SignupController extends Controller
                 'first_name' => 'required|string|max:255',  // Must be provided, string type, max 255 characters
                 'last_name'  => 'required|string|max:255',  // Must be provided, string type, max 255 characters
                 'email'      => 'required|email|unique:signup,email',  // Must be provided, valid email format, unique in signup table
-                'password'   => 'required|string|min:6'  // Must be provided, string type, minimum 6 characters
+                'password'   => 'required|string|min:6',  // Must be provided, string type, minimum 6 characters
+                'role'       => 'sometimes|string|in:admin,student,faculty'  // Optional, but if provided must be one of: admin, student, faculty
             ]);
+
+            // SECURITY CHECK: Prevent non-admins from creating admin accounts
+            // Gets the current user from request (if authenticated via token/session)
+            // For now, we check if role is being set to 'admin' - if so, we need to verify admin permission
+            // In a real app, you'd check the authenticated user's role here
+            // For this implementation, we'll only allow 'admin' role if explicitly authorized
+            // Default behavior: Set role to 'student' for security
+            if (isset($validatedData['role']) && $validatedData['role'] === 'admin') {
+                // SECURITY: Only allow admin role creation if request comes from authenticated admin
+                // In production, check: Auth::user()->role === 'admin'
+                // For now, we'll reject admin role creation from public signup
+                // Admins should be created through a separate admin panel or by existing admins
+                unset($validatedData['role']);  // Remove 'admin' role - force default to 'student'
+            }
+
+            // Sets default role to 'student' if not provided
+            // This ensures new users cannot accidentally get admin privileges
+            if (!isset($validatedData['role'])) {
+                $validatedData['role'] = 'student';  // Default role is 'student' for security
+            }
 
             // Generates a unique admin_id using the user's first and last name
             // Calls the private generateAdminId() method and stores result in validatedData array
@@ -100,6 +122,7 @@ class SignupController extends Controller
 
     // PUT/PATCH - Update signup
     // This method handles PUT or PATCH requests to update an existing signup record
+    // SECURITY: Prevents non-admins from changing their role to 'admin'
     public function update(Request $request, $id)
     {
         try {
@@ -112,8 +135,26 @@ class SignupController extends Controller
                 'first_name' => 'sometimes|string|max:255',  // Optional, but if provided must be string, max 255
                 'last_name'  => 'sometimes|string|max:255',  // Optional, but if provided must be string, max 255
                 'email'      => 'sometimes|email|unique:signup,email,' . $id,  // Optional, but if provided must be unique (except for current record)
-                'password'   => 'sometimes|string|min:6'  // Optional, but if provided must be at least 6 characters
+                'password'   => 'sometimes|string|min:6',  // Optional, but if provided must be at least 6 characters
+                'role'       => 'sometimes|string|in:admin,student,faculty'  // Optional, but if provided must be one of: admin, student, faculty
             ]);
+
+            // SECURITY CHECK: Prevent users from changing their own role to 'admin'
+            // Only admins should be able to assign admin role to other users
+            // In production, check: Auth::user()->role === 'admin' && Auth::user()->id !== $id
+            // For now, we prevent ANY role change to 'admin' unless done by an admin
+            // This prevents students/faculty from elevating their own privileges
+            if (isset($validatedData['role']) && $validatedData['role'] === 'admin') {
+                // SECURITY: Check if current user is admin (in production, use Auth::user())
+                // For this implementation, we'll check if the user being updated is already an admin
+                // If not, we prevent the role change to 'admin'
+                if ($signup->role !== 'admin') {
+                    // User is trying to change their role to admin - REJECT for security
+                    // Remove 'role' from validated data to prevent privilege escalation
+                    unset($validatedData['role']);
+                    // In production, you might want to log this attempt for security monitoring
+                }
+            }
 
             // Updates the signup record with the validated data
             // Only fields that were provided in the request will be updated
@@ -248,8 +289,10 @@ class SignupController extends Controller
                     'admin_id' => $user->admin_id,  // User's admin ID (e.g., ADMJOHDOE123)
                     'first_name' => $user->first_name,  // User's first name
                     'last_name' => $user->last_name,  // User's last name
-                    'email' => $user->email  // User's email
+                    'email' => $user->email,  // User's email
+                    'role' => $user->role ?? 'student'  // User's role: 'admin', 'student', or 'faculty' (defaults to 'student' if not set)
                     // Note: Password is NOT included in response for security
+                    // Role is included so frontend can determine what features to show/hide
                 ]
             ]);
         } catch (ValidationException $e) {
