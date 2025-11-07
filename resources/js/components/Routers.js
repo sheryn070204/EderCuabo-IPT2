@@ -11,7 +11,6 @@ import Student from './Student';
 import SystemSettings from './SystemSettings';
 import ProfileSettings from './ProfileSettings';
 import Faculty from './Faculty';
-import Archive from './Archive';
 import Reports from './Reports';
 import ProtectedRoute from './ProtectedRoute';
 
@@ -46,12 +45,6 @@ function Routers() {
                 <Route path="/faculty" element={
                     <ProtectedRoute>
                         <Faculty />
-                    </ProtectedRoute>
-                } />
-                
-                <Route path="/archive" element={
-                    <ProtectedRoute>
-                        <Archive />
                     </ProtectedRoute>
                 } />
                 
