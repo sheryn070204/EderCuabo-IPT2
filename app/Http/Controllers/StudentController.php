@@ -46,37 +46,36 @@ class StudentController extends Controller
         }
     }
 
-    public function store(Request $request)  //this creates new student
+    // ============================================================================
+    // CREATE STUDENT: Called when admin creates student OR student enrolls themselves
+    // ============================================================================
+    public function store(Request $request)
     {
         try {
-            // Validates the input data
-            // NOTE: student_id is optional - if not provided, admin will assign it later
-            // This allows students to enroll themselves without needing an ID upfront
+            // Validate input data
+            // student_id is OPTIONAL - can be null (admin will assign later)
             $data = $request->validate([ 
-                'student_id' => 'nullable|string|max:50|unique:students,student_id',  // Optional - admin will assign if not provided
-                'name' => 'required|string|max:255',  // Required - student's full name
-                'email' => 'required|email|unique:students,email',  // Required - must be unique
-                'phone' => 'required|string|max:20',  // Required - student's phone number
-                'gender' => 'required|in:Male,Female',  // Required - student's gender
-                'date_of_birth' => 'nullable|date',  // Optional - student's date of birth
-                'home_address' => 'required|string|max:255',  // Required - student's home address
-                'course' => 'required|string|max:255',  // Required - student's course
-                'department' => 'required|string|max:255',  // Required - student's department
+                'student_id' => 'nullable|string|max:50|unique:students,student_id',  // Optional
+                'name' => 'required|string|max:255',
+                'email' => 'required|email|unique:students,email',
+                'phone' => 'required|string|max:20',
+                'gender' => 'required|in:Male,Female',
+                'date_of_birth' => 'nullable|date',
+                'home_address' => 'required|string|max:255',
+                'course' => 'required|string|max:255',
+                'department' => 'required|string|max:255',
             ]);
             
-            // SECURITY: Check if non-admin user is trying to create a record
-            // For now, we allow students to create their own record
-            // In production, you would check the authenticated user's email here
-            // Example: if (!Auth::user()->isAdmin() && Auth::user()->email !== $data['email']) { reject }
-            
-            // If student_id is not provided (null or empty string), set it to null
-            // Admin will assign the Student ID later
-            // This allows students to enroll themselves without needing an ID upfront
+            // ====================================================================
+            // STUDENT ID HANDLING
+            // ====================================================================
+            // ADMIN - Can provide Student ID when creating student
+            // STUDENT - Student ID is null (admin will assign later)
             if (empty($data['student_id']) || trim($data['student_id']) === '') {
-                $data['student_id'] = null;  // Allow null - admin will assign later
+                $data['student_id'] = null;  // Set to null if empty
             }
             
-            // Creates the student record in the database
+            // Create student record in database
             $student = Student::create($data);
             return response()->json(['message' => 'Created', 'data' => $student], 201);
         } catch (ValidationException $e) {

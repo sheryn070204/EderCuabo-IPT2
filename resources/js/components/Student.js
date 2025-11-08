@@ -113,13 +113,16 @@ function Student() {
     useEffect(() => { fetchStudents(); }, []);
     useEffect(() => { fetchStudents(); }, [filters.department, filters.course, filters.search]);
     
-    // Pre-fill form fields when student is adding themselves
-    // Auto-fills email, first name, and last name from their signup account
+    // ============================================================================
+    // AUTO-FILL: When STUDENT enrolls themselves, auto-fill email and name
+    // ============================================================================
+    // STUDENT ONLY - Auto-fills from their signup account
+    // ADMIN - No auto-fill (admin manually enters all data)
+    // ============================================================================
     useEffect(() => {
-        // If user is a student and can add themselves, pre-fill their information
-        // SECURITY: Only students can add themselves as students - faculty cannot
+        // Check: Is user a student AND not an admin?
         if (canAddSelfAsStudent() && !canEdit()) {
-            // Gets the current user from localStorage (signup account information)
+            // Get student's signup account info from browser storage
             const currentUser = (() => {
                 try {
                     return JSON.parse(localStorage.getItem('currentUser')) || null;
@@ -129,40 +132,45 @@ function Student() {
             })();
             
             if (currentUser) {
-                // Pre-fills email from signup account
+                // Auto-fill email from signup account
                 const userEmail = currentUser.email;
-                // Pre-fills name by combining first_name and last_name from signup account
+                // Auto-fill name (first_name + last_name) from signup account
                 const fullName = `${currentUser.first_name || ''} ${currentUser.last_name || ''}`.trim();
                 
-                // Only pre-fill if fields are empty (don't overwrite user input)
+                // Fill form fields automatically
                 setNewStudent(prev => ({
                     ...prev,
-                    email: prev.email || userEmail || '',  // Pre-fill email if empty
-                    name: prev.name || fullName || ''      // Pre-fill name if empty
+                    email: prev.email || userEmail || '',  // Auto-fill email
+                    name: prev.name || fullName || ''      // Auto-fill name
                 }));
             }
         }
-    }, [students]); // Re-run when students list changes
+    }, [students]);
 
+    // ============================================================================
+    // CREATE STUDENT: When user clicks "Enroll Myself" or "Create Student"
+    // ============================================================================
     const createStudent = async (e) => {
         e.preventDefault();
         setLoading(true);
         setError('');
         try {
-            // Prepares the data to send to the API
-            // If user is not admin, remove student_id (admin will assign it later)
             const studentData = { ...newStudent };
+            
+            // ====================================================================
+            // STUDENT ENROLLMENT: Remove Student ID (admin will assign it later)
+            // ====================================================================
+            // STUDENT - Cannot set their own Student ID
+            // ADMIN - Can set Student ID
             if (!canEdit()) {
-                // Students cannot set their own Student ID - remove it from the request
-                // Admin will assign the Student ID after enrollment
-                delete studentData.student_id;
+                delete studentData.student_id;  // Remove Student ID for students
             }
             
-            // Sends POST request to create a new student record
+            // Send data to backend to create student record
             const res = await fetch('/api/students', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(studentData)  // Sends data without student_id for non-admins
+                body: JSON.stringify(studentData)
             });
             const text = await res.text();
             const data = text ? JSON.parse(text) : null;
@@ -351,18 +359,22 @@ function Student() {
                                             <button onClick={cancelEdit} className="table-action-btn table-action-btn-cancel">Cancel</button>
                                         </>
                                     ) : (
-                                        /* Show Edit button if user is admin OR if it's their own record */
-                                        /* Show Archive button only if user is admin */
+                                        // ====================================================================
+                                        // EDIT BUTTON: Who can edit this record?
+                                        // ====================================================================
+                                        // ADMIN - Can edit ANY record
+                                        // STUDENT - Can edit ONLY their own record (email match)
+                                        // FACULTY - Cannot edit student records (View Only)
+                                        // ====================================================================
                                         canEditRecord(s) ? (
                                             <>
                                                 <button onClick={() => startEdit(s)} className="table-action-btn">Edit</button>
-                                                {/* Only admins can archive records */}
+                                                {/* ADMIN ONLY - Archive button */}
                                                 {canEdit() && (
                                                     <button onClick={() => archiveStudent(s.id)} className="btn-archive">Archive</button>
                                                 )}
                                             </>
                                         ) : (
-                                            /* Non-admins see "View Only" text for other records */
                                             <span className="text-muted">View Only</span>
                                         )
                                     )}
@@ -387,12 +399,15 @@ function Student() {
                         <label className="form-label">Student Name</label>
                         <input value={newStudent.name} onChange={(e) => setNewStudent({ ...newStudent, name: e.target.value })} className="form-input" required />
                     </div>
-                    {/* Student ID field - only shown for admins */}
-                    {/* Students cannot set their own Student ID - it will be assigned by admin */}
+                    {/* ====================================================================
+                        STUDENT ID FIELD: Who can see it?
+                        ====================================================================
+                        ADMIN - Can see and enter Student ID
+                        STUDENT - Cannot see Student ID field (hidden)
+                        ==================================================================== */}
                     {canEdit() && (
                         <div className="form-field">
                             <label className="form-label">Student ID</label>
-                            {/* Admins can enter Student ID when creating a student */}
                             <input 
                                 value={newStudent.student_id} 
                                 onChange={(e) => setNewStudent({ ...newStudent, student_id: e.target.value })} 
@@ -402,11 +417,11 @@ function Student() {
                             />
                         </div>
                     )}
-                    {/* Note for students about ID assignment - shown when they're enrolling themselves */}
+                    {/* STUDENT - Shows note about ID assignment */}
                     {!canEdit() && (
                         <div className="form-field" style={{ gridColumn: '1 / -1' }}>
                             <p style={{ fontSize: '13px', color: '#1976d2', marginTop: '10px', padding: '10px', backgroundColor: '#e3f2fd', borderRadius: '4px', fontStyle: 'italic' }}>
-                                <strong>Note:</strong> Your Student ID will be assigned by an administrator after enrollment. You don't need to provide it.
+                                <strong>Note:</strong> Your Student ID will be assigned by an administrator after enrollment.
                             </p>
                         </div>
                     )}
@@ -462,14 +477,19 @@ function Student() {
                         </select>
                     </div>
                 </div>
-                {/* Show Create Student button if user is admin OR if student can add themselves */}
-                {/* SECURITY: Only students can add themselves as students - faculty cannot */}
-                {/* Check if current user already has a student record */}
+                {/* ====================================================================
+                    CREATE BUTTON: Who can see it?
+                    ====================================================================
+                    ADMIN - Always sees "Create Student" button
+                    STUDENT - Sees "Enroll Myself" button (only if they don't have a record yet)
+                    FACULTY - Cannot see button (cannot enroll as student)
+                    ==================================================================== */}
                 {(() => {
                     const userEmail = getUserEmail();
                     const hasOwnRecord = userEmail && students.some(s => s.email === userEmail);
-                    // Only admins can add anyone, or students can add themselves (if they don't have a record)
-                    // Faculty cannot add themselves as students
+                    
+                    // ADMIN - Can always add students
+                    // STUDENT - Can add themselves (only if they don't have a record)
                     const canAdd = canEdit() || (canAddSelfAsStudent() && !hasOwnRecord);
                     
                     return canAdd && (

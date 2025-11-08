@@ -1,155 +1,107 @@
-// Utility functions for authentication and role checking
-// This file provides helper functions to check user roles and permissions
-// Used throughout the application to determine what features users can access
+// ============================================================================
+// PRIVILEGE/PERMISSION CHECKING FUNCTIONS
+// ============================================================================
+// These functions check what the logged-in user can do
+// Used everywhere in the app to show/hide buttons and features
+// ============================================================================
 
-/**
- * Gets the current user from localStorage
- * @returns {Object|null} The current user object or null if not logged in
- */
+// Gets the logged-in user from browser storage
 export const getCurrentUser = () => {
-    // Tries to get user data from localStorage (browser's local storage)
-    // localStorage stores data even after browser is closed
     try {
-        // Gets the 'currentUser' item from localStorage
         const userStr = localStorage.getItem('currentUser');
-        // If no user data exists, return null
         if (!userStr) return null;
-        // Parses the JSON string back into a JavaScript object
-        // Example: '{"id":1,"email":"user@example.com"}' becomes {id:1, email:"user@example.com"}
         return JSON.parse(userStr);
     } catch (error) {
-        // If parsing fails (invalid JSON), return null
-        // This prevents errors if localStorage data is corrupted
-        console.error('Error parsing user data:', error);
         return null;
     }
 };
 
-/**
- * Checks if the current user is an admin
- * @returns {boolean} True if user is admin, false otherwise
- */
+// ============================================================================
+// ROLE CHECKING - Who is the user?
+// ============================================================================
+
+// ADMIN CHECK - Returns true if user is admin
 export const isAdmin = () => {
-    // Gets the current user from localStorage
     const user = getCurrentUser();
-    // Checks if user exists and has role === 'admin'
-    // Returns true only if user is an admin
-    // Returns false if user is student, faculty, or not logged in
     return user && user.role === 'admin';
 };
 
-/**
- * Checks if the current user is a student
- * @returns {boolean} True if user is student, false otherwise
- */
+// STUDENT CHECK - Returns true if user is student
 export const isStudent = () => {
-    // Gets the current user from localStorage
     const user = getCurrentUser();
-    // Checks if user exists and has role === 'student'
-    // Returns true only if user is a student
     return user && user.role === 'student';
 };
 
-/**
- * Checks if the current user is a faculty
- * @returns {boolean} True if user is faculty, false otherwise
- */
+// FACULTY CHECK - Returns true if user is faculty
 export const isFaculty = () => {
-    // Gets the current user from localStorage
     const user = getCurrentUser();
-    // Checks if user exists and has role === 'faculty'
-    // Returns true only if user is a faculty
     return user && user.role === 'faculty';
 };
 
-/**
- * Checks if the current user can edit (only admins can edit)
- * @returns {boolean} True if user can edit, false otherwise
- */
+// ============================================================================
+// PERMISSION CHECKING - What can the user do?
+// ============================================================================
+
+// ADMIN PRIVILEGE - Only admins can edit/add/delete
+// STUDENT/FACULTY - Cannot edit (read-only)
 export const canEdit = () => {
-    // Only admins can edit/add/delete data
-    // Students and faculty can only read (view) data
     return isAdmin();
 };
 
-/**
- * Gets the user's role
- * @returns {string|null} The user's role ('admin', 'student', 'faculty') or null
- */
+// Gets user's role (admin/student/faculty)
 export const getUserRole = () => {
-    // Gets the current user from localStorage
     const user = getCurrentUser();
-    // Returns the user's role if user exists, otherwise returns null
-    // Defaults to 'student' if role is not set (for backward compatibility)
     return user ? (user.role || 'student') : null;
 };
 
-/**
- * Gets the current user's email
- * @returns {string|null} The user's email or null
- */
+// Gets user's email
 export const getUserEmail = () => {
-    // Gets the current user from localStorage
     const user = getCurrentUser();
-    // Returns the user's email if user exists, otherwise returns null
     return user ? user.email : null;
 };
 
-/**
- * Checks if a record belongs to the current user (by email match)
- * @param {Object} record - The record to check (student or faculty)
- * @returns {boolean} True if record belongs to current user, false otherwise
- */
+// ============================================================================
+// RECORD OWNERSHIP - Does this record belong to the user?
+// ============================================================================
+
+// Checks if a record (student/faculty) belongs to the current user
+// Compares record's email with user's email
+// STUDENT/FACULTY - Can only edit their own record (email match)
 export const isOwnRecord = (record) => {
-    // Gets the current user's email
     const userEmail = getUserEmail();
-    // If no user email, return false
     if (!userEmail) return false;
-    // Checks if the record's email matches the current user's email
-    // This allows students/faculty to edit only their own records
     return record && record.email === userEmail;
 };
 
-/**
- * Checks if the current user can edit a specific record
- * @param {Object} record - The record to check (student or faculty)
- * @returns {boolean} True if user can edit, false otherwise
- */
+// ============================================================================
+// EDIT PERMISSION - Can user edit this specific record?
+// ============================================================================
+
+// ADMIN - Can edit ANY record
+// STUDENT/FACULTY - Can edit ONLY their own record (email match)
 export const canEditRecord = (record) => {
-    // Admins can edit any record
-    if (isAdmin()) return true;
-    // Students and faculty can only edit their own records
-    // Checks if the record belongs to the current user (by email match)
-    return isOwnRecord(record);
+    if (isAdmin()) return true;  // Admin can edit anything
+    return isOwnRecord(record);  // Others can only edit their own
 };
 
-/**
- * Checks if the current user can add themselves
- * @returns {boolean} True if user can add themselves, false otherwise
- */
+// ============================================================================
+// SELF-ENROLLMENT PERMISSION - Can user enroll themselves?
+// ============================================================================
+
+// STUDENT/FACULTY - Can add themselves
 export const canAddSelf = () => {
-    // Students and faculty can add themselves
-    // Admins can add anyone (handled separately)
     return isStudent() || isFaculty();
 };
 
-/**
- * Checks if the current user can add themselves as a student
- * @returns {boolean} True if user can add themselves as a student, false otherwise
- */
+// STUDENT ONLY - Can enroll as student
+// FACULTY/ADMIN - Cannot enroll as student
 export const canAddSelfAsStudent = () => {
-    // Only students can add themselves as students
-    // Admins can add anyone (handled separately)
     return isStudent();
 };
 
-/**
- * Checks if the current user can add themselves as a faculty
- * @returns {boolean} True if user can add themselves as a faculty, false otherwise
- */
+// FACULTY ONLY - Can enroll as faculty
+// STUDENT/ADMIN - Cannot enroll as faculty
 export const canAddSelfAsFaculty = () => {
-    // Only faculty can add themselves as faculty
-    // Admins can add anyone (handled separately)
     return isFaculty();
 };
 

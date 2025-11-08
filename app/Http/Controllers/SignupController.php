@@ -249,50 +249,48 @@ class SignupController extends Controller
         return $adminId;
     }
 
-    // POST - Login using email/password (simple session-less demo)
-    // This method handles POST requests for user authentication
-    // Note: This is a simplified login - in production, use Laravel Sanctum or Passport for tokens
+    // ============================================================================
+    // LOGIN: Check email/password and return user data with role
+    // ============================================================================
+    // This is called when ANY user (admin/student/faculty) tries to login
+    // Returns user data including their role (admin/student/faculty)
+    // ============================================================================
     public function login(Request $request)
     {
         try {
-            // Validates that email and password are provided in the request
+            // Validate email and password
             $credentials = $request->validate([
-                'email' => 'required|email',  // Must be provided and valid email format
-                'password' => 'required|string'  // Must be provided and be a string
+                'email' => 'required|email',
+                'password' => 'required|string'
             ]);
 
-            // Searches for a user in the database with the provided email
-            // ->first() returns the first matching record or null if not found
+            // Find user in database by email
             $user = Signup::where('email', $credentials['email'])->first();
             
-            // Checks if user was found - if not, returns error
+            // User not found - return error
             if (!$user) {
-                // Returns HTTP status 401 (Unauthorized) - means authentication failed
                 return response()->json(['message' => 'Invalid credentials'], 401);
             }
 
-            // Compares the provided password with the hashed password stored in database
-            // \Hash::check() - Takes plain password and hashed password, returns true if they match
-            // If passwords don't match, returns error
+            // Check if password is correct
             if (!\Hash::check($credentials['password'], $user->password)) {
-                // Returns HTTP status 401 (Unauthorized) - means authentication failed
                 return response()->json(['message' => 'Invalid credentials'], 401);
             }
 
-            // If we reach here, login was successful
-            // Returns user data (without password) as JSON response
-            // Note: In production, you should return a token/session instead of user data
+            // ====================================================================
+            // LOGIN SUCCESSFUL - Return user data with role
+            // ====================================================================
+            // IMPORTANT: Returns the user's role (admin/student/faculty)
+            // Frontend uses this role to determine what features to show
             return response()->json([
-                'message' => 'Login successful',  // Success message
-                'data' => [  // User data to send to frontend
-                    'id' => $user->id,  // User's database ID
-                    'admin_id' => $user->admin_id,  // User's admin ID (e.g., ADMJOHDOE123)
-                    'first_name' => $user->first_name,  // User's first name
-                    'last_name' => $user->last_name,  // User's last name
-                    'email' => $user->email,  // User's email
-                    'role' => $user->role ?? 'student'  // User's role: 'admin', 'student', or 'faculty' (defaults to 'student' if not set)
-                    // Note: Password is NOT included in response for security
-                    // Role is included so frontend can determine what features to show/hide
+                'message' => 'Login successful',
+                'data' => [
+                    'id' => $user->id,
+                    'admin_id' => $user->admin_id,
+                    'first_name' => $user->first_name,
+                    'last_name' => $user->last_name,
+                    'email' => $user->email,
+                    'role' => $user->role ?? 'student'  // ← ROLE IS RETURNED HERE
                 ]
             ]);
         } catch (ValidationException $e) {
