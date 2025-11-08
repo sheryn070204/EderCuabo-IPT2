@@ -1,116 +1,78 @@
-// Imports React library and useState hook
-// React is a JavaScript library for building user interfaces
-// useState: Manages component state (data that can change)
 import React, { useState } from 'react';
-// Imports React Router components for navigation
-// useNavigate: Programmatically navigate to different routes
-// Link: Creates clickable links that navigate between pages without page reload
 import { useNavigate, Link } from 'react-router-dom';
 
-// FacultyLogin Component
-// This component displays a login form specifically for faculty members
-// After successful login, it validates that the user is a faculty before allowing access
-// If a non-faculty tries to login here, they will be redirected to their appropriate login page
+// ========================================
+// FACULTY LOGIN PAGE - FOR FACULTY ONLY
+// ========================================
+// What it does: Login form for faculty members
+// Who can use: Only faculty
+// Security: Checks if logged-in user is really faculty
 function FacultyLogin() {
-    // State to store the form data (email and password)
-    // Initial values are empty strings
     const [formData, setFormData] = useState({ email: '', password: '' });
-    // State to track if login request is in progress
-    // true = logging in (shows "Logging in..." on button), false = not logging in
     const [loading, setLoading] = useState(false);
-    // State to store error messages
-    // Empty string = no error, non-empty = error message to display
     const [error, setError] = useState('');
-    // Hook to programmatically navigate to different routes
-    // Example: navigate('/welcome') redirects to welcome page
     const navigate = useNavigate();
 
-    // Handler function for when user types in input fields
-    // Updates the formData state as user types
+    // When user types in form fields
     const handleChange = (e) => {
-        // Updates formData with the new value from the input field
-        // e.target.name = name attribute of the input (e.g., "email" or "password")
-        // e.target.value = current value in the input field
-        // Spread operator (...) keeps all other fields unchanged
         setFormData({ ...formData, [e.target.name]: e.target.value });
-        // Clears any previous error messages when user starts typing
         setError('');
     };
 
-    // Handler function for when user submits the login form
-    // Sends login credentials to the API and validates that user is a faculty
+    // When user clicks "Log in as Faculty" button
     const handleSubmit = async (e) => {
-        // Prevents the default form submission behavior (page reload)
-        // This allows us to handle the form submission with JavaScript
-        e.preventDefault();
-        // Sets loading state to true - shows "Logging in..." on the button
-        setLoading(true);
-        // Clears any previous error messages
-        setError('');
+        e.preventDefault();  // Don't reload page
+        setLoading(true);    // Show "Logging in..."
+        setError('');        // Clear errors
+        
         try {
-            // Sends POST request to the login API endpoint
-            // POST is used because we're sending data (email and password)
+            // Send email and password to backend
             const response = await fetch('/api/login', {
-                method: 'POST',  // HTTP method for creating/sending data
-                headers: { 'Content-Type': 'application/json' },  // Tells server we're sending JSON
-                body: JSON.stringify(formData)  // Converts formData object to JSON string
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(formData)
             });
 
-            // Gets the response as text first (in case it's not valid JSON)
+            // Get response from backend
             const text = await response.text();
-            // Tries to parse the response as JSON
             let data = null;
-            try { 
-                // If response is valid JSON, parse it
-                data = text ? JSON.parse(text) : null; 
+            try {
+                data = text ? JSON.parse(text) : null;
             } catch (_) {
-                // If parsing fails, data stays null
-                // The underscore (_) means we're ignoring the error
+                // Ignore parsing errors
             }
 
-            // Checks if the API request was successful
+            // If login failed
             if (!response.ok) {
-                // If login failed, show error message
-                // Uses error message from API response, or default message
                 setError((data && (data.message || data.error)) || 'Login failed');
-                return;  // Exit function early - don't redirect
+                return;
             }
 
-            // If we reach here, login was successful
-            // SECURITY CHECK: Verify that the logged-in user is actually a faculty
-            // This prevents admins/students from using the faculty login page
+            // ========================================
+            // SECURITY CHECK: Verify user is faculty
+            // ========================================
+            // If user is NOT faculty, show error and redirect to correct login page
             if (data && data.data) {
-                // Checks if the user's role is 'faculty'
                 if (data.data.role !== 'faculty') {
-                    // User is not a faculty - show error and redirect to appropriate login
                     setError('This login page is for faculty only. Please use the correct login page.');
-                    // Redirects to appropriate login page based on user's role
+                    // Redirect to correct login page
                     if (data.data.role === 'admin') {
-                        // Wait a moment to show error, then redirect
                         setTimeout(() => navigate('/login/admin'), 2000);
                     } else if (data.data.role === 'student') {
-                        // Wait a moment to show error, then redirect
                         setTimeout(() => navigate('/login/student'), 2000);
                     }
-                    return;  // Exit function early - don't store user data
+                    return;
                 }
                 
-                // User is a faculty - store user data in localStorage
-                // Converts user data object to JSON string for storage
-                // localStorage can only store strings, not objects
+                // User is faculty - save user data in browser storage
                 localStorage.setItem('currentUser', JSON.stringify(data.data));
-                // User data includes: id, admin_id, first_name, last_name, email, role
             }
-            // Redirects to the welcome/dashboard page after successful faculty login
+            
+            // Go to dashboard
             navigate('/welcome');
         } catch (err) {
-            // If network error occurs (no internet, server down, etc.)
             setError('Network error');
-            // Logs the error to browser console for debugging
-            console.error(err);
         } finally {
-            // Always runs, whether success or error
-            // Resets loading state - hides "Logging in..." on button
             setLoading(false);
         }
     };

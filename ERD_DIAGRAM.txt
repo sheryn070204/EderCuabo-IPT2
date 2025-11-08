@@ -1,0 +1,248 @@
+╔══════════════════════════════════════════════════════════════════════════════════╗
+║                    ENTITY RELATIONSHIP DIAGRAM (ERD)                             ║
+║              UNIVERSITY STUDENT MANAGEMENT SYSTEM                                ║
+╚══════════════════════════════════════════════════════════════════════════════════╝
+
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│                              SIGNUP TABLE                                        │
+│                         (User Accounts / Authentication)                         │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│                                                                                 │
+│  ┌─────────────────┬──────────────┬──────────────────────────────────────────┐ │
+│  │ COLUMN NAME     │ DATA TYPE    │ DESCRIPTION                              │ │
+│  ├─────────────────┼──────────────┼──────────────────────────────────────────┤ │
+│  │ id              │ INT (PK)     │ Primary Key (auto-increment)             │ │
+│  │ admin_id        │ VARCHAR(20)  │ Unique ID (e.g., ADMJOHDOE123)           │ │
+│  │ first_name      │ VARCHAR(255) │ User's first name                        │ │
+│  │ last_name       │ VARCHAR(255) │ User's last name                         │ │
+│  │ email           │ VARCHAR(255) │ User's email (UNIQUE) - Used for login   │ │
+│  │ password        │ VARCHAR(255) │ Hashed password                          │ │
+│  │ role            │ VARCHAR(20)  │ User role: 'admin', 'student', 'faculty' │ │
+│  │ created_at      │ TIMESTAMP    │ Account creation date                    │ │
+│  │ updated_at      │ TIMESTAMP    │ Last update date                         │ │
+│  └─────────────────┴──────────────┴──────────────────────────────────────────┘ │
+│                                                                                 │
+│  CONSTRAINTS:                                                                  │
+│    - email: UNIQUE                                                             │
+│    - admin_id: UNIQUE                                                          │
+│    - role: DEFAULT 'student'                                                   │
+│                                                                                 │
+└─────────────────────────────────────────────────────────────────────────────────┘
+                                    │
+                                    │ (One-to-One or One-to-Zero)
+                                    │ Linked by: email
+                                    │
+                    ┌───────────────┴───────────────┐
+                    │                               │
+                    ▼                               ▼
+┌──────────────────────────────────┐  ┌──────────────────────────────────┐
+│        STUDENTS TABLE            │  │        FACULTY TABLE              │
+│     (Student Records)            │  │     (Faculty Records)             │
+├──────────────────────────────────┤  ├──────────────────────────────────┤
+│                                  │  │                                  │
+│  ┌──────────────┬──────────────┐ │  │  ┌──────────────┬──────────────┐ │
+│  │ COLUMN       │ DATA TYPE    │ │  │  │ COLUMN       │ DATA TYPE    │ │
+│  ├──────────────┼──────────────┤ │  │  ├──────────────┼──────────────┤ │
+│  │ id           │ INT (PK)     │ │  │  │ id           │ INT (PK)     │ │
+│  │ student_id   │ VARCHAR(50)  │ │  │  │ faculty_id   │ VARCHAR(50)  │ │
+│  │              │ (UNIQUE)     │ │  │  │              │ (UNIQUE)     │ │
+│  │              │ (NULLABLE)   │ │  │  │              │ (NULLABLE)   │ │
+│  │ name         │ VARCHAR(255) │ │  │  │ name         │ VARCHAR(255) │ │
+│  │ email        │ VARCHAR(255) │ │  │  │ email        │ VARCHAR(255) │ │
+│  │              │ (UNIQUE)     │ │  │  │              │ (UNIQUE)     │ │
+│  │ phone        │ VARCHAR(20)  │ │  │  │ phone        │ VARCHAR(20)  │ │
+│  │              │ (NULLABLE)   │ │  │  │              │ (NULLABLE)   │ │
+│  │ gender       │ VARCHAR(50)  │ │  │  │ gender       │ VARCHAR(50)  │ │
+│  │ date_of_birth│ DATE         │ │  │  │ home_address │ VARCHAR(255) │ │
+│  │              │ (NULLABLE)   │ │  │  │ department   │ VARCHAR(255) │ │
+│  │ home_address │ VARCHAR(255) │ │  │  │ is_archived  │ BOOLEAN      │ │
+│  │ course       │ VARCHAR(255) │ │  │  │              │ DEFAULT false│ │
+│  │ department   │ VARCHAR(255) │ │  │  │ created_at   │ TIMESTAMP    │ │
+│  │ is_archived  │ BOOLEAN      │ │  │  │ updated_at   │ TIMESTAMP    │ │
+│  │              │ DEFAULT false│ │  │  └──────────────┴──────────────┘ │
+│  │ created_at   │ TIMESTAMP    │ │  │                                  │
+│  │ updated_at   │ TIMESTAMP    │ │  │  CONSTRAINTS:                   │
+│  └──────────────┴──────────────┘ │  │    - email: UNIQUE               │
+│                                  │  │    - faculty_id: UNIQUE (nullable)│
+│  CONSTRAINTS:                    │  │                                  │
+│    - email: UNIQUE               │  │  RELATIONSHIPS:                  │
+│    - student_id: UNIQUE (nullable)│ │    - signup (One-to-One via email)│
+│                                  │  │    - departments (Many-to-One)   │
+│  RELATIONSHIPS:                  │  │                                  │
+│    - signup (One-to-One via email)│ │                                  │
+│    - departments (Many-to-One)   │  │                                  │
+│                                  │  │                                  │
+└──────────────────────────────────┘  └──────────────────────────────────┘
+                    │                               │
+                    │                               │
+                    │                               │
+                    └───────────────┬───────────────┘
+                                    │
+                                    │ (Many-to-One)
+                                    │ Linked by: department (string)
+                                    │
+                                    ▼
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│                          DEPARTMENTS TABLE                                       │
+│                      (University Departments)                                    │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│                                                                                 │
+│  ┌──────────────┬──────────────┬──────────────────────────────────────────────┐ │
+│  │ COLUMN       │ DATA TYPE    │ DESCRIPTION                                  │ │
+│  ├──────────────┼──────────────┼──────────────────────────────────────────────┤ │
+│  │ id           │ INT (PK)     │ Primary Key (auto-increment)                 │ │
+│  │ name         │ VARCHAR(255) │ Department name (UNIQUE)                     │ │
+│  │ created_at   │ TIMESTAMP    │ Creation date                                │ │
+│  │ updated_at   │ TIMESTAMP    │ Last update date                             │ │
+│  └──────────────┴──────────────┴──────────────────────────────────────────────┘ │
+│                                                                                 │
+│  CONSTRAINTS:                                                                  │
+│    - name: UNIQUE                                                              │
+│                                                                                 │
+│  RELATIONSHIPS:                                                                │
+│    - courses (One-to-Many)                                                     │
+│    - students (One-to-Many via department string)                              │
+│    - faculty (One-to-Many via department string)                               │
+│                                                                                 │
+└─────────────────────────────────────────────────────────────────────────────────┘
+                                    │
+                                    │ (One-to-Many)
+                                    │ Linked by: department_id (FK)
+                                    │
+                                    ▼
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│                            COURSES TABLE                                         │
+│                    (Courses within Departments)                                  │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│                                                                                 │
+│  ┌──────────────┬──────────────┬──────────────────────────────────────────────┐ │
+│  │ COLUMN       │ DATA TYPE    │ DESCRIPTION                                  │ │
+│  ├──────────────┼──────────────┼──────────────────────────────────────────────┤ │
+│  │ id           │ INT (PK)     │ Primary Key (auto-increment)                 │ │
+│  │ department_id│ INT (FK)     │ Foreign Key to departments.id                │ │
+│  │ name         │ VARCHAR(255) │ Course name                                  │ │
+│  │ created_at   │ TIMESTAMP    │ Creation date                                │ │
+│  │ updated_at   │ TIMESTAMP    │ Last update date                             │ │
+│  └──────────────┴──────────────┴──────────────────────────────────────────────┘ │
+│                                                                                 │
+│  CONSTRAINTS:                                                                  │
+│    - UNIQUE(department_id, name)  → One course name per department            │
+│    - FOREIGN KEY department_id REFERENCES departments(id) ON DELETE CASCADE   │
+│                                                                                 │
+│  RELATIONSHIPS:                                                                │
+│    - departments (Many-to-One)                                                 │
+│    - students (One-to-Many via course string)                                  │
+│                                                                                 │
+└─────────────────────────────────────────────────────────────────────────────────┘
+
+
+╔══════════════════════════════════════════════════════════════════════════════════╗
+║                          RELATIONSHIP SUMMARY                                    ║
+╚══════════════════════════════════════════════════════════════════════════════════╝
+
+1. SIGNUP → STUDENTS
+   Relationship: One-to-One (or One-to-Zero)
+   Link: email (signup.email = students.email)
+   Description: One user account can have one student record
+
+2. SIGNUP → FACULTY
+   Relationship: One-to-One (or One-to-Zero)
+   Link: email (signup.email = faculty.email)
+   Description: One user account can have one faculty record
+
+3. DEPARTMENTS → COURSES
+   Relationship: One-to-Many
+   Link: department_id (FK in courses table)
+   Description: One department can have many courses
+
+4. DEPARTMENTS → STUDENTS
+   Relationship: One-to-Many
+   Link: department (string in students table)
+   Description: One department can have many students
+
+5. DEPARTMENTS → FACULTY
+   Relationship: One-to-Many
+   Link: department (string in faculty table)
+   Description: One department can have many faculty
+
+
+╔══════════════════════════════════════════════════════════════════════════════════╗
+║                          KEY FIELD EXPLANATIONS                                  ║
+╚══════════════════════════════════════════════════════════════════════════════════╝
+
+1. signup.admin_id
+   - Auto-generated unique ID (e.g., ADMJOHDOE123)
+   - Format: ADM + first 3 letters of first name + first 3 letters of last name + random 3 digits
+   - Used for all users (admin, student, faculty)
+
+2. students.student_id
+   - Official university student ID (e.g., 000410)
+   - Can be NULL (admin assigns it after enrollment)
+   - Unique when not NULL
+
+3. faculty.faculty_id
+   - Official university faculty ID (e.g., FAC001)
+   - Can be NULL (admin assigns it after enrollment)
+   - Unique when not NULL
+
+4. signup.role
+   - Values: 'admin', 'student', 'faculty'
+   - Default: 'student'
+   - Determines user permissions
+
+5. students.is_archived / faculty.is_archived
+   - Boolean flag for soft delete
+   - When true, record is hidden from lists
+   - Default: false
+
+
+╔══════════════════════════════════════════════════════════════════════════════════╗
+║                          DATA FLOW DIAGRAM                                       ║
+╚══════════════════════════════════════════════════════════════════════════════════╝
+
+USER SIGNUP FLOW:
+─────────────────
+User Form → SignupController.store() → signup table
+    ↓
+    Generates: admin_id, role
+    ↓
+    Returns: { id, admin_id, email, role, ... }
+
+
+USER LOGIN FLOW:
+────────────────
+Login Form → SignupController.login() → signup table
+    ↓
+    Validates: email, password
+    ↓
+    Returns: { id, admin_id, email, role, ... }
+    ↓
+    Frontend stores in localStorage
+
+
+STUDENT ENROLLMENT FLOW:
+────────────────────────
+Enrollment Form → StudentController.store() → students table
+    ↓
+    Creates: { name, email, phone, ..., student_id: NULL }
+    ↓
+    Returns: { id, name, email, ..., student_id: NULL }
+    ↓
+    Admin assigns student_id later
+
+
+FACULTY ENROLLMENT FLOW:
+────────────────────────
+Enrollment Form → FacultyController.store() → faculty table
+    ↓
+    Creates: { name, email, phone, ..., faculty_id: NULL }
+    ↓
+    Returns: { id, name, email, ..., faculty_id: NULL }
+    ↓
+    Admin assigns faculty_id later
+
+
+╔══════════════════════════════════════════════════════════════════════════════════╗
+║                          END OF ERD DIAGRAM                                      ║
+╚══════════════════════════════════════════════════════════════════════════════════╝
+

@@ -30,71 +30,58 @@ class SignupController extends Controller
         return response()->json(Signup::all());
     }
 
-    // POST - Create new signup
-    // This method handles POST requests to create a new user account
-    // SECURITY: Only admins can create admin accounts - regular users default to 'student' role
+    // ========================================
+    // CREATE NEW ACCOUNT (SIGNUP)
+    // ========================================
+    // What it does: Creates a new user account in the database
+    // Who can use: Anyone (students, faculty)
+    // SECURITY: Prevents users from creating admin accounts
     public function store(Request $request)
     {
-        // try-catch block: Attempts to execute code, catches errors if they occur
         try {
-            // Validates the incoming request data according to the rules below
-            // If validation fails, it throws a ValidationException
+            // Validate form data (check if all required fields are provided)
             $validatedData = $request->validate([
-                'first_name' => 'required|string|max:255',  // Must be provided, string type, max 255 characters
-                'last_name'  => 'required|string|max:255',  // Must be provided, string type, max 255 characters
-                'email'      => 'required|email|unique:signup,email',  // Must be provided, valid email format, unique in signup table
-                'password'   => 'required|string|min:6',  // Must be provided, string type, minimum 6 characters
-                'role'       => 'sometimes|string|in:admin,student,faculty'  // Optional, but if provided must be one of: admin, student, faculty
+                'first_name' => 'required|string|max:255',
+                'last_name'  => 'required|string|max:255',
+                'email'      => 'required|email|unique:signup,email',  // Email must be unique
+                'password'   => 'required|string|min:6',  // Password must be at least 6 characters
+                'role'       => 'sometimes|string|in:admin,student,faculty'
             ]);
 
-            // SECURITY CHECK: Prevent non-admins from creating admin accounts
-            // Gets the current user from request (if authenticated via token/session)
-            // For now, we check if role is being set to 'admin' - if so, we need to verify admin permission
-            // In a real app, you'd check the authenticated user's role here
-            // For this implementation, we'll only allow 'admin' role if explicitly authorized
-            // Default behavior: Set role to 'student' for security
+            // SECURITY: Prevent users from creating admin accounts
+            // If someone tries to set role to 'admin', remove it
             if (isset($validatedData['role']) && $validatedData['role'] === 'admin') {
-                // SECURITY: Only allow admin role creation if request comes from authenticated admin
-                // In production, check: Auth::user()->role === 'admin'
-                // For now, we'll reject admin role creation from public signup
-                // Admins should be created through a separate admin panel or by existing admins
-                unset($validatedData['role']);  // Remove 'admin' role - force default to 'student'
+                unset($validatedData['role']);  // Remove 'admin' role
             }
 
-            // Sets default role to 'student' if not provided
-            // This ensures new users cannot accidentally get admin privileges
+            // Set default role to 'student' if not provided
             if (!isset($validatedData['role'])) {
-                $validatedData['role'] = 'student';  // Default role is 'student' for security
+                $validatedData['role'] = 'student';
             }
 
-            // Generates a unique admin_id using the user's first and last name
-            // Calls the private generateAdminId() method and stores result in validatedData array
+            // Generate unique admin_id (e.g., ADMJOHDOE123)
             $validatedData['admin_id'] = $this->generateAdminId($validatedData['first_name'], $validatedData['last_name']);
 
-            // Creates a new record in the 'signup' table with the validated data
-            // The Signup model's setPasswordAttribute() method automatically hashes the password
+            // Create account in database (password is automatically hashed)
             $signup = Signup::create($validatedData);
 
-            // Returns a JSON response with success message and the created signup data
-            // HTTP status code 201 means "Created" - indicates successful resource creation
+            // Return success message
             return response()->json([
-                'message' => 'Signup successful!',  // Success message for the frontend
-                'data' => $signup  // The newly created signup record
+                'message' => 'Signup successful!',
+                'data' => $signup
             ], 201);
 
         } catch (ValidationException $e) {
-            // Catches validation errors (e.g., email already exists, password too short)
-            // Returns HTTP status 422 (Unprocessable Entity) - means validation failed
+            // Return validation errors (email taken, password too short, etc.)
             return response()->json([
-                'message' => 'Validation failed',  // Error message
-                'errors' => $e->errors()  // Detailed validation error messages (e.g., "Email already taken")
+                'message' => 'Validation failed',
+                'errors' => $e->errors()
             ], 422);
         } catch (\Exception $e) {
-            // Catches any other unexpected errors (database errors, etc.)
-            // Returns HTTP status 500 (Internal Server Error) - means server-side error
+            // Return error message
             return response()->json([
-                'message' => 'Error occurred',  // Generic error message
-                'error' => $e->getMessage()  // The actual error message for debugging
+                'message' => 'Error occurred',
+                'error' => $e->getMessage()
             ], 500);
         }
     }

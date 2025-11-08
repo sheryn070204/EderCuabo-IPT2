@@ -1,25 +1,13 @@
-// Imports React library and hooks (useEffect, useState)
-// React is a JavaScript library for building user interfaces
-// useEffect: Runs code when component mounts or when dependencies change
-// useState: Manages component state (data that can change)
 import React, { useEffect, useState } from 'react';
-// Imports React Router Link component for navigation
-// Link: Creates clickable links that navigate between pages without page reload
 import { Link } from 'react-router-dom';
-// Imports authentication utility functions
-// canEdit: Checks if current user is admin (only admins can edit/add/delete)
-// canEditRecord: Checks if current user can edit a specific record (admin or own record)
-// canAddSelf: Checks if current user can add themselves (students/faculty)
-// canAddSelfAsFaculty: Checks if current user can add themselves as a faculty (only faculty)
-// getUserEmail: Gets the current user's email
-// isOwnRecord: Checks if a record belongs to the current user
-import { canEdit, canEditRecord, canAddSelf, canAddSelfAsFaculty, getUserEmail, isOwnRecord } from '../utils/auth';
+import { canEdit, canEditRecord, canAddSelfAsFaculty, getUserEmail } from '../utils/auth';
 
-// Faculty Component
-// This component displays a list of faculty members
-// Admins can add/edit/archive any faculty
-// Faculty can add themselves (if they don't have a record) and edit only their own record
-// Students can only view (read) the faculty list
+// ========================================
+// FACULTY TAB - FOR ALL USERS
+// ========================================
+// ADMIN: Can add/edit/archive any faculty
+// FACULTY: Can enroll themselves and edit only their own record
+// STUDENT: Can only view (read-only)
 function Faculty() {
     const [faculties, setFaculties] = useState([]);
     const [loading, setLoading] = useState(false);
@@ -27,10 +15,7 @@ function Faculty() {
 
     const [filters, setFilters] = useState({ department: '', search: '' });
     const [deptList, setDeptList] = useState([]);
-    
-    // Add stats state for dynamic tally boxes
     const [stats, setStats] = useState({ students: 0, faculties: 0, departments: 0 });
-
     const [newFaculty, setNewFaculty] = useState({
         name: '',
         faculty_id: '',
@@ -40,10 +25,10 @@ function Faculty() {
         home_address: '',
         department: ''
     });
-
     const [editingId, setEditingId] = useState(null);
     const [editValues, setEditValues] = useState({});
 
+    // Load departments when page loads
     useEffect(() => {
         (async () => {
             try {
@@ -53,7 +38,7 @@ function Faculty() {
         })();
     }, []);
 
-    // Add function to fetch stats
+    // Load stats (student count, faculty count, etc.)
     const fetchStats = async () => {
         try {
             const response = await fetch('/api/dashboard-stats');
@@ -70,6 +55,7 @@ function Faculty() {
         fetchStats();
     }, []);
 
+    // Load list of all faculty
     const fetchFaculties = async () => {
         setLoading(true);
         setError('');
@@ -81,13 +67,11 @@ function Faculty() {
             const text = await res.text();
             const data = text ? JSON.parse(text) : [];
             if (!res.ok) {
-                console.error('API Error:', res.status, text);
                 setError(`Failed to load faculties: ${res.status}`);
                 return;
             }
             setFaculties(data);
         } catch (e) {
-            console.error('Fetch Error:', e);
             setError('Network error loading faculties');
         } finally {
             setLoading(false);
@@ -97,13 +81,15 @@ function Faculty() {
     useEffect(() => { fetchFaculties(); }, []);
     useEffect(() => { fetchFaculties(); }, [filters.department, filters.search]);
     
-    // Pre-fill form fields when faculty is adding themselves
-    // Auto-fills email, first name, and last name from their signup account
+    // ========================================
+    // AUTO-FILL EMAIL AND NAME FOR FACULTY
+    // ========================================
+    // What it does: When faculty enrolls themselves, auto-fills email and name from their signup account
+    // Who can use: Only faculty (not students, not admins)
     useEffect(() => {
-        // If user is a faculty and can add themselves, pre-fill their information
-        // SECURITY: Only faculty can add themselves as faculty - students cannot
+        // Check if user is faculty (not admin)
         if (canAddSelfAsFaculty() && !canEdit()) {
-            // Gets the current user from localStorage (signup account information)
+            // Get user data from browser storage
             const currentUser = (() => {
                 try {
                     return JSON.parse(localStorage.getItem('currentUser')) || null;
@@ -113,56 +99,55 @@ function Faculty() {
             })();
             
             if (currentUser) {
-                // Pre-fills email from signup account
                 const userEmail = currentUser.email;
-                // Pre-fills name by combining first_name and last_name from signup account
                 const fullName = `${currentUser.first_name || ''} ${currentUser.last_name || ''}`.trim();
                 
-                // Only pre-fill if fields are empty (don't overwrite user input)
+                // Auto-fill email and name (only if fields are empty)
                 setNewFaculty(prev => ({
                     ...prev,
-                    email: prev.email || userEmail || '',  // Pre-fill email if empty
-                    name: prev.name || fullName || ''      // Pre-fill name if empty
+                    email: prev.email || userEmail || '',
+                    name: prev.name || fullName || ''
                 }));
             }
         }
-    }, [faculties]); // Re-run when faculties list changes
+    }, [faculties]);
 
+    // ========================================
+    // CREATE FACULTY RECORD
+    // ========================================
+    // ADMIN: Can create faculty with Faculty ID
+    // FACULTY: Can enroll themselves (without Faculty ID - admin assigns it later)
     const createFaculty = async (e) => {
         e.preventDefault();
         setLoading(true);
         setError('');
         try {
-            // Prepares the data to send to the API
-            // If user is not admin, remove faculty_id (admin will assign it later)
             const facultyData = { ...newFaculty };
+            
+            // If user is NOT admin, remove faculty_id (admin will assign it later)
             if (!canEdit()) {
-                // Faculty cannot set their own Faculty ID - remove it from the request
-                // Admin will assign the Faculty ID after enrollment
-                delete facultyData.faculty_id;
+                delete facultyData.faculty_id;  // Faculty cannot set their own ID
             }
             
-            // Sends POST request to create a new faculty record
+            // Send data to backend to create faculty record
             const res = await fetch('/api/faculties', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(facultyData)  // Sends data without faculty_id for non-admins
+                body: JSON.stringify(facultyData)
             });
             const text = await res.text();
             const data = text ? JSON.parse(text) : null;
             if (!res.ok) {
-                const message = (data && data.message) || 'Create failed';
-                setError(message);
+                setError((data && data.message) || 'Create failed');
                 return;
             }
             if (data && data.data) {
                 setFaculties(prev => [data.data, ...prev]);
-                // Update stats after adding new faculty
-                fetchStats();
+                fetchStats();  // Update stats
             }
+            // Clear form
             setNewFaculty({ name: '', faculty_id: '', email: '', phone: '', gender: '', home_address: '', department: '' });
         } catch (e) {
-            console.error(e);
             setError('Network error');
         } finally {
             setLoading(false);
@@ -228,7 +213,7 @@ function Faculty() {
                     <Link to="/welcome"><span className="nav-icon">📊</span> Dashboard</Link>
                     <Link to="/student"><span className="nav-icon">🎓</span> Student</Link>
                     <Link to="/faculty" className="active"><span className="nav-icon">👨‍🏫</span> Faculty</Link>
-                    {/* Reports link - only visible to admins */}
+                    {/* ADMIN ONLY: Reports link */}
                     {canEdit() && <Link to="/reports"><span className="nav-icon">📄</span> Reports</Link>}
                     <Link to="/system-settings"><span className="nav-icon">⚙️</span> System Settings</Link>
                     <Link to="/profile-settings"><span className="nav-icon">👤</span> Profile Settings</Link>
@@ -326,18 +311,21 @@ function Faculty() {
                                             <button onClick={cancelEdit} className="table-action-btn table-action-btn-cancel">Cancel</button>
                                         </>
                                     ) : (
-                                        /* Show Edit button if user is admin OR if it's their own record */
-                                        /* Show Archive button only if user is admin */
+                                        // ========================================
+                                        // EDIT BUTTON LOGIC
+                                        // ========================================
+                                        // ADMIN: Can edit any faculty → Shows "Edit" and "Archive"
+                                        // FACULTY: Can edit only their own record → Shows "Edit"
+                                        // OTHERS: Cannot edit → Shows "View Only"
                                         canEditRecord(f) ? (
                                             <>
                                                 <button onClick={() => startEdit(f)} className="table-action-btn">Edit</button>
-                                                {/* Only admins can archive records */}
+                                                {/* ADMIN ONLY: Archive button */}
                                                 {canEdit() && (
                                                     <button onClick={() => archiveFaculty(f.id)} className="btn-archive">Archive</button>
                                                 )}
                                             </>
                                         ) : (
-                                            /* Non-admins see "View Only" text for other records */
                                             <span className="text-muted">View Only</span>
                                         )
                                     )}
@@ -358,12 +346,13 @@ function Faculty() {
                         <label className="form-label">Faculty Name</label>
                         <input value={newFaculty.name} onChange={(e) => setNewFaculty({ ...newFaculty, name: e.target.value })} className="form-input" required />
                     </div>
-                    {/* Faculty ID field - only shown for admins */}
-                    {/* Faculty cannot set their own Faculty ID - it will be assigned by admin */}
+                    {/* ======================================== */}
+                    {/* FACULTY ID FIELD - ADMIN ONLY */}
+                    {/* ======================================== */}
+                    {/* ADMIN: Can see and enter Faculty ID */}
                     {canEdit() && (
                         <div className="form-field">
                             <label className="form-label">Faculty ID</label>
-                            {/* Admins can enter Faculty ID when creating a faculty */}
                             <input 
                                 value={newFaculty.faculty_id} 
                                 onChange={(e) => setNewFaculty({ ...newFaculty, faculty_id: e.target.value })} 
@@ -373,7 +362,7 @@ function Faculty() {
                             />
                         </div>
                     )}
-                    {/* Note for faculty about ID assignment - shown when they're enrolling themselves */}
+                    {/* FACULTY: Cannot see Faculty ID field - shows note instead */}
                     {!canEdit() && (
                         <div className="form-field" style={{ gridColumn: '1 / -1' }}>
                             <p style={{ fontSize: '13px', color: '#1976d2', marginTop: '10px', padding: '10px', backgroundColor: '#e3f2fd', borderRadius: '4px', fontStyle: 'italic' }}>
@@ -409,14 +398,16 @@ function Faculty() {
                         </select>
                     </div>
                 </div>
-                {/* Show Create Faculty button if user is admin OR if faculty can add themselves */}
-                {/* SECURITY: Only faculty can add themselves as faculty - students cannot */}
-                {/* Check if current user already has a faculty record */}
+                {/* ======================================== */}
+                {/* CREATE/ENROLL BUTTON */}
+                {/* ======================================== */}
+                {/* ADMIN: Shows "Create Faculty" button (can create any faculty) */}
+                {/* FACULTY: Shows "Enroll Myself" button (only if they don't have a record yet) */}
+                {/* STUDENT: Cannot see button (cannot enroll as faculty) */}
                 {(() => {
                     const userEmail = getUserEmail();
                     const hasOwnRecord = userEmail && faculties.some(f => f.email === userEmail);
-                    // Only admins can add anyone, or faculty can add themselves (if they don't have a record)
-                    // Students cannot add themselves as faculty
+                    // ADMIN can add anyone, or FACULTY can add themselves (if no record yet)
                     const canAdd = canEdit() || (canAddSelfAsFaculty() && !hasOwnRecord);
                     
                     return canAdd && (

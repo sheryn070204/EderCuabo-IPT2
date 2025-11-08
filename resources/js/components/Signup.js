@@ -1,125 +1,84 @@
-// Imports React library and useState hook
-// React is a JavaScript library for building user interfaces
-// useState: Manages component state (data that can change)
 import React, { useState } from 'react';
-// Imports React Router components for navigation
-// useNavigate: Programmatically navigate to different routes
 import { useNavigate } from 'react-router-dom';
 
-// Signup Component
-// This component displays a registration form where new users can create an account
-// After successful signup, users are redirected to the login selector page
-// New users default to 'student' role for security
+// ========================================
+// SIGNUP PAGE - FOR ALL USERS
+// ========================================
+// What it does: Shows form to create new account
+// Who can use: Anyone (students, faculty)
+// Note: Admin role cannot be selected here (security)
 function Signup() {
-    // State to store the form data (first name, last name, email, password, role)
-    // Initial values are empty strings
+    // Store form data (what user types)
     const [formData, setFormData] = useState({
         first_name: '',  // User's first name
         last_name: '',   // User's last name
-        email: '',       // User's email address (used for login)
-        password: '',    // User's password (will be hashed on backend)
-        role: 'student' // User's role: 'student' or 'faculty' (defaults to 'student')
-        // NOTE: 'admin' role cannot be selected - only admins can create admin accounts
+        email: '',       // User's email (for login)
+        password: '',    // User's password
+        role: 'student' // Role: 'student' or 'faculty' (defaults to 'student')
     });
-    // State to track if signup request is in progress
-    // true = signing up (shows "Signing up..." on button), false = not signing up
-    const [loading, setLoading] = useState(false);
-    // State to store validation error messages
-    // Empty object = no errors, object with keys = field-specific error messages
-    const [errors, setErrors] = useState({});
-    // Hook to programmatically navigate to different routes
-    // Example: navigate('/login/select') redirects to login selector page
-    const navigate = useNavigate();
+    
+    const [loading, setLoading] = useState(false);  // Shows "Signing up..." on button
+    const [errors, setErrors] = useState({});       // Stores error messages
+    const navigate = useNavigate();                  // For redirecting to other pages
 
-    // Handler function for when user types in input fields
-    // Updates the formData state as user types
+    // When user types in form fields
     const handleChange = (e) => {
-        // Updates formData with the new value from the input field
-        // e.target.name = name attribute of the input (e.g., "first_name", "email")
-        // e.target.value = current value in the input field
-        // Spread operator (...) keeps all other fields unchanged
+        // Update the form data with what user typed
         setFormData({
             ...formData,
             [e.target.name]: e.target.value
         });
-        // Clears error message for this field when user starts typing
-        // This provides immediate feedback that the error is being addressed
+        // Clear error message when user starts typing
         if (errors[e.target.name]) {
             setErrors({
                 ...errors,
-                [e.target.name]: ''  // Clear the error for this specific field
+                [e.target.name]: ''
             });
         }
     };
 
-    // Handler function for when user submits the signup form
-    // Sends registration data to the API and handles the response
+    // When user clicks "Sign Up" button
     const handleSubmit = async (e) => {
-        // Prevents the default form submission behavior (page reload)
-        // This allows us to handle the form submission with JavaScript
-        e.preventDefault();
-        // Sets loading state to true - shows "Signing up..." on the button
-        setLoading(true);
-        // Clears any previous error messages
-        setErrors({});
+        e.preventDefault();  // Don't reload page
+        setLoading(true);    // Show "Signing up..."
+        setErrors({});       // Clear errors
 
         try {
-            // Sends POST request to the signup API endpoint
-            // POST is used because we're creating a new user account
+            // Send form data to backend to create account
             const response = await fetch('/api/signup', {
-                method: 'POST',  // HTTP method for creating/sending data
-                headers: {
-                    'Content-Type': 'application/json',  // Tells server we're sending JSON
-                },
-                body: JSON.stringify(formData)  // Converts formData object to JSON string
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(formData)
             });
 
-            // Gets the response as text first (in case it's not valid JSON)
-            // Backend might return HTML on errors (e.g., 419 CSRF token, 500 server error)
+            // Get response from backend
             const rawText = await response.text();
-            // Tries to parse the response as JSON
             let data = null;
             try {
-                // If response is valid JSON, parse it
                 data = rawText ? JSON.parse(rawText) : null;
             } catch (_) {
-                // If parsing fails, data stays null
-                // The underscore (_) means we're ignoring the error
-                // rawText will be used for error messages if needed
+                // Ignore parsing errors
             }
 
-            // Checks if the API request was successful
+            // If signup successful
             if (response.ok) {
-                // If signup was successful, redirect to login selector page
-                // Users can then choose which login page to use (admin, student, or faculty)
-                navigate('/login/select');
-                return;  // Exit function early - don't show errors
+                navigate('/login/select');  // Go to login selector page
+                return;
             }
 
-            // Handle validation errors (HTTP status 422 - Unprocessable Entity)
-            // These are field-specific errors (e.g., email already exists, password too short)
+            // If validation errors (email taken, password too short, etc.)
             if (data && data.errors) {
-                // Sets errors state with field-specific error messages
-                // Example: { email: ['Email already taken'], password: ['Password too short'] }
-                setErrors(data.errors);
-                return;  // Exit function early - don't show generic error
+                setErrors(data.errors);  // Show error messages
+                return;
             }
 
-            // If we reach here, there was an error but no validation errors
-            // Show detailed error message for easier debugging
+            // Other errors
             const message = (data && (data.message || data.error)) || rawText || 'Request failed';
             alert(`Signup failed (status ${response.status}). ${message}`);
-            // Logs the error to browser console for debugging
-            console.error('Signup error:', { status: response.status, body: rawText });
         } catch (error) {
-            // If network error occurs (no internet, server down, etc.)
             alert('Network error. Please try again.');
-            // Logs the error to browser console for debugging
-            console.error('Error:', error);
         } finally {
-            // Always runs, whether success or error
-            // Resets loading state - hides "Signing up..." on button
-            setLoading(false);
+            setLoading(false);  // Hide "Signing up..."
         }
     };
 
@@ -208,7 +167,7 @@ function Signup() {
                     >
                         <option value="student">Student</option>
                         <option value="faculty">Faculty</option>
-                        {/* Admin role is not available - only existing admins can create admin accounts */}
+                        {/* NOTE: Admin role NOT available - only existing admins can create admin accounts */}
                     </select>
                     {errors.role && (
                         <span className="auth-error-inline">

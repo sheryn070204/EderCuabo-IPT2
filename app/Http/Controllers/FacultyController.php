@@ -6,87 +6,83 @@ use App\Models\Faculty;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
 
-class FacultyController extends Controller //controller for managing faculty records
+// ========================================
+// FACULTY CONTROLLER
+// ========================================
+// What it does: Handles creating, updating, and listing faculty records
+class FacultyController extends Controller
 {
-    public function index(Request $request) //list all faculty, optionally filtered by department or search term
+    // List all faculty (with filters)
+    public function index(Request $request)
     {
-        try { //start try block to catch exceptions
-            $query = Faculty::query(); //start a new query on the Faculty model
+        try {
+            $query = Faculty::query();
 
-            // Filter out archived records unless specifically requested
-            if (!$request->boolean('include_archived')) { //filtering out archived records
-                $query->where('is_archived', false); //only include non-archived records
+            // Filter out archived records
+            if (!$request->boolean('include_archived')) {
+                $query->where('is_archived', false);
             }
 
-            if ($request->filled('department')) { //checking if department filter is provided
-                $deptFilter = $request->input('department'); //getting the department filter value
-                \Log::info('Department filter:', ['filter' => $deptFilter]); //logging the department filter
-                $query->where('department', $deptFilter); //applying the department filter to the query
+            // Filter by department
+            if ($request->filled('department')) {
+                $deptFilter = $request->input('department');
+                $query->where('department', $deptFilter);
             }
         
-            if ($request->filled('search')) { //checking if search term is provided
-                $search = $request->input('search'); //getting the search term
-                $query->where(function ($q) use ($search) { //applying search filter to name and faculty_id fields
-                    $q->where('name', 'like', "%$search%") //searching by name
-                      ->orWhere('faculty_id', 'like', "%$search%"); //searching by faculty_id
+            // Search by name or faculty_id
+            if ($request->filled('search')) {
+                $search = $request->input('search');
+                $query->where(function ($q) use ($search) {
+                    $q->where('name', 'like', "%$search%")
+                      ->orWhere('faculty_id', 'like', "%$search%");
                 });
             }
 
-            $results = $query->orderBy('id', 'desc')->get(); //executing the query and ordering results by id descending
-            \Log::info('Faculty query results:', ['count' => $results->count()]); //logging the count of results
-            
-            return response()->json($results); //returning the results as JSON response
-        } catch (\Exception $e) { //catching any exceptions
-            \Log::error('Faculty index error:', ['error' => $e->getMessage()]); //logging the error message
-            return response()->json(['error' => $e->getMessage()], 500); //returning error response
+            $results = $query->orderBy('id', 'desc')->get();
+            return response()->json($results);
+        } catch (\Exception $e) {
+            return response()->json(['error' => $e->getMessage()], 500);
         }
     }
 
-    public function store(Request $request) //this creates new faculty
+    // ========================================
+    // CREATE FACULTY RECORD
+    // ========================================
+    // ADMIN: Can create faculty with Faculty ID
+    // FACULTY: Can enroll themselves (without Faculty ID - admin assigns it later)
+    public function store(Request $request)
     {
         try {
-            // Validates the input data
-            // NOTE: faculty_id is optional - if not provided, admin will assign it later
-            // This allows faculty to enroll themselves without needing an ID upfront
+            // Validate form data
             $data = $request->validate([ 
-                'faculty_id' => 'nullable|string|max:50|unique:faculty,faculty_id',  // Optional - admin will assign if not provided
-                'name' => 'required|string|max:255',  // Required - faculty's full name
-                'email' => 'required|email|unique:faculty,email',  // Required - must be unique
-                'phone' => 'required|string|max:20',  // Required - faculty's phone number
-                'gender' => 'required|in:Male,Female',  // Required - faculty's gender
-                'home_address' => 'required|string|max:255',  // Required - faculty's home address
-                'department' => 'required|string|max:255',  // Required - faculty's department
+                'faculty_id' => 'nullable|string|max:50|unique:faculty,faculty_id',  // Optional - admin assigns if not provided
+                'name' => 'required|string|max:255',
+                'email' => 'required|email|unique:faculty,email',  // Must be unique
+                'phone' => 'required|string|max:20',
+                'gender' => 'required|in:Male,Female',
+                'home_address' => 'required|string|max:255',
+                'department' => 'required|string|max:255',
             ]);
             
-            // SECURITY: Check if non-admin user is trying to create a record
-            // For now, we allow faculty to create their own record
-            // In production, you would check the authenticated user's email here
-            // Example: if (!Auth::user()->isAdmin() && Auth::user()->email !== $data['email']) { reject }
-            
-            // If faculty_id is not provided (null or empty string), set it to null
-            // Admin will assign the Faculty ID later
-            // This allows faculty to enroll themselves without needing an ID upfront
+            // If faculty_id is empty, set it to null (admin will assign it later)
             if (empty($data['faculty_id']) || trim($data['faculty_id']) === '') {
-                $data['faculty_id'] = null;  // Allow null - admin will assign later
+                $data['faculty_id'] = null;
             }
             
-            // Creates the faculty record in the database
+            // Create faculty record in database
             $faculty = Faculty::create($data);
-            return response()->json(['message' => 'Created', 'data' => $faculty], 201); //returning success response
-        } catch (ValidationException $e) { //catching validation exceptions
-            return response()->json(['message' => 'Validation failed', 'errors' => $e->errors()], 422); //returning error response
+            return response()->json(['message' => 'Created', 'data' => $faculty], 201);
+        } catch (ValidationException $e) {
+            return response()->json(['message' => 'Validation failed', 'errors' => $e->errors()], 422);
         }
     }
 
-    public function update(Request $request, Faculty $faculty) //this updates existing faculty
+    // Update faculty record
+    public function update(Request $request, Faculty $faculty)
     {
         try {
-            // SECURITY: Check if non-admin user is trying to edit someone else's record
-            // For now, we allow faculty to edit their own record (by email match)
-            // In production, you would check: Auth::user()->isAdmin() || Auth::user()->email === $faculty->email
-            // For this implementation, we'll allow the update (frontend will handle the restriction)
-            
-            $data = $request->validate([ //validating the input data
+            // Validate form data
+            $data = $request->validate([
                 'faculty_id' => 'sometimes|string|max:50|unique:faculty,faculty_id,' . $faculty->id,
                 'name' => 'sometimes|string|max:255',
                 'email' => 'sometimes|email|unique:faculty,email,' . $faculty->id,
@@ -95,17 +91,18 @@ class FacultyController extends Controller //controller for managing faculty rec
                 'home_address' => 'required|string|max:255',
                 'department' => 'sometimes|string|max:255',
             ]);
-            $faculty->update($data); //updating the faculty record
-            return response()->json(['message' => 'Updated', 'data' => $faculty]); //returning success response
-        } catch (ValidationException $e) { //catching validation exceptions
-            return response()->json(['message' => 'Validation failed', 'errors' => $e->errors()], 422); //returning error response
+            $faculty->update($data);
+            return response()->json(['message' => 'Updated', 'data' => $faculty]);
+        } catch (ValidationException $e) {
+            return response()->json(['message' => 'Validation failed', 'errors' => $e->errors()], 422);
         }
     }
 
-    public function destroy(Faculty $faculty) //this archives a faculty record
+    // Archive faculty record (ADMIN ONLY)
+    public function destroy(Faculty $faculty)
     {
-        try { //start try block to catch exceptions
-            // Archive instead of delete
+        try {
+            // Archive instead of delete (soft delete)
             $faculty->update(['is_archived' => true]);
             return response()->json(['message' => 'Faculty archived successfully']);
         } catch (\Exception $e) {
