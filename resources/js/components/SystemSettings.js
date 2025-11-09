@@ -137,6 +137,56 @@ function SystemSettings() {
         }
     };
 
+    const archiveDepartment = async (id) => {
+        if (!confirm('Are you sure you want to archive this department?')) {
+            return;
+        }
+        setLoading(true);
+        setError('');
+        try {
+            const res = await fetch(`/api/departments/${id}`, {
+                method: 'DELETE'
+            });
+            
+            if (!res.ok) {
+                const text = await res.text();
+                const data = text ? JSON.parse(text) : null;
+                throw new Error((data && data.message) || 'Failed to archive department');
+            }
+            
+            await loadDepartments();
+        } catch (e) {
+            setError(e.message);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const archiveCourse = async (id) => {
+        if (!confirm('Are you sure you want to archive this course?')) {
+            return;
+        }
+        setLoading(true);
+        setError('');
+        try {
+            const res = await fetch(`/api/courses/${id}`, {
+                method: 'DELETE'
+            });
+            
+            if (!res.ok) {
+                const text = await res.text();
+                const data = text ? JSON.parse(text) : null;
+                throw new Error((data && data.message) || 'Failed to archive course');
+            }
+            
+            await loadCourses(selectedDeptId);
+        } catch (e) {
+            setError(e.message);
+        } finally {
+            setLoading(false);
+        }
+    };
+
     const user = (() => {
         try { return JSON.parse(localStorage.getItem('currentUser')) || null; } catch (_) { return null; }
     })();
@@ -199,7 +249,10 @@ function SystemSettings() {
                                             <button onClick={() => { setEditingDept(null); setEditValues({}); }} className="table-action-btn table-action-btn-cancel">Cancel</button>
                                         </>
                                     ) : (
-                                        <button onClick={() => { setEditingDept(d.id); setEditValues({ name: d.name }); }} className="table-action-btn">Edit</button>
+                                        <>
+                                            <button onClick={() => { setEditingDept(d.id); setEditValues({ name: d.name }); }} className="table-action-btn">Edit</button>
+                                            <button onClick={() => archiveDepartment(d.id)} disabled={loading} style={{ background: '#dc2626', color: 'white', marginLeft: '8px' }} className="table-action-btn">Archive</button>
+                                        </>
                                     )}
                                 </td>
                             </tr>
@@ -248,7 +301,10 @@ function SystemSettings() {
                                             <button onClick={() => { setEditingCourse(null); setEditValues({}); }} className="table-action-btn table-action-btn-cancel">Cancel</button>
                                         </>
                                     ) : (
-                                        <button onClick={() => { setEditingCourse(c.id); setEditValues({ name: c.name }); }} className="table-action-btn">Edit</button>
+                                        <>
+                                            <button onClick={() => { setEditingCourse(c.id); setEditValues({ name: c.name }); }} className="table-action-btn">Edit</button>
+                                            <button onClick={() => archiveCourse(c.id)} disabled={loading} style={{ background: '#dc2626', color: 'white', marginLeft: '8px' }} className="table-action-btn">Archive</button>
+                                        </>
                                     )}
                                 </td>
                             </tr>

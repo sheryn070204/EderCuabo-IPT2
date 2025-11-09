@@ -9,7 +9,7 @@ class Department extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['name']; //the fillable attribute for the Department model
+    protected $fillable = ['name', 'is_archived']; //the fillable attribute for the Department model
 
     public function courses() //the relationship between Department and Course
     {

@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 function Archive() {
     const [students, setStudents] = useState([]);
     const [faculties, setFaculties] = useState([]);
+    const [departments, setDepartments] = useState([]);
+    const [courses, setCourses] = useState([]);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
     const [activeTab, setActiveTab] = useState('students');
@@ -43,9 +45,41 @@ function Archive() {
         }
     };
 
+    const fetchArchivedDepartments = async () => {
+        setLoading(true);
+        try {
+            const res = await fetch('/api/departments?include_archived=1');
+            const data = await res.json();
+            if (res.ok) {
+                setDepartments(data.filter(d => d.is_archived === true || d.is_archived === 1));
+            }
+        } catch (e) {
+            setError('Failed to load archived departments');
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const fetchArchivedCourses = async () => {
+        setLoading(true);
+        try {
+            const res = await fetch('/api/courses?include_archived=1');
+            const data = await res.json();
+            if (res.ok) {
+                setCourses(data.filter(c => c.is_archived === true || c.is_archived === 1));
+            }
+        } catch (e) {
+            setError('Failed to load archived courses');
+        } finally {
+            setLoading(false);
+        }
+    };
+
     useEffect(() => {
         fetchArchivedStudents();
         fetchArchivedFaculties();
+        fetchArchivedDepartments();
+        fetchArchivedCourses();
     }, []);
 
     return (
@@ -81,6 +115,18 @@ function Archive() {
                         className={activeTab === 'faculties' ? 'archive-tab-button archive-tab-button-active' : 'archive-tab-button'}
                     >
                         Archived Faculties ({faculties.length})
+                    </button>
+                    <button
+                        onClick={() => setActiveTab('departments')}
+                        className={activeTab === 'departments' ? 'archive-tab-button archive-tab-button-active' : 'archive-tab-button'}
+                    >
+                        Archived Departments ({departments.length})
+                    </button>
+                    <button
+                        onClick={() => setActiveTab('courses')}
+                        className={activeTab === 'courses' ? 'archive-tab-button archive-tab-button-active' : 'archive-tab-button'}
+                    >
+                        Archived Courses ({courses.length})
                     </button>
                 </div>
 
@@ -154,6 +200,62 @@ function Archive() {
                                             <td>{f.phone}</td>
                                             <td>{f.gender}</td>
                                             <td>{f.department}</td>
+                                        </tr>
+                                    ))
+                                )}
+                            </tbody>
+                        </table>
+                    </div>
+                )}
+
+                {activeTab === 'departments' && (
+                    <div className="table-wrapper" style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 8 }}>
+                        <table className="table">
+                            <thead>
+                                <tr className="table-header">
+                                    <th>Department Name</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {departments.length === 0 ? (
+                                    <tr>
+                                        <td colSpan="1" className="table-empty-large">
+                                            {loading ? 'Loading...' : 'No archived departments'}
+                                        </td>
+                                    </tr>
+                                ) : (
+                                    departments.map(d => (
+                                        <tr key={d.id} className="table-row">
+                                            <td>{d.name}</td>
+                                        </tr>
+                                    ))
+                                )}
+                            </tbody>
+                        </table>
+                    </div>
+                )}
+
+                {activeTab === 'courses' && (
+                    <div className="table-wrapper" style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 8 }}>
+                        <table className="table">
+                            <thead>
+                                <tr className="table-header">
+                                    <th>Course Name</th>
+                                    <th>Department</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {courses.length === 0 ? (
+                                    <tr>
+                                        <td colSpan="2" className="table-empty-large">
+                                            {loading ? 'Loading...' : 'No archived courses'}
+                                        </td>
+                                    </tr>
+                                ) : (
+                                    courses.map(c => (
+                                        <tr key={c.id} className="table-row">
+                                            <td>{c.name}</td>
+                                            <td>{c.department ? c.department.name : ''}</td>
                                         </tr>
                                     ))
                                 )}

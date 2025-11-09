@@ -9,9 +9,16 @@ use Illuminate\Validation\ValidationException;
 
 class DepartmentCourseController extends Controller
 {
-    public function departments() //list all departments
+    public function departments(Request $request) //list all departments
     {
-        return response()->json(Department::orderBy('name')->get()); //returning departments ordered by name
+        $query = Department::orderBy('name');
+        
+        // Filter out archived records unless specifically requested
+        if (!$request->boolean('include_archived')) {
+            $query->where('is_archived', false);
+        }
+        
+        return response()->json($query->get()); //returning departments ordered by name
     }
 
     public function createDepartment(Request $request) //this creates new department
@@ -36,9 +43,26 @@ class DepartmentCourseController extends Controller
         }
     }
 
+    public function destroyDepartment(Department $department) //this archives a department record
+    {
+        try {
+            // Archive instead of delete
+            $department->update(['is_archived' => true]);
+            return response()->json(['message' => 'Department archived successfully']);
+        } catch (\Exception $e) {
+            return response()->json(['message' => 'Error archiving department', 'error' => $e->getMessage()], 500);
+        }
+    }
+
     public function courses(Request $request) //list all courses, optionally filtered by department
     {
         $query = Course::with('department')->orderBy('name'); //eager loading department relationship and ordering by name
+        
+        // Filter out archived records unless specifically requested
+        if (!$request->boolean('include_archived')) {
+            $query->where('is_archived', false);
+        }
+        
         if ($request->filled('department_id')) { //checking if department_id is provided
             $query->where('department_id', (int)$request->input('department_id')); //filtering courses by department_id
         }
@@ -72,6 +96,17 @@ class DepartmentCourseController extends Controller
             return response()->json(['message' => 'Updated', 'data' => $course]); // success response
         } catch (ValidationException $e) { 
             return response()->json(['message' => 'Validation failed', 'errors' => $e->errors()], 422); //returning error response
+        }
+    }
+
+    public function destroyCourse(Course $course) //this archives a course record
+    {
+        try {
+            // Archive instead of delete
+            $course->update(['is_archived' => true]);
+            return response()->json(['message' => 'Course archived successfully']);
+        } catch (\Exception $e) {
+            return response()->json(['message' => 'Error archiving course', 'error' => $e->getMessage()], 500);
         }
     }
 }

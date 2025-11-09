@@ -35,9 +35,11 @@ Route::apiResource('faculties', FacultyController::class)->only(['index','store'
 Route::get('departments', [DepartmentCourseController::class, 'departments']);
 Route::post('departments', [DepartmentCourseController::class, 'createDepartment']);
 Route::patch('departments/{department}', [DepartmentCourseController::class, 'updateDepartment']);
+Route::delete('departments/{department}', [DepartmentCourseController::class, 'destroyDepartment']);
 Route::get('courses', [DepartmentCourseController::class, 'courses']);
 Route::post('courses', [DepartmentCourseController::class, 'createCourse']);
 Route::patch('courses/{course}', [DepartmentCourseController::class, 'updateCourse']);
+Route::delete('courses/{course}', [DepartmentCourseController::class, 'destroyCourse']);
 
 // Reports
 Route::get('reports/students', [ReportController::class, 'students']);

@@ -75894,6 +75894,114 @@ function SystemSettings() {
       return _ref6.apply(this, arguments);
     };
   }();
+  var archiveDepartment = /*#__PURE__*/function () {
+    var _ref7 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee7(id) {
+      var res, text, data, _t5;
+      return _regenerator().w(function (_context7) {
+        while (1) switch (_context7.p = _context7.n) {
+          case 0:
+            if (confirm('Are you sure you want to archive this department?')) {
+              _context7.n = 1;
+              break;
+            }
+            return _context7.a(2);
+          case 1:
+            setLoading(true);
+            setError('');
+            _context7.p = 2;
+            _context7.n = 3;
+            return fetch("/api/departments/".concat(id), {
+              method: 'DELETE'
+            });
+          case 3:
+            res = _context7.v;
+            if (res.ok) {
+              _context7.n = 5;
+              break;
+            }
+            _context7.n = 4;
+            return res.text();
+          case 4:
+            text = _context7.v;
+            data = text ? JSON.parse(text) : null;
+            throw new Error(data && data.message || 'Failed to archive department');
+          case 5:
+            _context7.n = 6;
+            return loadDepartments();
+          case 6:
+            _context7.n = 8;
+            break;
+          case 7:
+            _context7.p = 7;
+            _t5 = _context7.v;
+            setError(_t5.message);
+          case 8:
+            _context7.p = 8;
+            setLoading(false);
+            return _context7.f(8);
+          case 9:
+            return _context7.a(2);
+        }
+      }, _callee7, null, [[2, 7, 8, 9]]);
+    }));
+    return function archiveDepartment(_x5) {
+      return _ref7.apply(this, arguments);
+    };
+  }();
+  var archiveCourse = /*#__PURE__*/function () {
+    var _ref8 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee8(id) {
+      var res, text, data, _t6;
+      return _regenerator().w(function (_context8) {
+        while (1) switch (_context8.p = _context8.n) {
+          case 0:
+            if (confirm('Are you sure you want to archive this course?')) {
+              _context8.n = 1;
+              break;
+            }
+            return _context8.a(2);
+          case 1:
+            setLoading(true);
+            setError('');
+            _context8.p = 2;
+            _context8.n = 3;
+            return fetch("/api/courses/".concat(id), {
+              method: 'DELETE'
+            });
+          case 3:
+            res = _context8.v;
+            if (res.ok) {
+              _context8.n = 5;
+              break;
+            }
+            _context8.n = 4;
+            return res.text();
+          case 4:
+            text = _context8.v;
+            data = text ? JSON.parse(text) : null;
+            throw new Error(data && data.message || 'Failed to archive course');
+          case 5:
+            _context8.n = 6;
+            return loadCourses(selectedDeptId);
+          case 6:
+            _context8.n = 8;
+            break;
+          case 7:
+            _context8.p = 7;
+            _t6 = _context8.v;
+            setError(_t6.message);
+          case 8:
+            _context8.p = 8;
+            setLoading(false);
+            return _context8.f(8);
+          case 9:
+            return _context8.a(2);
+        }
+      }, _callee8, null, [[2, 7, 8, 9]]);
+    }));
+    return function archiveCourse(_x6) {
+      return _ref8.apply(this, arguments);
+    };
+  }();
   var user = function () {
     try {
       return JSON.parse(localStorage.getItem('currentUser')) || null;
@@ -76031,15 +76139,29 @@ function SystemSettings() {
                       className: "table-action-btn table-action-btn-cancel",
                       children: "Cancel"
                     })]
-                  }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
-                    onClick: function onClick() {
-                      setEditingDept(d.id);
-                      setEditValues({
-                        name: d.name
-                      });
-                    },
-                    className: "table-action-btn",
-                    children: "Edit"
+                  }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.Fragment, {
+                    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
+                      onClick: function onClick() {
+                        setEditingDept(d.id);
+                        setEditValues({
+                          name: d.name
+                        });
+                      },
+                      className: "table-action-btn",
+                      children: "Edit"
+                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
+                      onClick: function onClick() {
+                        return archiveDepartment(d.id);
+                      },
+                      disabled: loading,
+                      style: {
+                        background: '#dc2626',
+                        color: 'white',
+                        marginLeft: '8px'
+                      },
+                      className: "table-action-btn",
+                      children: "Archive"
+                    })]
                   })
                 })]
               }, d.id);
@@ -76128,15 +76250,29 @@ function SystemSettings() {
                       className: "table-action-btn table-action-btn-cancel",
                       children: "Cancel"
                     })]
-                  }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
-                    onClick: function onClick() {
-                      setEditingCourse(c.id);
-                      setEditValues({
-                        name: c.name
-                      });
-                    },
-                    className: "table-action-btn",
-                    children: "Edit"
+                  }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.Fragment, {
+                    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
+                      onClick: function onClick() {
+                        setEditingCourse(c.id);
+                        setEditValues({
+                          name: c.name
+                        });
+                      },
+                      className: "table-action-btn",
+                      children: "Edit"
+                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
+                      onClick: function onClick() {
+                        return archiveCourse(c.id);
+                      },
+                      disabled: loading,
+                      style: {
+                        background: '#dc2626',
+                        color: 'white',
+                        marginLeft: '8px'
+                      },
+                      className: "table-action-btn",
+                      children: "Archive"
+                    })]
                   })
                 })]
               }, c.id);
