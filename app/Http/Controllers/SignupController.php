@@ -280,9 +280,9 @@ class SignupController extends Controller
             // count() - Returns the total number of matching records
             $studentCount = \App\Models\Student::where('is_archived', false)->count();
             
-            // Counts all departments (no filtering needed - departments are never archived)
-            // count() - Returns the total number of departments
-            $departmentCount = \App\Models\Department::count();
+            // Counts all departments that are NOT archived
+            // Simple rule: archived departments should not be included in totals
+            $departmentCount = \App\Models\Department::where('is_archived', false)->count();
             
             // Counts all faculties where is_archived is false (not archived)
             // where('is_archived', false) - Filters out archived faculties

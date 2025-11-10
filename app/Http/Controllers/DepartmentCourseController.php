@@ -54,6 +54,16 @@ class DepartmentCourseController extends Controller
         }
     }
 
+    public function restoreDepartment(Department $department) //this restores an archived department
+    {
+        try {
+            $department->update(['is_archived' => false]);
+            return response()->json(['message' => 'Department restored successfully']);
+        } catch (\Exception $e) {
+            return response()->json(['message' => 'Error restoring department', 'error' => $e->getMessage()], 500);
+        }
+    }
+
     public function courses(Request $request) //list all courses, optionally filtered by department
     {
         $query = Course::with('department')->orderBy('name'); //eager loading department relationship and ordering by name
@@ -107,6 +117,16 @@ class DepartmentCourseController extends Controller
             return response()->json(['message' => 'Course archived successfully']);
         } catch (\Exception $e) {
             return response()->json(['message' => 'Error archiving course', 'error' => $e->getMessage()], 500);
+        }
+    }
+
+    public function restoreCourse(Course $course) //this restores an archived course
+    {
+        try {
+            $course->update(['is_archived' => false]);
+            return response()->json(['message' => 'Course restored successfully']);
+        } catch (\Exception $e) {
+            return response()->json(['message' => 'Error restoring course', 'error' => $e->getMessage()], 500);
         }
     }
 }

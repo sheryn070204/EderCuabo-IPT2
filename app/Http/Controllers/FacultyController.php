@@ -91,4 +91,14 @@ class FacultyController extends Controller //controller for managing faculty rec
             return response()->json(['message' => 'Error archiving faculty', 'error' => $e->getMessage()], 500);
         }
     }
+
+    public function restore(Faculty $faculty) //this restores an archived faculty
+    {
+        try {
+            $faculty->update(['is_archived' => false]);
+            return response()->json(['message' => 'Faculty restored successfully']);
+        } catch (\Exception $e) {
+            return response()->json(['message' => 'Error restoring faculty', 'error' => $e->getMessage()], 500);
+        }
+    }
 }

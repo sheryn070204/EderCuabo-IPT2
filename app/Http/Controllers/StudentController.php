@@ -99,4 +99,14 @@ class StudentController extends Controller
             return response()->json(['message' => 'Error archiving student', 'error' => $e->getMessage()], 500);
         }
     }
+
+    public function restore(Student $student) //this restores an archived student
+    {
+        try {
+            $student->update(['is_archived' => false]);
+            return response()->json(['message' => 'Student restored successfully']);
+        } catch (\Exception $e) {
+            return response()->json(['message' => 'Error restoring student', 'error' => $e->getMessage()], 500);
+        }
+    }
 }

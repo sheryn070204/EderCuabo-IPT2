@@ -31,6 +31,9 @@ Route::patch('signup/{signup}', [SignupController::class, 'update']);
 Route::get('dashboard-stats', [SignupController::class, 'dashboardStats']);
 Route::apiResource('students', StudentController::class)->only(['index','store','update','destroy']);
 Route::apiResource('faculties', FacultyController::class)->only(['index','store','update','destroy']);
+// Restore endpoints
+Route::post('students/{student}/restore', [StudentController::class, 'restore']);
+Route::post('faculties/{faculty}/restore', [FacultyController::class, 'restore']);
 // Departments & Courses
 Route::get('departments', [DepartmentCourseController::class, 'departments']);
 Route::post('departments', [DepartmentCourseController::class, 'createDepartment']);
@@ -40,6 +43,9 @@ Route::get('courses', [DepartmentCourseController::class, 'courses']);
 Route::post('courses', [DepartmentCourseController::class, 'createCourse']);
 Route::patch('courses/{course}', [DepartmentCourseController::class, 'updateCourse']);
 Route::delete('courses/{course}', [DepartmentCourseController::class, 'destroyCourse']);
+// Restore endpoints for departments and courses
+Route::post('departments/{department}/restore', [DepartmentCourseController::class, 'restoreDepartment']);
+Route::post('courses/{course}/restore', [DepartmentCourseController::class, 'restoreCourse']);
 
 // Reports
 Route::get('reports/students', [ReportController::class, 'students']);

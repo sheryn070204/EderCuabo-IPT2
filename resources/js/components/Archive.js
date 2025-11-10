@@ -75,6 +75,34 @@ function Archive() {
         }
     };
 
+    const restoreStudent = async (id) => {
+        try {
+            const res = await fetch(`/api/students/${id}/restore`, { method: 'POST' });
+            if (res.ok) setStudents(prev => prev.filter(s => s.id !== id));
+        } catch (_) {}
+    };
+
+    const restoreFaculty = async (id) => {
+        try {
+            const res = await fetch(`/api/faculties/${id}/restore`, { method: 'POST' });
+            if (res.ok) setFaculties(prev => prev.filter(f => f.id !== id));
+        } catch (_) {}
+    };
+
+    const restoreDepartment = async (id) => {
+        try {
+            const res = await fetch(`/api/departments/${id}/restore`, { method: 'POST' });
+            if (res.ok) setDepartments(prev => prev.filter(d => d.id !== id));
+        } catch (_) {}
+    };
+
+    const restoreCourse = async (id) => {
+        try {
+            const res = await fetch(`/api/courses/${id}/restore`, { method: 'POST' });
+            if (res.ok) setCourses(prev => prev.filter(c => c.id !== id));
+        } catch (_) {}
+    };
+
     useEffect(() => {
         fetchArchivedStudents();
         fetchArchivedFaculties();
@@ -163,6 +191,9 @@ function Archive() {
                                             <td>{s.gender}</td>
                                             <td>{s.course}</td>
                                             <td>{s.department}</td>
+                                            <td className="table-cell-center">
+                                                <button onClick={() => restoreStudent(s.id)} className="table-action-btn">Restore</button>
+                                            </td>
                                         </tr>
                                     ))
                                 )}
@@ -200,6 +231,9 @@ function Archive() {
                                             <td>{f.phone}</td>
                                             <td>{f.gender}</td>
                                             <td>{f.department}</td>
+                                            <td className="table-cell-center">
+                                                <button onClick={() => restoreFaculty(f.id)} className="table-action-btn">Restore</button>
+                                            </td>
                                         </tr>
                                     ))
                                 )}
@@ -214,6 +248,7 @@ function Archive() {
                             <thead>
                                 <tr className="table-header">
                                     <th>Department Name</th>
+                                    <th>Action</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -227,6 +262,9 @@ function Archive() {
                                     departments.map(d => (
                                         <tr key={d.id} className="table-row">
                                             <td>{d.name}</td>
+                                            <td className="table-cell-center">
+                                                <button onClick={() => restoreDepartment(d.id)} className="table-action-btn">Restore</button>
+                                            </td>
                                         </tr>
                                     ))
                                 )}
@@ -242,12 +280,13 @@ function Archive() {
                                 <tr className="table-header">
                                     <th>Course Name</th>
                                     <th>Department</th>
+                                    <th>Action</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 {courses.length === 0 ? (
                                     <tr>
-                                        <td colSpan="2" className="table-empty-large">
+                                        <td colSpan="3" className="table-empty-large">
                                             {loading ? 'Loading...' : 'No archived courses'}
                                         </td>
                                     </tr>
@@ -256,6 +295,9 @@ function Archive() {
                                         <tr key={c.id} className="table-row">
                                             <td>{c.name}</td>
                                             <td>{c.department ? c.department.name : ''}</td>
+                                            <td className="table-cell-center">
+                                                <button onClick={() => restoreCourse(c.id)} className="table-action-btn">Restore</button>
+                                            </td>
                                         </tr>
                                     ))
                                 )}

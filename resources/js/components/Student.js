@@ -58,13 +58,24 @@ function Student() {
     useEffect(() => {
         (async () => {
             try {
+                // Determine which department selection we use to load courses
+                // Priority: the add-student form's department; fallback to the list filter
+                const selectedDeptName = newStudent.department || filters.department;
+
                 const params = new URLSearchParams();
-                if (filters.department) params.append('department_id', filters.department);
+                if (selectedDeptName) {
+                    // Map department NAME -> ID because the API expects department_id
+                    const dept = deptList.find(d => d.name === selectedDeptName);
+                    if (dept) {
+                        params.append('department_id', String(dept.id));
+                    }
+                }
                 const c = await fetch('/api/courses?' + params.toString()).then(r => r.json());
                 setCourseList(c);
             } catch (_) {}
         })();
-    }, [filters.department]);
+        // Re-load courses when either the filter department or form department changes
+    }, [filters.department, newStudent.department, deptList]);
 
     const fetchStudents = async () => {
         setLoading(true);
@@ -186,6 +197,7 @@ function Student() {
                     <Link to="/student" className="active"><span className="nav-icon">🎓</span> Student</Link>
                     <Link to="/faculty"><span className="nav-icon">👨‍🏫</span> Faculty</Link>
                     <Link to="/reports"><span className="nav-icon">📄</span> Reports</Link>
+                    <Link to="/archive"><span className="nav-icon">📦</span> Archive</Link>
                     <Link to="/system-settings"><span className="nav-icon">⚙️</span> System Settings</Link>
                     <Link to="/profile-settings"><span className="nav-icon">👤</span> Profile Settings</Link>
                 </nav>
