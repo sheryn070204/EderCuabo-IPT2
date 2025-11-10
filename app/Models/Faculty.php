@@ -17,6 +17,7 @@ class Faculty extends Model
         'email',
         'department',
         'gender',
+        'date_of_birth',
         'home_address',
         'phone',
         'is_archived',

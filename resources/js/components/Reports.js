@@ -266,6 +266,11 @@ function Reports() {
                                             <div>{detailItem.item.faculty_id || '—'}</div>
                                         </div>
                                         <div>
+                                            <strong>Date of Birth</strong>
+                                            {/* Show formatted DOB; handles ISO or plain date */}
+                                            <div>{formatDateOfBirth(detailItem.item.date_of_birth)}</div>
+                                        </div>
+                                        <div>
                                             <strong>Email</strong>
                                             <div>{detailItem.item.email || '—'}</div>
                                         </div>

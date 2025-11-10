@@ -51,6 +51,8 @@ class FacultyController extends Controller //controller for managing faculty rec
                 'email' => 'required|email|unique:faculty,email',
                 'phone' => 'required|string|max:20',
                 'gender' => 'required|in:Male,Female',
+                // Optional: capture date of birth as a date (YYYY-MM-DD)
+                'date_of_birth' => 'nullable|date',
                 'home_address' => 'required|string|max:255',
                 'department' => 'required|string|max:255',
                 
@@ -71,6 +73,8 @@ class FacultyController extends Controller //controller for managing faculty rec
                 'email' => 'sometimes|email|unique:faculty,email,' . $faculty->id,
                 'phone' => 'sometimes|string|max:20',
                 'gender' => 'sometimes|in:Male,Female',
+                // Optional: allow updating date of birth
+                'date_of_birth' => 'sometimes|date|nullable',
                 'home_address' => 'required|string|max:255',
                 'department' => 'sometimes|string|max:255',
             ]);

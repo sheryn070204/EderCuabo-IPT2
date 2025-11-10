@@ -18,9 +18,13 @@ function Faculty() {
         email: '',
         phone: '',
         gender: '',
+        date_of_birth: '',
         home_address: '',
         department: ''
     });
+
+    // Date of birth parts (same UX as Students: Month/Day/Year dropdowns)
+    const [dob, setDob] = useState({ day: '', month: '', year: '' });
 
     const [editingId, setEditingId] = useState(null);
     const [editValues, setEditValues] = useState({});
@@ -100,7 +104,8 @@ function Faculty() {
                 // Update stats after adding new faculty
                 fetchStats();
             }
-            setNewFaculty({ name: '', faculty_id: '', email: '', phone: '', gender: '', home_address: '', department: '' });
+            setNewFaculty({ name: '', faculty_id: '', email: '', phone: '', gender: '', date_of_birth: '', home_address: '', department: '' });
+            setDob({ day: '', month: '', year: '' });
         } catch (e) {
             console.error(e);
             setError('Network error');
@@ -223,12 +228,10 @@ function Faculty() {
                         <tr className="table-header">
                             <th>Faculty ID</th>
                             <th>Name</th>
+                            <th>Sex</th>
                             <th>Email</th>
-                            <th>Phone</th>
-                            <th>Gender</th>
-                            <th>Home Address</th>
                             <th>Department</th>
-                            <th>Action</th>
+                            <th>Action</th> {/* Bring back actions */}
                         </tr>
                     </thead>
                     <tbody>
@@ -241,12 +244,6 @@ function Faculty() {
                                     <input value={editValues.name || ''} onChange={(e) => setEditValues({ ...editValues, name: e.target.value })} className="table-edit-input" />
                                 ) : f.name}</td>
                                 <td>{editingId === f.id ? (
-                                    <input value={editValues.email || ''} onChange={(e) => setEditValues({ ...editValues, email: e.target.value })} className="table-edit-input" />
-                                ) : f.email}</td>
-                                <td>{editingId === f.id ? (
-                                    <input value={editValues.phone || ''} onChange={(e) => setEditValues({ ...editValues, phone: e.target.value })} className="table-edit-input" />
-                                ) : f.phone}</td>
-                                <td>{editingId === f.id ? (
                                     <select value={editValues.gender || ''} onChange={(e) => setEditValues({ ...editValues, gender: e.target.value })} className="table-edit-input">
                                         <option value="">Select</option>
                                         <option value="Male">Male</option>
@@ -254,12 +251,13 @@ function Faculty() {
                                     </select>
                                 ) : f.gender}</td>
                                 <td>{editingId === f.id ? (
-                                    <input value={editValues.home_address || ''} onChange={(e) => setEditValues({ ...editValues, home_address: e.target.value })} className="table-edit-input" />
-                                ) : f.home_address}</td>
+                                    <input value={editValues.email || ''} onChange={(e) => setEditValues({ ...editValues, email: e.target.value })} className="table-edit-input" />
+                                ) : f.email}</td>
                                 <td>{editingId === f.id ? (
                                     <input value={editValues.department || ''} onChange={(e) => setEditValues({ ...editValues, department: e.target.value })} className="table-edit-input" />
                                 ) : f.department}</td>
                                 <td className="table-cell-nowrap">
+                                    {/* Keep only Edit + Archive here */}
                                     {editingId === f.id ? (
                                         <>
                                             <button onClick={saveEdit} disabled={loading} className="table-action-btn">Save</button>
@@ -275,7 +273,7 @@ function Faculty() {
                             </tr>
                         ))}
                         {faculties.length === 0 && (
-                            <tr><td colSpan="8" className="table-empty">{loading ? 'Loading…' : 'No faculty members'}</td></tr>
+                            <tr><td colSpan="6" className="table-empty">{loading ? 'Loading…' : 'No faculty members'}</td></tr>
                         )}
                     </tbody>
                 </table>
@@ -307,6 +305,60 @@ function Faculty() {
                             <option value="Male">Male</option>
                             <option value="Female">Female</option>
                         </select>
+                    </div>
+                    <div className="form-field">
+                        <label className="form-label">Date of Birth</label>
+                        <div className="dob-group">
+                            {/* Month dropdown uses words for readability; value stays 1..12 */}
+                            <select
+                                value={dob.month}
+                                onChange={(e) => {
+                                    const v = e.target.value;
+                                    setDob({ ...dob, month: v });
+                                    const date = (dob.year && v && dob.day)
+                                        ? `${dob.year}-${String(v).padStart(2, '0')}-${String(dob.day).padStart(2, '0')}`
+                                        : '';
+                                    setNewFaculty({ ...newFaculty, date_of_birth: date });
+                                }}
+                                className="dob-select"
+                            >
+                                <option value="">Month</option>
+                                {['January','February','March','April','May','June','July','August','September','October','November','December'].map((label, idx) => {
+                                    const value = String(idx + 1);
+                                    return <option key={value} value={value}>{label}</option>;
+                                })}
+                            </select>
+                            <select
+                                value={dob.day}
+                                onChange={(e) => {
+                                    const v = e.target.value;
+                                    setDob({ ...dob, day: v });
+                                    const date = (dob.year && dob.month && v)
+                                        ? `${dob.year}-${String(dob.month).padStart(2, '0')}-${String(v).padStart(2, '0')}`
+                                        : '';
+                                    setNewFaculty({ ...newFaculty, date_of_birth: date });
+                                }}
+                                className="dob-select"
+                            >
+                                <option value="">Day</option>
+                                {Array.from({ length: 31 }, (_, i) => i + 1).map(d => <option key={d} value={d}>{d}</option>)}
+                            </select>
+                            <select
+                                value={dob.year}
+                                onChange={(e) => {
+                                    const v = e.target.value;
+                                    setDob({ ...dob, year: v });
+                                    const date = (v && dob.month && dob.day)
+                                        ? `${v}-${String(dob.month).padStart(2, '0')}-${String(dob.day).padStart(2, '0')}`
+                                        : '';
+                                    setNewFaculty({ ...newFaculty, date_of_birth: date });
+                                }}
+                                className="dob-select"
+                            >
+                                <option value="">Year</option>
+                                {Array.from({ length: 70 }, (_, i) => new Date().getFullYear() - i - 10).map(y => <option key={y} value={y}>{y}</option>)}
+                            </select>
+                        </div>
                     </div>
                     <div className="form-field">
                         <label className="form-label">Home Address</label>

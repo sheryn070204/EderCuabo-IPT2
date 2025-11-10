@@ -72847,20 +72847,31 @@ function Faculty() {
       email: '',
       phone: '',
       gender: '',
+      date_of_birth: '',
       home_address: '',
       department: ''
     }),
     _useState12 = _slicedToArray(_useState11, 2),
     newFaculty = _useState12[0],
     setNewFaculty = _useState12[1];
-  var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+
+  // Date of birth parts (same UX as Students: Month/Day/Year dropdowns)
+  var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({
+      day: '',
+      month: '',
+      year: ''
+    }),
     _useState14 = _slicedToArray(_useState13, 2),
-    editingId = _useState14[0],
-    setEditingId = _useState14[1];
-  var _useState15 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({}),
+    dob = _useState14[0],
+    setDob = _useState14[1];
+  var _useState15 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
     _useState16 = _slicedToArray(_useState15, 2),
-    editValues = _useState16[0],
-    setEditValues = _useState16[1];
+    editingId = _useState16[0],
+    setEditingId = _useState16[1];
+  var _useState17 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({}),
+    _useState18 = _slicedToArray(_useState17, 2),
+    editValues = _useState18[0],
+    setEditValues = _useState18[1];
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
     _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee() {
       var d, _t;
@@ -73026,8 +73037,14 @@ function Faculty() {
               email: '',
               phone: '',
               gender: '',
+              date_of_birth: '',
               home_address: '',
               department: ''
+            });
+            setDob({
+              day: '',
+              month: '',
+              year: ''
             });
             _context4.n = 6;
             break;
@@ -73306,18 +73323,14 @@ function Faculty() {
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
                 children: "Name"
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
+                children: "Sex"
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
                 children: "Email"
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
-                children: "Phone"
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
-                children: "Gender"
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
-                children: "Home Address"
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
                 children: "Department"
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
                 children: "Action"
-              })]
+              }), " "]
             })
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("tbody", {
             children: [faculties.map(function (f) {
@@ -73344,26 +73357,6 @@ function Faculty() {
                     className: "table-edit-input"
                   }) : f.name
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
-                  children: editingId === f.id ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
-                    value: editValues.email || '',
-                    onChange: function onChange(e) {
-                      return setEditValues(_objectSpread(_objectSpread({}, editValues), {}, {
-                        email: e.target.value
-                      }));
-                    },
-                    className: "table-edit-input"
-                  }) : f.email
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
-                  children: editingId === f.id ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
-                    value: editValues.phone || '',
-                    onChange: function onChange(e) {
-                      return setEditValues(_objectSpread(_objectSpread({}, editValues), {}, {
-                        phone: e.target.value
-                      }));
-                    },
-                    className: "table-edit-input"
-                  }) : f.phone
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
                   children: editingId === f.id ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("select", {
                     value: editValues.gender || '',
                     onChange: function onChange(e) {
@@ -73385,14 +73378,14 @@ function Faculty() {
                   }) : f.gender
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
                   children: editingId === f.id ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
-                    value: editValues.home_address || '',
+                    value: editValues.email || '',
                     onChange: function onChange(e) {
                       return setEditValues(_objectSpread(_objectSpread({}, editValues), {}, {
-                        home_address: e.target.value
+                        email: e.target.value
                       }));
                     },
                     className: "table-edit-input"
-                  }) : f.home_address
+                  }) : f.email
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
                   children: editingId === f.id ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
                     value: editValues.department || '',
@@ -73435,7 +73428,7 @@ function Faculty() {
               }, f.id);
             }), faculties.length === 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("tr", {
               children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
-                colSpan: "8",
+                colSpan: "6",
                 className: "table-empty",
                 children: loading ? 'Loading…' : 'No faculty members'
               })
@@ -73534,6 +73527,90 @@ function Faculty() {
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("option", {
                 value: "Female",
                 children: "Female"
+              })]
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+            className: "form-field",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("label", {
+              className: "form-label",
+              children: "Date of Birth"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+              className: "dob-group",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("select", {
+                value: dob.month,
+                onChange: function onChange(e) {
+                  var v = e.target.value;
+                  setDob(_objectSpread(_objectSpread({}, dob), {}, {
+                    month: v
+                  }));
+                  var date = dob.year && v && dob.day ? "".concat(dob.year, "-").concat(String(v).padStart(2, '0'), "-").concat(String(dob.day).padStart(2, '0')) : '';
+                  setNewFaculty(_objectSpread(_objectSpread({}, newFaculty), {}, {
+                    date_of_birth: date
+                  }));
+                },
+                className: "dob-select",
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("option", {
+                  value: "",
+                  children: "Month"
+                }), ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'].map(function (label, idx) {
+                  var value = String(idx + 1);
+                  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("option", {
+                    value: value,
+                    children: label
+                  }, value);
+                })]
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("select", {
+                value: dob.day,
+                onChange: function onChange(e) {
+                  var v = e.target.value;
+                  setDob(_objectSpread(_objectSpread({}, dob), {}, {
+                    day: v
+                  }));
+                  var date = dob.year && dob.month && v ? "".concat(dob.year, "-").concat(String(dob.month).padStart(2, '0'), "-").concat(String(v).padStart(2, '0')) : '';
+                  setNewFaculty(_objectSpread(_objectSpread({}, newFaculty), {}, {
+                    date_of_birth: date
+                  }));
+                },
+                className: "dob-select",
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("option", {
+                  value: "",
+                  children: "Day"
+                }), Array.from({
+                  length: 31
+                }, function (_, i) {
+                  return i + 1;
+                }).map(function (d) {
+                  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("option", {
+                    value: d,
+                    children: d
+                  }, d);
+                })]
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("select", {
+                value: dob.year,
+                onChange: function onChange(e) {
+                  var v = e.target.value;
+                  setDob(_objectSpread(_objectSpread({}, dob), {}, {
+                    year: v
+                  }));
+                  var date = v && dob.month && dob.day ? "".concat(v, "-").concat(String(dob.month).padStart(2, '0'), "-").concat(String(dob.day).padStart(2, '0')) : '';
+                  setNewFaculty(_objectSpread(_objectSpread({}, newFaculty), {}, {
+                    date_of_birth: date
+                  }));
+                },
+                className: "dob-select",
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("option", {
+                  value: "",
+                  children: "Year"
+                }), Array.from({
+                  length: 70
+                }, function (_, i) {
+                  return new Date().getFullYear() - i - 10;
+                }).map(function (y) {
+                  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("option", {
+                    value: y,
+                    children: y
+                  }, y);
+                })]
               })]
             })]
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
@@ -74849,6 +74926,12 @@ function Reports() {
                 })]
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
                 children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("strong", {
+                  children: "Date of Birth"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+                  children: formatDateOfBirth(detailItem.item.date_of_birth)
+                })]
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("strong", {
                   children: "Email"
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
                   children: detailItem.item.email || '—'
@@ -75844,20 +75927,16 @@ function Student() {
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
                 children: "Name"
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
+                children: "Sex"
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
                 children: "Email"
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
-                children: "Phone"
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
-                children: "Gender"
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
-                children: "Home Address"
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
-                children: "Course"
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
                 children: "Department"
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
+                children: "Course"
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
                 children: "Action"
-              })]
+              }), " "]
             })
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("tbody", {
             children: [students.map(function (s) {
@@ -75884,26 +75963,6 @@ function Student() {
                     className: "table-edit-input"
                   }) : s.name
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
-                  children: editingId === s.id ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
-                    value: editValues.email || '',
-                    onChange: function onChange(e) {
-                      return setEditValues(_objectSpread(_objectSpread({}, editValues), {}, {
-                        email: e.target.value
-                      }));
-                    },
-                    className: "table-edit-input"
-                  }) : s.email
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
-                  children: editingId === s.id ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
-                    value: editValues.phone || '',
-                    onChange: function onChange(e) {
-                      return setEditValues(_objectSpread(_objectSpread({}, editValues), {}, {
-                        phone: e.target.value
-                      }));
-                    },
-                    className: "table-edit-input"
-                  }) : s.phone
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
                   children: editingId === s.id ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("select", {
                     value: editValues.gender || '',
                     onChange: function onChange(e) {
@@ -75925,24 +75984,14 @@ function Student() {
                   }) : s.gender
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
                   children: editingId === s.id ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
-                    value: editValues.home_address || '',
+                    value: editValues.email || '',
                     onChange: function onChange(e) {
                       return setEditValues(_objectSpread(_objectSpread({}, editValues), {}, {
-                        home_address: e.target.value
+                        email: e.target.value
                       }));
                     },
                     className: "table-edit-input"
-                  }) : s.home_address
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
-                  children: editingId === s.id ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
-                    value: editValues.course || '',
-                    onChange: function onChange(e) {
-                      return setEditValues(_objectSpread(_objectSpread({}, editValues), {}, {
-                        course: e.target.value
-                      }));
-                    },
-                    className: "table-edit-input"
-                  }) : s.course
+                  }) : s.email
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
                   children: editingId === s.id ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
                     value: editValues.department || '',
@@ -75953,6 +76002,16 @@ function Student() {
                     },
                     className: "table-edit-input"
                   }) : s.department
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
+                  children: editingId === s.id ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
+                    value: editValues.course || '',
+                    onChange: function onChange(e) {
+                      return setEditValues(_objectSpread(_objectSpread({}, editValues), {}, {
+                        course: e.target.value
+                      }));
+                    },
+                    className: "table-edit-input"
+                  }) : s.course
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
                   className: "table-cell-nowrap",
                   children: editingId === s.id ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.Fragment, {
@@ -75985,7 +76044,7 @@ function Student() {
               }, s.id);
             }), students.length === 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("tr", {
               children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
-                colSpan: "9",
+                colSpan: "7",
                 className: "table-empty",
                 children: loading ? 'Loading…' : 'No students'
               })
@@ -76109,15 +76168,12 @@ function Student() {
                 children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("option", {
                   value: "",
                   children: "Month"
-                }), Array.from({
-                  length: 12
-                }, function (_, i) {
-                  return i + 1;
-                }).map(function (m) {
+                }), ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'].map(function (label, idx) {
+                  var value = String(idx + 1);
                   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("option", {
-                    value: m,
-                    children: m
-                  }, m);
+                    value: value,
+                    children: label
+                  }, value);
                 })]
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("select", {
                 value: dob.day,
