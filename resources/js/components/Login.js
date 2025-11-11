@@ -46,7 +46,7 @@ function Login() {
 
     return (
         <div className="auth-container">
-            <h2 className="auth-title">Log in</h2>
+            <h2 className="auth-title">Admin Log In</h2>
             <form onSubmit={handleSubmit} className="auth-form">
                 <div className="auth-field">
                     <label className="auth-label">Email</label>

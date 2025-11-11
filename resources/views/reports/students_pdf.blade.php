@@ -19,6 +19,8 @@
                 <th>Student ID</th>
                 <th>Name</th>
                 <th>Email</th>
+                <th>Date of Birth</th>
+                <th>Home Address</th>
                 <th>Phone</th>
                 <th>Gender</th>
                 <th>Course</th>
@@ -31,6 +33,8 @@
                 <td>{{ $s->student_id }}</td>
                 <td>{{ $s->name }}</td>
                 <td>{{ $s->email }}</td>
+                <td>{{ $s->date_of_birth }}</td>
+                <td>{{ $s->home_address }}</td>
                 <td>{{ $s->phone }}</td>
                 <td>{{ $s->gender }}</td>
                 <td>{{ $s->course }}</td>

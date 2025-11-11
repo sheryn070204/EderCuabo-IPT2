@@ -201,8 +201,8 @@ function SystemSettings() {
                     <Link to="/welcome"><span className="nav-icon">📊</span> Dashboard</Link>
                     <Link to="/student"><span className="nav-icon">🎓</span> Student</Link>
                     <Link to="/faculty"><span className="nav-icon">👨‍🏫</span> Faculty</Link>
-                    <Link to="/reports"><span className="nav-icon">📄</span> Reports</Link>
                     <Link to="/archive"><span className="nav-icon">📦</span> Archive</Link>
+                    <Link to="/reports"><span className="nav-icon">📄</span> Reports</Link>
                     <Link to="/system-settings" className="active"><span className="nav-icon">⚙️</span> System Settings</Link>
                     <Link to="/profile-settings"><span className="nav-icon">👤</span> Profile Settings</Link>
                 </nav>
@@ -226,7 +226,7 @@ function SystemSettings() {
                     <thead>
                         <tr className="table-header">
                             <th>Department Name</th>
-                            <th>Action</th>
+                            
                         </tr>
                     </thead>
                     <tbody>
@@ -277,7 +277,7 @@ function SystemSettings() {
                         <tr className="table-header">
                             <th>Course Name</th>
                             <th>Department</th>
-                            <th>Action</th>
+                            
                         </tr>
                     </thead>
                     <tbody>

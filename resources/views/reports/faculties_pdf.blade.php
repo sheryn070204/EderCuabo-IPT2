@@ -19,6 +19,8 @@
                 <th>Faculty ID</th>
                 <th>Name</th>
                 <th>Email</th>
+                <th>Date of Birth</th>
+                <th>Home Address</th>
                 <th>Phone</th>
                 <th>Gender</th>
                 <th>Department</th>
@@ -30,6 +32,8 @@
                 <td>{{ $f->faculty_id }}</td>
                 <td>{{ $f->name }}</td>
                 <td>{{ $f->email }}</td>
+                <td>{{ $f->date_of_birth }}</td>
+                <td>{{ $f->home_address }}</td>
                 <td>{{ $f->phone }}</td>
                 <td>{{ $f->gender }}</td>
                 <td>{{ $f->department }}</td>
