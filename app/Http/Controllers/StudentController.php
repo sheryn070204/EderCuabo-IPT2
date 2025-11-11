@@ -59,6 +59,8 @@ class StudentController extends Controller
                 'home_address' => 'required|string|max:255',
                 'course' => 'required|string|max:255',
                 'department' => 'required|string|max:255',
+                'academic_year' => 'required|string|max:20',
+                'guardian_name' => 'nullable|string|max:255',
                 
             ]);
             $student = Student::create($data);
@@ -78,9 +80,11 @@ class StudentController extends Controller
                 'phone' => 'sometimes|string|max:20',
                 'gender' => 'sometimes|in:Male,Female',
                 'date_of_birth' => 'sometimes|date|nullable',
-                'home_address' => 'required|string|max:255',
+                'home_address' => 'sometimes|string|max:255',
                 'course' => 'sometimes|string|max:255',
                 'department' => 'sometimes|string|max:255',
+                'academic_year' => 'sometimes|string|max:20',
+                'guardian_name' => 'sometimes|nullable|string|max:255',
             ]);
             $student->update($data);
             return response()->json(['message' => 'Updated', 'data' => $student]);

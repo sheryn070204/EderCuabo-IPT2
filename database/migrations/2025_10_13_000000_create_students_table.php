@@ -17,6 +17,8 @@ return new class extends Migration {
             $table->string('gender');
             $table->string('home_address');
             $table->string('phone')->nullable();
+            $table->string('academic_year', 20); // e.g. "2024-2025"
+            $table->string('guardian_name')->nullable();
             $table->timestamps();
         });
     }

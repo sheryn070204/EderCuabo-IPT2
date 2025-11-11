@@ -72128,18 +72128,22 @@ function Archive() {
     _useState8 = _slicedToArray(_useState7, 2),
     courses = _useState8[0],
     setCourses = _useState8[1];
-  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
     _useState0 = _slicedToArray(_useState9, 2),
-    loading = _useState0[0],
-    setLoading = _useState0[1];
-  var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    academicYears = _useState0[0],
+    setAcademicYears = _useState0[1];
+  var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState10 = _slicedToArray(_useState1, 2),
-    error = _useState10[0],
-    setError = _useState10[1];
-  var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('students'),
+    loading = _useState10[0],
+    setLoading = _useState10[1];
+  var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState12 = _slicedToArray(_useState11, 2),
-    activeTab = _useState12[0],
-    setActiveTab = _useState12[1];
+    error = _useState12[0],
+    setError = _useState12[1];
+  var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('students'),
+    _useState14 = _slicedToArray(_useState13, 2),
+    activeTab = _useState14[0],
+    setActiveTab = _useState14[1];
   var user = function () {
     try {
       return JSON.parse(localStorage.getItem('currentUser')) || null;
@@ -72308,39 +72312,47 @@ function Archive() {
       return _ref4.apply(this, arguments);
     };
   }();
-  var restoreStudent = /*#__PURE__*/function () {
-    var _ref5 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee5(id) {
-      var res, _t5;
+  var fetchArchivedAcademicYears = /*#__PURE__*/function () {
+    var _ref5 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee5() {
+      var res, data, _t5;
       return _regenerator().w(function (_context5) {
         while (1) switch (_context5.p = _context5.n) {
           case 0:
-            _context5.p = 0;
-            _context5.n = 1;
-            return fetch("/api/students/".concat(id, "/restore"), {
-              method: 'POST'
-            });
-          case 1:
-            res = _context5.v;
-            if (res.ok) setStudents(function (prev) {
-              return prev.filter(function (s) {
-                return s.id !== id;
-              });
-            });
-            _context5.n = 3;
-            break;
+            setLoading(true);
+            _context5.p = 1;
+            _context5.n = 2;
+            return fetch('/api/academic-years?include_archived=1');
           case 2:
-            _context5.p = 2;
-            _t5 = _context5.v;
+            res = _context5.v;
+            _context5.n = 3;
+            return res.json();
           case 3:
+            data = _context5.v;
+            if (res.ok) {
+              setAcademicYears(data.filter(function (y) {
+                return y.is_archived === true || y.is_archived === 1;
+              }));
+            }
+            _context5.n = 5;
+            break;
+          case 4:
+            _context5.p = 4;
+            _t5 = _context5.v;
+            setError('Failed to load archived academic years');
+          case 5:
+            _context5.p = 5;
+            setLoading(false);
+            return _context5.f(5);
+          case 6:
             return _context5.a(2);
         }
-      }, _callee5, null, [[0, 2]]);
+      }, _callee5, null, [[1, 4, 5, 6]]);
     }));
-    return function restoreStudent(_x) {
+    return function fetchArchivedAcademicYears() {
       return _ref5.apply(this, arguments);
     };
   }();
-  var restoreFaculty = /*#__PURE__*/function () {
+  var restoreStudent = /*#__PURE__*/function () {
     var _ref6 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee6(id) {
       var res, _t6;
       return _regenerator().w(function (_context6) {
@@ -72348,14 +72360,14 @@ function Archive() {
           case 0:
             _context6.p = 0;
             _context6.n = 1;
-            return fetch("/api/faculties/".concat(id, "/restore"), {
+            return fetch("/api/students/".concat(id, "/restore"), {
               method: 'POST'
             });
           case 1:
             res = _context6.v;
-            if (res.ok) setFaculties(function (prev) {
-              return prev.filter(function (f) {
-                return f.id !== id;
+            if (res.ok) setStudents(function (prev) {
+              return prev.filter(function (s) {
+                return s.id !== id;
               });
             });
             _context6.n = 3;
@@ -72368,11 +72380,11 @@ function Archive() {
         }
       }, _callee6, null, [[0, 2]]);
     }));
-    return function restoreFaculty(_x2) {
+    return function restoreStudent(_x) {
       return _ref6.apply(this, arguments);
     };
   }();
-  var restoreDepartment = /*#__PURE__*/function () {
+  var restoreFaculty = /*#__PURE__*/function () {
     var _ref7 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee7(id) {
       var res, _t7;
       return _regenerator().w(function (_context7) {
@@ -72380,14 +72392,14 @@ function Archive() {
           case 0:
             _context7.p = 0;
             _context7.n = 1;
-            return fetch("/api/departments/".concat(id, "/restore"), {
+            return fetch("/api/faculties/".concat(id, "/restore"), {
               method: 'POST'
             });
           case 1:
             res = _context7.v;
-            if (res.ok) setDepartments(function (prev) {
-              return prev.filter(function (d) {
-                return d.id !== id;
+            if (res.ok) setFaculties(function (prev) {
+              return prev.filter(function (f) {
+                return f.id !== id;
               });
             });
             _context7.n = 3;
@@ -72400,11 +72412,11 @@ function Archive() {
         }
       }, _callee7, null, [[0, 2]]);
     }));
-    return function restoreDepartment(_x3) {
+    return function restoreFaculty(_x2) {
       return _ref7.apply(this, arguments);
     };
   }();
-  var restoreCourse = /*#__PURE__*/function () {
+  var restoreDepartment = /*#__PURE__*/function () {
     var _ref8 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee8(id) {
       var res, _t8;
       return _regenerator().w(function (_context8) {
@@ -72412,14 +72424,14 @@ function Archive() {
           case 0:
             _context8.p = 0;
             _context8.n = 1;
-            return fetch("/api/courses/".concat(id, "/restore"), {
+            return fetch("/api/departments/".concat(id, "/restore"), {
               method: 'POST'
             });
           case 1:
             res = _context8.v;
-            if (res.ok) setCourses(function (prev) {
-              return prev.filter(function (c) {
-                return c.id !== id;
+            if (res.ok) setDepartments(function (prev) {
+              return prev.filter(function (d) {
+                return d.id !== id;
               });
             });
             _context8.n = 3;
@@ -72432,8 +72444,72 @@ function Archive() {
         }
       }, _callee8, null, [[0, 2]]);
     }));
-    return function restoreCourse(_x4) {
+    return function restoreDepartment(_x3) {
       return _ref8.apply(this, arguments);
+    };
+  }();
+  var restoreCourse = /*#__PURE__*/function () {
+    var _ref9 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee9(id) {
+      var res, _t9;
+      return _regenerator().w(function (_context9) {
+        while (1) switch (_context9.p = _context9.n) {
+          case 0:
+            _context9.p = 0;
+            _context9.n = 1;
+            return fetch("/api/courses/".concat(id, "/restore"), {
+              method: 'POST'
+            });
+          case 1:
+            res = _context9.v;
+            if (res.ok) setCourses(function (prev) {
+              return prev.filter(function (c) {
+                return c.id !== id;
+              });
+            });
+            _context9.n = 3;
+            break;
+          case 2:
+            _context9.p = 2;
+            _t9 = _context9.v;
+          case 3:
+            return _context9.a(2);
+        }
+      }, _callee9, null, [[0, 2]]);
+    }));
+    return function restoreCourse(_x4) {
+      return _ref9.apply(this, arguments);
+    };
+  }();
+  var restoreAcademicYear = /*#__PURE__*/function () {
+    var _ref0 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee0(id) {
+      var res, _t0;
+      return _regenerator().w(function (_context0) {
+        while (1) switch (_context0.p = _context0.n) {
+          case 0:
+            _context0.p = 0;
+            _context0.n = 1;
+            return fetch("/api/academic-years/".concat(id, "/restore"), {
+              method: 'POST'
+            });
+          case 1:
+            res = _context0.v;
+            if (res.ok) setAcademicYears(function (prev) {
+              return prev.filter(function (y) {
+                return y.id !== id;
+              });
+            });
+            _context0.n = 3;
+            break;
+          case 2:
+            _context0.p = 2;
+            _t0 = _context0.v;
+          case 3:
+            return _context0.a(2);
+        }
+      }, _callee0, null, [[0, 2]]);
+    }));
+    return function restoreAcademicYear(_x5) {
+      return _ref0.apply(this, arguments);
     };
   }();
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
@@ -72441,6 +72517,7 @@ function Archive() {
     fetchArchivedFaculties();
     fetchArchivedDepartments();
     fetchArchivedCourses();
+    fetchArchivedAcademicYears();
   }, []);
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
     className: "dashboard",
@@ -72533,6 +72610,12 @@ function Archive() {
           },
           className: activeTab === 'courses' ? 'archive-tab-button archive-tab-button-active' : 'archive-tab-button',
           children: ["Archived Courses (", courses.length, ")"]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("button", {
+          onClick: function onClick() {
+            return setActiveTab('academicYears');
+          },
+          className: activeTab === 'academicYears' ? 'archive-tab-button archive-tab-button-active' : 'archive-tab-button',
+          children: ["Archived Academic Years (", academicYears.length, ")"]
         })]
       }), error ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
         className: "error-message",
@@ -72760,6 +72843,50 @@ function Archive() {
             })
           })]
         })
+      }), activeTab === 'academicYears' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+        className: "table-wrapper",
+        style: {
+          background: '#fff',
+          border: '1px solid #e5e7eb',
+          borderRadius: 8
+        },
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("table", {
+          className: "table",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("thead", {
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("tr", {
+              className: "table-header",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
+                children: "Academic Year"
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
+                children: "Action"
+              })]
+            })
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("tbody", {
+            children: academicYears.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("tr", {
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
+                colSpan: "2",
+                className: "table-empty-large",
+                children: loading ? 'Loading...' : 'No archived academic years'
+              })
+            }) : academicYears.map(function (y) {
+              return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("tr", {
+                className: "table-row",
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
+                  children: y.name
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
+                  className: "table-cell-center",
+                  children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
+                    onClick: function onClick() {
+                      return restoreAcademicYear(y.id);
+                    },
+                    className: "table-action-btn",
+                    children: "Restore"
+                  })
+                })]
+              }, y.id);
+            })
+          })]
+        })
       })]
     })]
   });
@@ -72830,17 +72957,7 @@ function Faculty() {
     _useState0 = _slicedToArray(_useState9, 2),
     deptList = _useState0[0],
     setDeptList = _useState0[1];
-
-  // Add stats state for dynamic tally boxes
   var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({
-      students: 0,
-      faculties: 0,
-      departments: 0
-    }),
-    _useState10 = _slicedToArray(_useState1, 2),
-    stats = _useState10[0],
-    setStats = _useState10[1];
-  var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({
       name: '',
       faculty_id: '',
       email: '',
@@ -72850,27 +72967,27 @@ function Faculty() {
       home_address: '',
       department: ''
     }),
-    _useState12 = _slicedToArray(_useState11, 2),
-    newFaculty = _useState12[0],
-    setNewFaculty = _useState12[1];
+    _useState10 = _slicedToArray(_useState1, 2),
+    newFaculty = _useState10[0],
+    setNewFaculty = _useState10[1];
 
   // Date of birth parts (same UX as Students: Month/Day/Year dropdowns)
-  var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({
+  var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({
       day: '',
       month: '',
       year: ''
     }),
+    _useState12 = _slicedToArray(_useState11, 2),
+    dob = _useState12[0],
+    setDob = _useState12[1];
+  var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
     _useState14 = _slicedToArray(_useState13, 2),
-    dob = _useState14[0],
-    setDob = _useState14[1];
-  var _useState15 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+    editingId = _useState14[0],
+    setEditingId = _useState14[1];
+  var _useState15 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({}),
     _useState16 = _slicedToArray(_useState15, 2),
-    editingId = _useState16[0],
-    setEditingId = _useState16[1];
-  var _useState17 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({}),
-    _useState18 = _slicedToArray(_useState17, 2),
-    editValues = _useState18[0],
-    setEditValues = _useState18[1];
+    editValues = _useState16[0],
+    setEditValues = _useState16[1];
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
     _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee() {
       var d, _t;
@@ -72897,91 +73014,55 @@ function Faculty() {
     }))();
   }, []);
 
-  // Add function to fetch stats
-  var fetchStats = /*#__PURE__*/function () {
+  // Load faculties with filters applied
+  var fetchFaculties = /*#__PURE__*/function () {
     var _ref2 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee2() {
-      var response, data, _t2;
+      var params, res, text, data, _t2;
       return _regenerator().w(function (_context2) {
         while (1) switch (_context2.p = _context2.n) {
           case 0:
-            _context2.p = 0;
-            _context2.n = 1;
-            return fetch('/api/dashboard-stats');
-          case 1:
-            response = _context2.v;
-            _context2.n = 2;
-            return response.json();
-          case 2:
-            data = _context2.v;
-            if (response.ok) {
-              setStats(data);
-            }
-            _context2.n = 4;
-            break;
-          case 3:
-            _context2.p = 3;
-            _t2 = _context2.v;
-            console.error('Failed to fetch stats:', _t2);
-          case 4:
-            return _context2.a(2);
-        }
-      }, _callee2, null, [[0, 3]]);
-    }));
-    return function fetchStats() {
-      return _ref2.apply(this, arguments);
-    };
-  }();
-  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
-    fetchStats();
-  }, []);
-  var fetchFaculties = /*#__PURE__*/function () {
-    var _ref3 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee3() {
-      var params, res, text, data, _t3;
-      return _regenerator().w(function (_context3) {
-        while (1) switch (_context3.p = _context3.n) {
-          case 0:
             setLoading(true);
             setError('');
-            _context3.p = 1;
+            _context2.p = 1;
             params = new URLSearchParams();
             if (filters.department) params.append('department', filters.department);
             if (filters.search) params.append('search', filters.search);
-            _context3.n = 2;
+            _context2.n = 2;
             return fetch('/api/faculties?' + params.toString());
           case 2:
-            res = _context3.v;
-            _context3.n = 3;
+            res = _context2.v;
+            _context2.n = 3;
             return res.text();
           case 3:
-            text = _context3.v;
+            text = _context2.v;
             data = text ? JSON.parse(text) : [];
             if (res.ok) {
-              _context3.n = 4;
+              _context2.n = 4;
               break;
             }
             console.error('API Error:', res.status, text);
             setError("Failed to load faculties: ".concat(res.status));
-            return _context3.a(2);
+            return _context2.a(2);
           case 4:
             setFaculties(data);
-            _context3.n = 6;
+            _context2.n = 6;
             break;
           case 5:
-            _context3.p = 5;
-            _t3 = _context3.v;
-            console.error('Fetch Error:', _t3);
+            _context2.p = 5;
+            _t2 = _context2.v;
+            console.error('Fetch Error:', _t2);
             setError('Network error loading faculties');
           case 6:
-            _context3.p = 6;
+            _context2.p = 6;
             setLoading(false);
-            return _context3.f(6);
+            return _context2.f(6);
           case 7:
-            return _context3.a(2);
+            return _context2.a(2);
         }
-      }, _callee3, null, [[1, 5, 6, 7]]);
+      }, _callee2, null, [[1, 5, 6, 7]]);
     }));
     return function fetchFaculties() {
-      return _ref3.apply(this, arguments);
+      return _ref2.apply(this, arguments);
     };
   }();
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
@@ -72990,17 +73071,19 @@ function Faculty() {
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
     fetchFaculties();
   }, [filters.department, filters.search]);
+
+  // Create a new faculty
   var createFaculty = /*#__PURE__*/function () {
-    var _ref4 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee4(e) {
-      var res, text, data, message, _t4;
-      return _regenerator().w(function (_context4) {
-        while (1) switch (_context4.p = _context4.n) {
+    var _ref3 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee3(e) {
+      var res, text, data, message, _t3;
+      return _regenerator().w(function (_context3) {
+        while (1) switch (_context3.p = _context3.n) {
           case 0:
             e.preventDefault();
             setLoading(true);
             setError('');
-            _context4.p = 1;
-            _context4.n = 2;
+            _context3.p = 1;
+            _context3.n = 2;
             return fetch('/api/faculties', {
               method: 'POST',
               headers: {
@@ -73009,26 +73092,24 @@ function Faculty() {
               body: JSON.stringify(newFaculty)
             });
           case 2:
-            res = _context4.v;
-            _context4.n = 3;
+            res = _context3.v;
+            _context3.n = 3;
             return res.text();
           case 3:
-            text = _context4.v;
+            text = _context3.v;
             data = text ? JSON.parse(text) : null;
             if (res.ok) {
-              _context4.n = 4;
+              _context3.n = 4;
               break;
             }
             message = data && data.message || 'Create failed';
             setError(message);
-            return _context4.a(2);
+            return _context3.a(2);
           case 4:
             if (data && data.data) {
               setFaculties(function (prev) {
                 return [data.data].concat(_toConsumableArray(prev));
               });
-              // Update stats after adding new faculty
-              fetchStats();
             }
             setNewFaculty({
               name: '',
@@ -73045,6 +73126,74 @@ function Faculty() {
               month: '',
               year: ''
             });
+            _context3.n = 6;
+            break;
+          case 5:
+            _context3.p = 5;
+            _t3 = _context3.v;
+            console.error(_t3);
+            setError('Network error');
+          case 6:
+            _context3.p = 6;
+            setLoading(false);
+            return _context3.f(6);
+          case 7:
+            return _context3.a(2);
+        }
+      }, _callee3, null, [[1, 5, 6, 7]]);
+    }));
+    return function createFaculty(_x) {
+      return _ref3.apply(this, arguments);
+    };
+  }();
+  var startEdit = function startEdit(f) {
+    setEditingId(f.id);
+    setEditValues(_objectSpread({}, f));
+  };
+  var cancelEdit = function cancelEdit() {
+    setEditingId(null);
+    setEditValues({});
+  };
+
+  // Save inline edits for a faculty row
+  var saveEdit = /*#__PURE__*/function () {
+    var _ref4 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee4() {
+      var res, text, data, updated, _t4;
+      return _regenerator().w(function (_context4) {
+        while (1) switch (_context4.p = _context4.n) {
+          case 0:
+            setLoading(true);
+            setError('');
+            _context4.p = 1;
+            _context4.n = 2;
+            return fetch("/api/faculties/".concat(editingId), {
+              method: 'PATCH',
+              headers: {
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify(editValues)
+            });
+          case 2:
+            res = _context4.v;
+            _context4.n = 3;
+            return res.text();
+          case 3:
+            text = _context4.v;
+            data = text ? JSON.parse(text) : null;
+            if (res.ok) {
+              _context4.n = 4;
+              break;
+            }
+            setError(data && data.message || 'Update failed');
+            return _context4.a(2);
+          case 4:
+            updated = data && data.data ? data.data : editValues;
+            setFaculties(function (prev) {
+              return prev.map(function (p) {
+                return p.id === editingId ? updated : p;
+              });
+            });
+            cancelEdit();
             _context4.n = 6;
             break;
           case 5:
@@ -73061,95 +73210,27 @@ function Faculty() {
         }
       }, _callee4, null, [[1, 5, 6, 7]]);
     }));
-    return function createFaculty(_x) {
+    return function saveEdit() {
       return _ref4.apply(this, arguments);
     };
   }();
-  var startEdit = function startEdit(f) {
-    setEditingId(f.id);
-    setEditValues(_objectSpread({}, f));
-  };
-  var cancelEdit = function cancelEdit() {
-    setEditingId(null);
-    setEditValues({});
-  };
-  var saveEdit = /*#__PURE__*/function () {
-    var _ref5 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee5() {
-      var res, text, data, updated, _t5;
+  var archiveFaculty = /*#__PURE__*/function () {
+    var _ref5 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee5(id) {
+      var _t5;
       return _regenerator().w(function (_context5) {
         while (1) switch (_context5.p = _context5.n) {
           case 0:
-            setLoading(true);
-            setError('');
-            _context5.p = 1;
-            _context5.n = 2;
-            return fetch("/api/faculties/".concat(editingId), {
-              method: 'PATCH',
-              headers: {
-                'Content-Type': 'application/json'
-              },
-              body: JSON.stringify(editValues)
-            });
-          case 2:
-            res = _context5.v;
-            _context5.n = 3;
-            return res.text();
-          case 3:
-            text = _context5.v;
-            data = text ? JSON.parse(text) : null;
-            if (res.ok) {
-              _context5.n = 4;
-              break;
-            }
-            setError(data && data.message || 'Update failed');
-            return _context5.a(2);
-          case 4:
-            updated = data && data.data ? data.data : editValues;
-            setFaculties(function (prev) {
-              return prev.map(function (p) {
-                return p.id === editingId ? updated : p;
-              });
-            });
-            cancelEdit();
-            _context5.n = 6;
-            break;
-          case 5:
-            _context5.p = 5;
-            _t5 = _context5.v;
-            console.error(_t5);
-            setError('Network error');
-          case 6:
-            _context5.p = 6;
-            setLoading(false);
-            return _context5.f(6);
-          case 7:
-            return _context5.a(2);
-        }
-      }, _callee5, null, [[1, 5, 6, 7]]);
-    }));
-    return function saveEdit() {
-      return _ref5.apply(this, arguments);
-    };
-  }();
-  var archiveFaculty = /*#__PURE__*/function () {
-    var _ref6 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee6(id) {
-      var _t6;
-      return _regenerator().w(function (_context6) {
-        while (1) switch (_context6.p = _context6.n) {
-          case 0:
-            _context6.p = 0;
-            _context6.n = 1;
+            _context5.p = 0;
+            _context5.n = 1;
             return fetch("/api/faculties/".concat(id), {
               method: 'DELETE'
             });
           case 1:
-            // Update stats after archiving faculty
-            fetchStats();
-            _context6.n = 3;
+            _context5.n = 3;
             break;
           case 2:
-            _context6.p = 2;
-            _t6 = _context6.v;
+            _context5.p = 2;
+            _t5 = _context5.v;
           case 3:
             setFaculties(function (prev) {
               return prev.filter(function (p) {
@@ -73157,12 +73238,12 @@ function Faculty() {
               });
             });
           case 4:
-            return _context6.a(2);
+            return _context5.a(2);
         }
-      }, _callee6, null, [[0, 2]]);
+      }, _callee5, null, [[0, 2]]);
     }));
     return function archiveFaculty(_x2) {
-      return _ref6.apply(this, arguments);
+      return _ref5.apply(this, arguments);
     };
   }();
   var user = function () {
@@ -73239,42 +73320,6 @@ function Faculty() {
           className: "user-pill",
           children: displayName
         })]
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("section", {
-        className: "stats",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-          className: "card",
-          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-              className: "label",
-              children: "Total number of Faculty"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-              className: "value",
-              children: stats.faculties.toLocaleString()
-            })]
-          })
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-          className: "card",
-          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-              className: "label",
-              children: "Total number of Students"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-              className: "value",
-              children: stats.students.toLocaleString()
-            })]
-          })
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-          className: "card",
-          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-              className: "label",
-              children: "Total number of Department"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-              className: "value",
-              children: stats.departments.toLocaleString()
-            })]
-          })
-        })]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
         className: "filter-bar",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
@@ -73329,7 +73374,7 @@ function Faculty() {
                 children: "Department"
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
                 children: "Action"
-              }), " "]
+              })]
             })
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("tbody", {
             children: [faculties.map(function (f) {
@@ -74618,18 +74663,21 @@ function Reports() {
     window.open('/api/reports/faculties?' + params.toString(), '_blank');
   };
 
-  // Format date of birth to show only the date part (YYYY-MM-DD)
+  // Format date of birth with month name, e.g., "January 05, 2000"
   var formatDateOfBirth = function formatDateOfBirth(dateString) {
     if (!dateString) return '—';
     try {
-      // If it's in ISO format (2005-05-02T00:00:00.000000Z), extract just the date part
-      if (dateString.includes('T')) {
-        return dateString.split('T')[0];
-      }
-      // If it's already in YYYY-MM-DD format, return as is
-      return dateString;
+      // Normalize to a Date object from either "YYYY-MM-DD" or ISO string
+      var iso = dateString.includes('T') ? dateString : "".concat(dateString, "T00:00:00Z");
+      var date = new Date(iso);
+      if (isNaN(date.getTime())) return dateString;
+      return date.toLocaleDateString(undefined, {
+        year: 'numeric',
+        month: 'long',
+        day: '2-digit'
+      });
     } catch (e) {
-      return dateString; // Return original if parsing fails
+      return dateString;
     }
   };
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
@@ -74900,6 +74948,18 @@ function Reports() {
                   children: "Department"
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
                   children: detailItem.item.department || '—'
+                })]
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("strong", {
+                  children: "Academic Year"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+                  children: detailItem.item.academic_year || '—'
+                })]
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("strong", {
+                  children: "Guardian Name"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+                  children: detailItem.item.guardian_name || '—'
                 })]
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
                 className: "modal-body-full-width",
@@ -75376,16 +75436,12 @@ function Student() {
     _useState10 = _slicedToArray(_useState1, 2),
     courseList = _useState10[0],
     setCourseList = _useState10[1];
-
-  // Add stats state for dynamic tally boxes
-  var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({
-      students: 0,
-      faculties: 0,
-      departments: 0
-    }),
+  var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
     _useState12 = _slicedToArray(_useState11, 2),
-    stats = _useState12[0],
-    setStats = _useState12[1];
+    academicYearList = _useState12[0],
+    setAcademicYearList = _useState12[1];
+
+  // Student creation state
   var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({
       name: '',
       student_id: '',
@@ -75395,7 +75451,9 @@ function Student() {
       date_of_birth: '',
       home_address: '',
       course: '',
-      department: ''
+      department: '',
+      academic_year: '',
+      guardian_name: ''
     }),
     _useState14 = _slicedToArray(_useState13, 2),
     newStudent = _useState14[0],
@@ -75416,6 +75474,8 @@ function Student() {
     _useState20 = _slicedToArray(_useState19, 2),
     editValues = _useState20[0],
     setEditValues = _useState20[1];
+
+  // Load departments
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
     _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee() {
       var d, _t;
@@ -75442,43 +75502,34 @@ function Student() {
     }))();
   }, []);
 
-  // Add function to fetch stats
-  var fetchStats = /*#__PURE__*/function () {
-    var _ref2 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee2() {
-      var response, data, _t2;
+  // Load academic years for dropdown
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
+    _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee2() {
+      var y, _t2;
       return _regenerator().w(function (_context2) {
         while (1) switch (_context2.p = _context2.n) {
           case 0:
             _context2.p = 0;
             _context2.n = 1;
-            return fetch('/api/dashboard-stats');
+            return fetch('/api/academic-years').then(function (r) {
+              return r.json();
+            });
           case 1:
-            response = _context2.v;
-            _context2.n = 2;
-            return response.json();
-          case 2:
-            data = _context2.v;
-            if (response.ok) {
-              setStats(data);
-            }
-            _context2.n = 4;
+            y = _context2.v;
+            setAcademicYearList(Array.isArray(y) ? y : []);
+            _context2.n = 3;
             break;
-          case 3:
-            _context2.p = 3;
+          case 2:
+            _context2.p = 2;
             _t2 = _context2.v;
-            console.error('Failed to fetch stats:', _t2);
-          case 4:
+          case 3:
             return _context2.a(2);
         }
-      }, _callee2, null, [[0, 3]]);
-    }));
-    return function fetchStats() {
-      return _ref2.apply(this, arguments);
-    };
-  }();
-  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
-    fetchStats();
+      }, _callee2, null, [[0, 2]]);
+    }))();
   }, []);
+
+  // Load courses when department changes
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
     _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee3() {
       var selectedDeptName, params, dept, c, _t3;
@@ -75486,18 +75537,13 @@ function Student() {
         while (1) switch (_context3.p = _context3.n) {
           case 0:
             _context3.p = 0;
-            // Determine which department selection we use to load courses
-            // Priority: the add-student form's department; fallback to the list filter
             selectedDeptName = newStudent.department || filters.department;
             params = new URLSearchParams();
             if (selectedDeptName) {
-              // Map department NAME -> ID because the API expects department_id
               dept = deptList.find(function (d) {
                 return d.name === selectedDeptName;
               });
-              if (dept) {
-                params.append('department_id', String(dept.id));
-              }
+              if (dept) params.append('department_id', String(dept.id));
             }
             _context3.n = 1;
             return fetch('/api/courses?' + params.toString()).then(function (r) {
@@ -75516,8 +75562,9 @@ function Student() {
         }
       }, _callee3, null, [[0, 2]]);
     }))();
-    // Re-load courses when either the filter department or form department changes
   }, [filters.department, newStudent.department, deptList]);
+
+  // Fetch students list with basic filters
   var fetchStudents = /*#__PURE__*/function () {
     var _ref4 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee4() {
       var params, res, text, data, _t4;
@@ -75575,6 +75622,8 @@ function Student() {
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
     fetchStudents();
   }, [filters.department, filters.course, filters.search]);
+
+  // Create a new student
   var createStudent = /*#__PURE__*/function () {
     var _ref5 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee5(e) {
       var res, text, data, message, _t5;
@@ -75612,8 +75661,6 @@ function Student() {
               setStudents(function (prev) {
                 return [data.data].concat(_toConsumableArray(prev));
               });
-              // Update stats after adding new student
-              fetchStats();
             }
             setNewStudent({
               name: '',
@@ -75624,7 +75671,9 @@ function Student() {
               date_of_birth: '',
               home_address: '',
               course: '',
-              department: ''
+              department: '',
+              academic_year: '',
+              guardian_name: ''
             });
             setDob({
               day: '',
@@ -75659,6 +75708,8 @@ function Student() {
     setEditingId(null);
     setEditValues({});
   };
+
+  // Save inline edits for a student row
   var saveEdit = /*#__PURE__*/function () {
     var _ref6 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee6() {
       var res, text, data, updated, _t6;
@@ -75717,6 +75768,8 @@ function Student() {
       return _ref6.apply(this, arguments);
     };
   }();
+
+  // Archive a student (soft-delete)
   var archiveStudent = /*#__PURE__*/function () {
     var _ref7 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee7(id) {
       var _t7;
@@ -75729,8 +75782,6 @@ function Student() {
               method: 'DELETE'
             });
           case 1:
-            // Update stats after archiving student
-            fetchStats();
             _context7.n = 3;
             break;
           case 2:
@@ -75825,42 +75876,6 @@ function Student() {
           className: "user-pill",
           children: displayName
         })]
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("section", {
-        className: "stats",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-          className: "card",
-          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-              className: "label",
-              children: "Total number of Students"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-              className: "value",
-              children: stats.students.toLocaleString()
-            })]
-          })
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-          className: "card",
-          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-              className: "label",
-              children: "Total number of Faculties"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-              className: "value",
-              children: stats.faculties.toLocaleString()
-            })]
-          })
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-          className: "card",
-          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-              className: "label",
-              children: "Total number of Department"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
-              className: "value",
-              children: stats.departments.toLocaleString()
-            })]
-          })
-        })]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
         className: "filter-bar",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
@@ -75935,7 +75950,7 @@ function Student() {
                 children: "Course"
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
                 children: "Action"
-              }), " "]
+              })]
             })
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("tbody", {
             children: [students.map(function (s) {
@@ -76232,21 +76247,6 @@ function Student() {
             className: "form-field",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("label", {
               className: "form-label",
-              children: "Home Address"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
-              value: newStudent.home_address,
-              onChange: function onChange(e) {
-                return setNewStudent(_objectSpread(_objectSpread({}, newStudent), {}, {
-                  home_address: e.target.value
-                }));
-              },
-              className: "form-input",
-              required: true
-            })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
-            className: "form-field",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("label", {
-              className: "form-label",
               children: "Department"
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("select", {
               value: newStudent.department,
@@ -76272,6 +76272,21 @@ function Student() {
             className: "form-field",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("label", {
               className: "form-label",
+              children: "Home Address"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
+              value: newStudent.home_address,
+              onChange: function onChange(e) {
+                return setNewStudent(_objectSpread(_objectSpread({}, newStudent), {}, {
+                  home_address: e.target.value
+                }));
+              },
+              className: "form-input",
+              required: true
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+            className: "form-field",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("label", {
+              className: "form-label",
               children: "Course"
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("select", {
               value: newStudent.course,
@@ -76290,6 +76305,44 @@ function Student() {
                   value: c.name,
                   children: c.name
                 }, c.id);
+              })]
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+            className: "form-field",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("label", {
+              className: "form-label",
+              children: "Guardian Name"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
+              value: newStudent.guardian_name,
+              onChange: function onChange(e) {
+                return setNewStudent(_objectSpread(_objectSpread({}, newStudent), {}, {
+                  guardian_name: e.target.value
+                }));
+              },
+              className: "form-input"
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+            className: "form-field",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("label", {
+              className: "form-label",
+              children: "Academic Year"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("select", {
+              value: newStudent.academic_year,
+              onChange: function onChange(e) {
+                return setNewStudent(_objectSpread(_objectSpread({}, newStudent), {}, {
+                  academic_year: e.target.value
+                }));
+              },
+              className: "form-select",
+              required: true,
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("option", {
+                value: "",
+                children: "Select academic year"
+              }), academicYearList.map(function (y) {
+                return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("option", {
+                  value: y.name,
+                  children: y.name
+                }, y.id);
               })]
             })]
           })]
@@ -76345,46 +76398,72 @@ function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 
 
 function SystemSettings() {
-  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+  // Tab navigation state
+  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('departments'),
     _useState2 = _slicedToArray(_useState, 2),
-    departments = _useState2[0],
-    setDepartments = _useState2[1];
+    activeTab = _useState2[0],
+    setActiveTab = _useState2[1]; // 'departments' | 'courses' | 'academicYears'
+
+  // Departments state
   var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
     _useState4 = _slicedToArray(_useState3, 2),
-    courses = _useState4[0],
-    setCourses = _useState4[1];
+    departments = _useState4[0],
+    setDepartments = _useState4[1];
   var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState6 = _slicedToArray(_useState5, 2),
-    selectedDeptId = _useState6[0],
-    setSelectedDeptId = _useState6[1];
-  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    newDept = _useState6[0],
+    setNewDept = _useState6[1];
+  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
     _useState8 = _slicedToArray(_useState7, 2),
-    newDept = _useState8[0],
-    setNewDept = _useState8[1];
-  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    editingDept = _useState8[0],
+    setEditingDept = _useState8[1];
+  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({}),
     _useState0 = _slicedToArray(_useState9, 2),
-    newCourse = _useState0[0],
-    setNewCourse = _useState0[1];
-  var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    editValues = _useState0[0],
+    setEditValues = _useState0[1];
+
+  // Courses state
+  var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
     _useState10 = _slicedToArray(_useState1, 2),
-    loading = _useState10[0],
-    setLoading = _useState10[1];
+    courses = _useState10[0],
+    setCourses = _useState10[1];
   var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState12 = _slicedToArray(_useState11, 2),
-    error = _useState12[0],
-    setError = _useState12[1];
-  var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+    selectedDeptId = _useState12[0],
+    setSelectedDeptId = _useState12[1];
+  var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState14 = _slicedToArray(_useState13, 2),
-    editingDept = _useState14[0],
-    setEditingDept = _useState14[1];
+    newCourse = _useState14[0],
+    setNewCourse = _useState14[1];
   var _useState15 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
     _useState16 = _slicedToArray(_useState15, 2),
     editingCourse = _useState16[0],
     setEditingCourse = _useState16[1];
-  var _useState17 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({}),
+
+  // Academic Years state
+  var _useState17 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
     _useState18 = _slicedToArray(_useState17, 2),
-    editValues = _useState18[0],
-    setEditValues = _useState18[1];
+    academicYears = _useState18[0],
+    setAcademicYears = _useState18[1];
+  var _useState19 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState20 = _slicedToArray(_useState19, 2),
+    newAcadYear = _useState20[0],
+    setNewAcadYear = _useState20[1]; // e.g. "2024-2025"
+  var _useState21 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+    _useState22 = _slicedToArray(_useState21, 2),
+    editingAcadYear = _useState22[0],
+    setEditingAcadYear = _useState22[1];
+  var _useState23 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState24 = _slicedToArray(_useState23, 2),
+    loading = _useState24[0],
+    setLoading = _useState24[1];
+  var _useState25 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState26 = _slicedToArray(_useState25, 2),
+    error = _useState26[0],
+    setError = _useState26[1];
+
+  // ---------------- Departments ----------------
+  // Load departments from API so users can manage them
   var loadDepartments = /*#__PURE__*/function () {
     var _ref = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee() {
       var res, data;
@@ -76409,58 +76488,24 @@ function SystemSettings() {
       return _ref.apply(this, arguments);
     };
   }();
-  var loadCourses = /*#__PURE__*/function () {
-    var _ref2 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee2() {
-      var deptId,
-        qs,
-        res,
-        data,
-        _args2 = arguments;
-      return _regenerator().w(function (_context2) {
-        while (1) switch (_context2.n) {
-          case 0:
-            deptId = _args2.length > 0 && _args2[0] !== undefined ? _args2[0] : '';
-            qs = deptId ? "?department_id=".concat(deptId) : '';
-            _context2.n = 1;
-            return fetch('/api/courses' + qs);
-          case 1:
-            res = _context2.v;
-            _context2.n = 2;
-            return res.json();
-          case 2:
-            data = _context2.v;
-            setCourses(data);
-          case 3:
-            return _context2.a(2);
-        }
-      }, _callee2);
-    }));
-    return function loadCourses() {
-      return _ref2.apply(this, arguments);
-    };
-  }();
-  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
-    loadDepartments();
-  }, []);
-  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
-    loadCourses(selectedDeptId);
-  }, [selectedDeptId]);
+
+  // Add a new department by name
   var addDepartment = /*#__PURE__*/function () {
-    var _ref3 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee3() {
+    var _ref2 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee2() {
       var res, text, data, _t;
-      return _regenerator().w(function (_context3) {
-        while (1) switch (_context3.p = _context3.n) {
+      return _regenerator().w(function (_context2) {
+        while (1) switch (_context2.p = _context2.n) {
           case 0:
             if (newDept.trim()) {
-              _context3.n = 1;
+              _context2.n = 1;
               break;
             }
-            return _context3.a(2);
+            return _context2.a(2);
           case 1:
             setLoading(true);
             setError('');
-            _context3.p = 2;
-            _context3.n = 3;
+            _context2.p = 2;
+            _context2.n = 3;
             return fetch('/api/departments', {
               method: 'POST',
               headers: {
@@ -76471,51 +76516,53 @@ function SystemSettings() {
               })
             });
           case 3:
-            res = _context3.v;
-            _context3.n = 4;
+            res = _context2.v;
+            _context2.n = 4;
             return res.text();
           case 4:
-            text = _context3.v;
+            text = _context2.v;
             data = text ? JSON.parse(text) : null;
             if (res.ok) {
-              _context3.n = 5;
+              _context2.n = 5;
               break;
             }
             throw new Error(data && data.message || 'Failed to add department');
           case 5:
             setNewDept('');
-            _context3.n = 6;
+            _context2.n = 6;
             return loadDepartments();
           case 6:
-            _context3.n = 8;
+            _context2.n = 8;
             break;
           case 7:
-            _context3.p = 7;
-            _t = _context3.v;
+            _context2.p = 7;
+            _t = _context2.v;
             setError(_t.message);
           case 8:
-            _context3.p = 8;
+            _context2.p = 8;
             setLoading(false);
-            return _context3.f(8);
+            return _context2.f(8);
           case 9:
-            return _context3.a(2);
+            return _context2.a(2);
         }
-      }, _callee3, null, [[2, 7, 8, 9]]);
+      }, _callee2, null, [[2, 7, 8, 9]]);
     }));
     return function addDepartment() {
-      return _ref3.apply(this, arguments);
+      return _ref2.apply(this, arguments);
     };
   }();
+
+  // Update department name by id
   var updateDepartment = /*#__PURE__*/function () {
-    var _ref4 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee4(id, name) {
+    var _ref3 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee3(id, name) {
       var res, text, data, _t2;
-      return _regenerator().w(function (_context4) {
-        while (1) switch (_context4.p = _context4.n) {
+      return _regenerator().w(function (_context3) {
+        while (1) switch (_context3.p = _context3.n) {
           case 0:
             setLoading(true);
             setError('');
-            _context4.p = 1;
-            _context4.n = 2;
+            _context3.p = 1;
+            _context3.n = 2;
             return fetch("/api/departments/".concat(id), {
               method: 'PATCH',
               headers: {
@@ -76526,57 +76573,148 @@ function SystemSettings() {
               })
             });
           case 2:
-            res = _context4.v;
-            _context4.n = 3;
+            res = _context3.v;
+            _context3.n = 3;
             return res.text();
           case 3:
-            text = _context4.v;
+            text = _context3.v;
             data = text ? JSON.parse(text) : null;
             if (res.ok) {
-              _context4.n = 4;
+              _context3.n = 4;
               break;
             }
             throw new Error(data && data.message || 'Update failed');
           case 4:
-            _context4.n = 5;
+            _context3.n = 5;
             return loadDepartments();
           case 5:
             setEditingDept(null);
-            _context4.n = 7;
+            _context3.n = 7;
             break;
           case 6:
-            _context4.p = 6;
-            _t2 = _context4.v;
+            _context3.p = 6;
+            _t2 = _context3.v;
             setError(_t2.message);
           case 7:
-            _context4.p = 7;
+            _context3.p = 7;
             setLoading(false);
-            return _context4.f(7);
+            return _context3.f(7);
           case 8:
-            return _context4.a(2);
+            return _context3.a(2);
         }
-      }, _callee4, null, [[1, 6, 7, 8]]);
+      }, _callee3, null, [[1, 6, 7, 8]]);
     }));
     return function updateDepartment(_x, _x2) {
-      return _ref4.apply(this, arguments);
+      return _ref3.apply(this, arguments);
     };
   }();
-  var addCourse = /*#__PURE__*/function () {
-    var _ref5 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee5() {
+
+  // Archive a department (soft-delete)
+  var archiveDepartment = /*#__PURE__*/function () {
+    var _ref4 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee4(id) {
       var res, text, data, _t3;
-      return _regenerator().w(function (_context5) {
-        while (1) switch (_context5.p = _context5.n) {
+      return _regenerator().w(function (_context4) {
+        while (1) switch (_context4.p = _context4.n) {
           case 0:
-            if (!(!newCourse.trim() || !selectedDeptId)) {
-              _context5.n = 1;
+            if (confirm('Are you sure you want to archive this department?')) {
+              _context4.n = 1;
               break;
             }
-            return _context5.a(2);
+            return _context4.a(2);
           case 1:
             setLoading(true);
             setError('');
-            _context5.p = 2;
-            _context5.n = 3;
+            _context4.p = 2;
+            _context4.n = 3;
+            return fetch("/api/departments/".concat(id), {
+              method: 'DELETE'
+            });
+          case 3:
+            res = _context4.v;
+            if (res.ok) {
+              _context4.n = 5;
+              break;
+            }
+            _context4.n = 4;
+            return res.text();
+          case 4:
+            text = _context4.v;
+            data = text ? JSON.parse(text) : null;
+            throw new Error(data && data.message || 'Failed to archive department');
+          case 5:
+            _context4.n = 6;
+            return loadDepartments();
+          case 6:
+            _context4.n = 8;
+            break;
+          case 7:
+            _context4.p = 7;
+            _t3 = _context4.v;
+            setError(_t3.message);
+          case 8:
+            _context4.p = 8;
+            setLoading(false);
+            return _context4.f(8);
+          case 9:
+            return _context4.a(2);
+        }
+      }, _callee4, null, [[2, 7, 8, 9]]);
+    }));
+    return function archiveDepartment(_x3) {
+      return _ref4.apply(this, arguments);
+    };
+  }();
+
+  // ---------------- Courses ----------------
+  // Load courses; optionally filter by department id
+  var loadCourses = /*#__PURE__*/function () {
+    var _ref5 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee5() {
+      var deptId,
+        qs,
+        res,
+        data,
+        _args5 = arguments;
+      return _regenerator().w(function (_context5) {
+        while (1) switch (_context5.n) {
+          case 0:
+            deptId = _args5.length > 0 && _args5[0] !== undefined ? _args5[0] : '';
+            qs = deptId ? "?department_id=".concat(deptId) : '';
+            _context5.n = 1;
+            return fetch('/api/courses' + qs);
+          case 1:
+            res = _context5.v;
+            _context5.n = 2;
+            return res.json();
+          case 2:
+            data = _context5.v;
+            setCourses(data);
+          case 3:
+            return _context5.a(2);
+        }
+      }, _callee5);
+    }));
+    return function loadCourses() {
+      return _ref5.apply(this, arguments);
+    };
+  }();
+
+  // Add a new course under the selected department
+  var addCourse = /*#__PURE__*/function () {
+    var _ref6 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee6() {
+      var res, text, data, _t4;
+      return _regenerator().w(function (_context6) {
+        while (1) switch (_context6.p = _context6.n) {
+          case 0:
+            if (!(!newCourse.trim() || !selectedDeptId)) {
+              _context6.n = 1;
+              break;
+            }
+            return _context6.a(2);
+          case 1:
+            setLoading(true);
+            setError('');
+            _context6.p = 2;
+            _context6.n = 3;
             return fetch('/api/courses', {
               method: 'POST',
               headers: {
@@ -76588,51 +76726,53 @@ function SystemSettings() {
               })
             });
           case 3:
-            res = _context5.v;
-            _context5.n = 4;
+            res = _context6.v;
+            _context6.n = 4;
             return res.text();
           case 4:
-            text = _context5.v;
+            text = _context6.v;
             data = text ? JSON.parse(text) : null;
             if (res.ok) {
-              _context5.n = 5;
+              _context6.n = 5;
               break;
             }
             throw new Error(data && data.message || 'Failed to add course');
           case 5:
             setNewCourse('');
-            _context5.n = 6;
+            _context6.n = 6;
             return loadCourses(selectedDeptId);
           case 6:
-            _context5.n = 8;
+            _context6.n = 8;
             break;
           case 7:
-            _context5.p = 7;
-            _t3 = _context5.v;
-            setError(_t3.message);
+            _context6.p = 7;
+            _t4 = _context6.v;
+            setError(_t4.message);
           case 8:
-            _context5.p = 8;
+            _context6.p = 8;
             setLoading(false);
-            return _context5.f(8);
+            return _context6.f(8);
           case 9:
-            return _context5.a(2);
+            return _context6.a(2);
         }
-      }, _callee5, null, [[2, 7, 8, 9]]);
+      }, _callee6, null, [[2, 7, 8, 9]]);
     }));
     return function addCourse() {
-      return _ref5.apply(this, arguments);
+      return _ref6.apply(this, arguments);
     };
   }();
+
+  // Update course name by id
   var updateCourse = /*#__PURE__*/function () {
-    var _ref6 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee6(id, name) {
-      var res, text, data, _t4;
-      return _regenerator().w(function (_context6) {
-        while (1) switch (_context6.p = _context6.n) {
+    var _ref7 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee7(id, name) {
+      var res, text, data, _t5;
+      return _regenerator().w(function (_context7) {
+        while (1) switch (_context7.p = _context7.n) {
           case 0:
             setLoading(true);
             setError('');
-            _context6.p = 1;
-            _context6.n = 2;
+            _context7.p = 1;
+            _context7.n = 2;
             return fetch("/api/courses/".concat(id), {
               method: 'PATCH',
               headers: {
@@ -76643,95 +76783,43 @@ function SystemSettings() {
               })
             });
           case 2:
-            res = _context6.v;
-            _context6.n = 3;
+            res = _context7.v;
+            _context7.n = 3;
             return res.text();
           case 3:
-            text = _context6.v;
+            text = _context7.v;
             data = text ? JSON.parse(text) : null;
             if (res.ok) {
-              _context6.n = 4;
+              _context7.n = 4;
               break;
             }
             throw new Error(data && data.message || 'Update failed');
           case 4:
-            _context6.n = 5;
+            _context7.n = 5;
             return loadCourses(selectedDeptId);
           case 5:
             setEditingCourse(null);
-            _context6.n = 7;
+            _context7.n = 7;
             break;
           case 6:
-            _context6.p = 6;
-            _t4 = _context6.v;
-            setError(_t4.message);
-          case 7:
-            _context6.p = 7;
-            setLoading(false);
-            return _context6.f(7);
-          case 8:
-            return _context6.a(2);
-        }
-      }, _callee6, null, [[1, 6, 7, 8]]);
-    }));
-    return function updateCourse(_x3, _x4) {
-      return _ref6.apply(this, arguments);
-    };
-  }();
-  var archiveDepartment = /*#__PURE__*/function () {
-    var _ref7 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee7(id) {
-      var res, text, data, _t5;
-      return _regenerator().w(function (_context7) {
-        while (1) switch (_context7.p = _context7.n) {
-          case 0:
-            if (confirm('Are you sure you want to archive this department?')) {
-              _context7.n = 1;
-              break;
-            }
-            return _context7.a(2);
-          case 1:
-            setLoading(true);
-            setError('');
-            _context7.p = 2;
-            _context7.n = 3;
-            return fetch("/api/departments/".concat(id), {
-              method: 'DELETE'
-            });
-          case 3:
-            res = _context7.v;
-            if (res.ok) {
-              _context7.n = 5;
-              break;
-            }
-            _context7.n = 4;
-            return res.text();
-          case 4:
-            text = _context7.v;
-            data = text ? JSON.parse(text) : null;
-            throw new Error(data && data.message || 'Failed to archive department');
-          case 5:
-            _context7.n = 6;
-            return loadDepartments();
-          case 6:
-            _context7.n = 8;
-            break;
-          case 7:
-            _context7.p = 7;
+            _context7.p = 6;
             _t5 = _context7.v;
             setError(_t5.message);
-          case 8:
-            _context7.p = 8;
+          case 7:
+            _context7.p = 7;
             setLoading(false);
-            return _context7.f(8);
-          case 9:
+            return _context7.f(7);
+          case 8:
             return _context7.a(2);
         }
-      }, _callee7, null, [[2, 7, 8, 9]]);
+      }, _callee7, null, [[1, 6, 7, 8]]);
     }));
-    return function archiveDepartment(_x5) {
+    return function updateCourse(_x4, _x5) {
       return _ref7.apply(this, arguments);
     };
   }();
+
+  // Archive a course (soft-delete)
   var archiveCourse = /*#__PURE__*/function () {
     var _ref8 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee8(id) {
       var res, text, data, _t6;
@@ -76786,6 +76874,218 @@ function SystemSettings() {
       return _ref8.apply(this, arguments);
     };
   }();
+
+  // ---------------- Academic Years ----------------
+  // Load academic years list
+  var loadAcademicYears = /*#__PURE__*/function () {
+    var _ref9 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee9() {
+      var res, data;
+      return _regenerator().w(function (_context9) {
+        while (1) switch (_context9.n) {
+          case 0:
+            _context9.n = 1;
+            return fetch('/api/academic-years');
+          case 1:
+            res = _context9.v;
+            _context9.n = 2;
+            return res.json();
+          case 2:
+            data = _context9.v;
+            setAcademicYears(data);
+          case 3:
+            return _context9.a(2);
+        }
+      }, _callee9);
+    }));
+    return function loadAcademicYears() {
+      return _ref9.apply(this, arguments);
+    };
+  }();
+
+  // Add a new academic year (e.g., "2024-2025")
+  var addAcademicYear = /*#__PURE__*/function () {
+    var _ref0 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee0() {
+      var res, text, data, _t7;
+      return _regenerator().w(function (_context0) {
+        while (1) switch (_context0.p = _context0.n) {
+          case 0:
+            if (newAcadYear.trim()) {
+              _context0.n = 1;
+              break;
+            }
+            return _context0.a(2);
+          case 1:
+            setLoading(true);
+            setError('');
+            _context0.p = 2;
+            _context0.n = 3;
+            return fetch('/api/academic-years', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({
+                name: newAcadYear.trim()
+              })
+            });
+          case 3:
+            res = _context0.v;
+            _context0.n = 4;
+            return res.text();
+          case 4:
+            text = _context0.v;
+            data = text ? JSON.parse(text) : null;
+            if (res.ok) {
+              _context0.n = 5;
+              break;
+            }
+            throw new Error(data && data.message || 'Failed to add academic year');
+          case 5:
+            setNewAcadYear('');
+            _context0.n = 6;
+            return loadAcademicYears();
+          case 6:
+            _context0.n = 8;
+            break;
+          case 7:
+            _context0.p = 7;
+            _t7 = _context0.v;
+            setError(_t7.message);
+          case 8:
+            _context0.p = 8;
+            setLoading(false);
+            return _context0.f(8);
+          case 9:
+            return _context0.a(2);
+        }
+      }, _callee0, null, [[2, 7, 8, 9]]);
+    }));
+    return function addAcademicYear() {
+      return _ref0.apply(this, arguments);
+    };
+  }();
+
+  // Update academic year name by id
+  var updateAcademicYear = /*#__PURE__*/function () {
+    var _ref1 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee1(id, name) {
+      var res, text, data, _t8;
+      return _regenerator().w(function (_context1) {
+        while (1) switch (_context1.p = _context1.n) {
+          case 0:
+            setLoading(true);
+            setError('');
+            _context1.p = 1;
+            _context1.n = 2;
+            return fetch("/api/academic-years/".concat(id), {
+              method: 'PATCH',
+              headers: {
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({
+                name: name
+              })
+            });
+          case 2:
+            res = _context1.v;
+            _context1.n = 3;
+            return res.text();
+          case 3:
+            text = _context1.v;
+            data = text ? JSON.parse(text) : null;
+            if (res.ok) {
+              _context1.n = 4;
+              break;
+            }
+            throw new Error(data && data.message || 'Update failed');
+          case 4:
+            _context1.n = 5;
+            return loadAcademicYears();
+          case 5:
+            setEditingAcadYear(null);
+            _context1.n = 7;
+            break;
+          case 6:
+            _context1.p = 6;
+            _t8 = _context1.v;
+            setError(_t8.message);
+          case 7:
+            _context1.p = 7;
+            setLoading(false);
+            return _context1.f(7);
+          case 8:
+            return _context1.a(2);
+        }
+      }, _callee1, null, [[1, 6, 7, 8]]);
+    }));
+    return function updateAcademicYear(_x7, _x8) {
+      return _ref1.apply(this, arguments);
+    };
+  }();
+
+  // Archive an academic year (soft-delete)
+  var archiveAcademicYear = /*#__PURE__*/function () {
+    var _ref10 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee10(id) {
+      var res, text, data, _t9;
+      return _regenerator().w(function (_context10) {
+        while (1) switch (_context10.p = _context10.n) {
+          case 0:
+            if (confirm('Are you sure you want to archive this academic year?')) {
+              _context10.n = 1;
+              break;
+            }
+            return _context10.a(2);
+          case 1:
+            setLoading(true);
+            setError('');
+            _context10.p = 2;
+            _context10.n = 3;
+            return fetch("/api/academic-years/".concat(id), {
+              method: 'DELETE'
+            });
+          case 3:
+            res = _context10.v;
+            if (res.ok) {
+              _context10.n = 5;
+              break;
+            }
+            _context10.n = 4;
+            return res.text();
+          case 4:
+            text = _context10.v;
+            data = text ? JSON.parse(text) : null;
+            throw new Error(data && data.message || 'Failed to archive academic year');
+          case 5:
+            _context10.n = 6;
+            return loadAcademicYears();
+          case 6:
+            _context10.n = 8;
+            break;
+          case 7:
+            _context10.p = 7;
+            _t9 = _context10.v;
+            setError(_t9.message);
+          case 8:
+            _context10.p = 8;
+            setLoading(false);
+            return _context10.f(8);
+          case 9:
+            return _context10.a(2);
+        }
+      }, _callee10, null, [[2, 7, 8, 9]]);
+    }));
+    return function archiveAcademicYear(_x9) {
+      return _ref10.apply(this, arguments);
+    };
+  }();
+
+  // Initial loads
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
+    loadDepartments();
+    loadAcademicYears();
+  }, []);
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
+    loadCourses(selectedDeptId);
+  }, [selectedDeptId]);
   var user = function () {
     try {
       return JSON.parse(localStorage.getItem('currentUser')) || null;
@@ -76866,7 +77166,31 @@ function SystemSettings() {
           marginBottom: 10
         },
         children: error
-      }) : null, /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("section", {
+      }) : null, /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+        className: "tabs",
+        style: {
+          marginBottom: 12
+        },
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
+          className: "tab-btn ".concat(activeTab === 'departments' ? 'active' : ''),
+          onClick: function onClick() {
+            return setActiveTab('departments');
+          },
+          children: "Departments"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
+          className: "tab-btn ".concat(activeTab === 'courses' ? 'active' : ''),
+          onClick: function onClick() {
+            return setActiveTab('courses');
+          },
+          children: "Courses"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
+          className: "tab-btn ".concat(activeTab === 'academicYears' ? 'active' : ''),
+          onClick: function onClick() {
+            return setActiveTab('academicYears');
+          },
+          children: "Academic Years"
+        })]
+      }), activeTab === 'departments' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("section", {
         className: "panel settings-panel",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
           className: "panel-title settings-panel-title",
@@ -76889,11 +77213,11 @@ function SystemSettings() {
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("table", {
           className: "table",
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("thead", {
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("tr", {
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("tr", {
               className: "table-header",
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
                 children: "Department Name"
-              })
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {})]
             })
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("tbody", {
             children: departments.map(function (d) {
@@ -76956,7 +77280,7 @@ function SystemSettings() {
             })
           })]
         })]
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("section", {
+      }), activeTab === 'courses' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("section", {
         className: "panel settings-panel",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
           className: "panel-title settings-panel-title",
@@ -77000,7 +77324,7 @@ function SystemSettings() {
                 children: "Course Name"
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
                 children: "Department"
-              })]
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {})]
             })
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("tbody", {
             children: courses.map(function (c) {
@@ -77062,6 +77386,96 @@ function SystemSettings() {
                   })
                 })]
               }, c.id);
+            })
+          })]
+        })]
+      }), activeTab === 'academicYears' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("section", {
+        className: "panel settings-panel",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+          className: "panel-title settings-panel-title",
+          children: "Academic Years"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+          className: "settings-input-group",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
+            placeholder: "e.g. 2024-2025",
+            value: newAcadYear,
+            onChange: function onChange(e) {
+              return setNewAcadYear(e.target.value);
+            },
+            className: "settings-input"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
+            onClick: addAcademicYear,
+            disabled: loading,
+            className: "btn-primary",
+            children: "Add Academic Year"
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("table", {
+          className: "table",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("thead", {
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("tr", {
+              className: "table-header",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
+                children: "Academic Year"
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {})]
+            })
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("tbody", {
+            children: academicYears.map(function (y) {
+              return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("tr", {
+                className: "table-row",
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
+                  children: editingAcadYear === y.id ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
+                    value: editValues.name || y.name,
+                    onChange: function onChange(e) {
+                      return setEditValues(_objectSpread(_objectSpread({}, editValues), {}, {
+                        name: e.target.value
+                      }));
+                    },
+                    className: "table-edit-input"
+                  }) : y.name
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
+                  className: "table-cell-center",
+                  children: editingAcadYear === y.id ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.Fragment, {
+                    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
+                      onClick: function onClick() {
+                        return updateAcademicYear(y.id, editValues.name);
+                      },
+                      disabled: loading,
+                      className: "table-action-btn",
+                      children: "Save"
+                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
+                      onClick: function onClick() {
+                        setEditingAcadYear(null);
+                        setEditValues({});
+                      },
+                      className: "table-action-btn table-action-btn-cancel",
+                      children: "Cancel"
+                    })]
+                  }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.Fragment, {
+                    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
+                      onClick: function onClick() {
+                        setEditingAcadYear(y.id);
+                        setEditValues({
+                          name: y.name
+                        });
+                      },
+                      className: "table-action-btn",
+                      children: "Edit"
+                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
+                      onClick: function onClick() {
+                        return archiveAcademicYear(y.id);
+                      },
+                      disabled: loading,
+                      style: {
+                        background: '#dc2626',
+                        color: 'white',
+                        marginLeft: '8px'
+                      },
+                      className: "table-action-btn",
+                      children: "Archive"
+                    })]
+                  })
+                })]
+              }, y.id);
             })
           })]
         })]

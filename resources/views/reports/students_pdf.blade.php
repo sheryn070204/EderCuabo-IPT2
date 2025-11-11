@@ -21,10 +21,12 @@
                 <th>Email</th>
                 <th>Date of Birth</th>
                 <th>Home Address</th>
+                <th>Guardian Name</th>
                 <th>Phone</th>
                 <th>Gender</th>
                 <th>Course</th>
                 <th>Department</th>
+                <th>Academic Year</th>
             </tr>
         </thead>
         <tbody>
@@ -33,12 +35,14 @@
                 <td>{{ $s->student_id }}</td>
                 <td>{{ $s->name }}</td>
                 <td>{{ $s->email }}</td>
-                <td>{{ $s->date_of_birth }}</td>
+                <td>{{ $s->date_of_birth ? \Carbon\Carbon::parse($s->date_of_birth)->format('F d, Y') : '' }}</td>
                 <td>{{ $s->home_address }}</td>
+                <td>{{ $s->guardian_name }}</td>
                 <td>{{ $s->phone }}</td>
                 <td>{{ $s->gender }}</td>
                 <td>{{ $s->course }}</td>
                 <td>{{ $s->department }}</td>
+                <td>{{ $s->academic_year }}</td>
             </tr>
         @endforeach
         </tbody>

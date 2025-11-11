@@ -6,111 +6,124 @@ use App\Models\Student;
 use App\Models\Faculty;
 use Illuminate\Http\Request;
 use Barryvdh\DomPDF\Facade\Pdf as DomPDF;
+use Carbon\Carbon;
 
-class ReportController extends Controller //the ReportController handles generating reports for students and faculties
+class ReportController extends Controller // the ReportController handles generating reports for students and faculties
 {
-    public function students(Request $request) //this generates student reports
-    {
-        $format = $request->query('format', 'json'); //getting the desired format from query parameters
-        $includeArchived = $request->boolean('include_archived', false); //checking if archived records should be included
-        $course = $request->query('course'); //getting the course filter from query parameters
+	/**
+	 * Generate Students report in JSON, CSV or PDF.
+	 * Accepts filters via query string and supports archived toggle.
+	 */
+	public function students(Request $request)
+	{
+		$format = $request->query('format', 'json');
+		$includeArchived = $request->boolean('include_archived', false);
+		$course = $request->query('course');
 
-        $query = Student::query(); //starting a new query on the Student model
-        if (!$includeArchived) { //excluding archived records unless specified
-            $query->where('is_archived', false); //only include non-archived records
-        }
-        if ($course) { //applying course filter if provided
-            $query->where('course', $course); //filtering by course
-        }
-        $students = $query->orderBy('id', 'desc')->get([ //selecting specific fields
-            'student_id', 'name', 'email', 'phone', 'gender', 'date_of_birth', 'course', 'department', 'home_address' //fields to include in the report
-        ]);
+		$query = Student::query();
+		if (!$includeArchived) {
+			$query->where('is_archived', false);
+		}
+		if ($course) {
+			$query->where('course', $course);
+		}
+		$students = $query->orderBy('id', 'desc')->get([
+			'student_id', 'name', 'email', 'phone', 'gender', 'date_of_birth', 'course', 'department', 'home_address', 'academic_year', 'guardian_name'
+		]);
 
-        if ($format === 'csv') { //generating CSV report
-            $headers = [ //setting headers for CSV download
-                'Content-Type' => 'text/csv', //specifying content type
-                'Content-Disposition' => 'attachment; filename="students_report.csv"', //specifying file name
-            ];
+		if ($format === 'csv') {
+			$headers = [
+				'Content-Type' => 'text/csv',
+				'Content-Disposition' => 'attachment; filename="students_report.csv"',
+			];
 
-            return response()->stream(function () use ($students) { //streaming the CSV content
-                $handle = fopen('php://output', 'w'); //opening output stream
-                // Header row
-                fputcsv($handle, ['Student ID', 'Name', 'Email', 'Date of Birth', 'Home Address', 'Phone', 'Gender', 'Course', 'Department']);
-                foreach ($students as $s) {
-                    fputcsv($handle, [
-                        $s->student_id,
-                        $s->name,
-                        $s->email,
-                        $s->date_of_birth,
-                        $s->home_address,
-                        $s->phone,
-                        $s->gender,
-                        $s->course,
-                        $s->department,
-                    ]);
-                }
-                fclose($handle);
-            }, 200, $headers);
-        }
+			return response()->stream(function () use ($students) {
+				$handle = fopen('php://output', 'w');
+				// Header row
+				fputcsv($handle, ['Student ID', 'Name', 'Email', 'Date of Birth', 'Home Address', 'Guardian Name', 'Phone', 'Gender', 'Course', 'Department', 'Academic Year']);
+				foreach ($students as $s) {
+					$dob = $s->date_of_birth ? Carbon::parse($s->date_of_birth)->format('F d, Y') : '';
+					fputcsv($handle, [
+						$s->student_id,
+						$s->name,
+						$s->email,
+						$dob,
+						$s->home_address,
+						$s->guardian_name,
+						$s->phone,
+						$s->gender,
+						$s->course,
+						$s->department,
+						$s->academic_year,
+					]);
+				}
+				fclose($handle);
+			}, 200, $headers);
+		}
 
-        if ($format === 'pdf') { //generating PDF report
-            $html = view('reports.students_pdf', ['rows' => $students])->render(); //rendering the PDF view with student data
-            return DomPDF::loadHTML($html)->setPaper('a4', 'landscape')->download('students_report.pdf'); //downloading the generated PDF in landscape orientation
-        }
+		if ($format === 'pdf') {
+			$html = view('reports.students_pdf', ['rows' => $students])->render();
+			return DomPDF::loadHTML($html)->setPaper('a4', 'landscape')->download('students_report.pdf');
+		}
 
-        return response()->json($students); //  returning JSON response by default
-    }
+		return response()->json($students);
+	}
 
-    public function faculties(Request $request) //this generates faculty reports
-    {
-        $format = $request->query('format', 'json'); //getting the desired format from query parameters
-        $includeArchived = $request->boolean('include_archived', false); //checking if archived records should be included
-        $department = $request->query('department'); // getting the department filter from query parameters
+	/**
+	 * Generate Faculties report in JSON, CSV or PDF.
+	 * Accepts filters via query string and supports archived toggle.
+	 */
+	public function faculties(Request $request)
+	{
+		$format = $request->query('format', 'json');
+		$includeArchived = $request->boolean('include_archived', false);
+		$department = $request->query('department');
 
-        $query = Faculty::query(); //starting a new query on the Faculty model
-        if (!$includeArchived) { //excluding archived records unless specified
-            $query->where('is_archived', false); //only include non-archived records
-        }
-        if ($department) { //   applying department filter if provided
-            $query->where('department', $department); //filtering by department
-        }
-        $faculties = $query->orderBy('id', 'desc')->get([ //selecting specific fields
-            'faculty_id', 'name', 'email', 'phone', 'gender', 'date_of_birth', 'department', 'home_address' //fields to include in the report
-        ]);
+		$query = Faculty::query();
+		if (!$includeArchived) {
+			$query->where('is_archived', false);
+		}
+		if ($department) {
+			$query->where('department', $department);
+		}
+		$faculties = $query->orderBy('id', 'desc')->get([
+			'faculty_id', 'name', 'email', 'phone', 'gender', 'date_of_birth', 'department', 'home_address'
+		]);
 
-        if ($format === 'csv') { //generating CSV report
-            $headers = [
-                'Content-Type' => 'text/csv', //specifying content type
-                'Content-Disposition' => 'attachment; filename="faculties_report.csv"', //specifying file name
-            ];
+		if ($format === 'csv') {
+			$headers = [
+				'Content-Type' => 'text/csv',
+				'Content-Disposition' => 'attachment; filename="faculties_report.csv"',
+			];
 
-            return response()->stream(function () use ($faculties) { //streaming the CSV content
-                $handle = fopen('php://output', 'w'); //opening output stream
-                // Header row
-                fputcsv($handle, ['Faculty ID', 'Name', 'Email', 'Date of Birth', 'Home Address', 'Phone', 'Gender', 'Department']);
-                foreach ($faculties as $f) {
-                    fputcsv($handle, [
-                        $f->faculty_id,
-                        $f->name,
-                        $f->email,
-                        $f->date_of_birth,
-                        $f->home_address,
-                        $f->phone,
-                        $f->gender,
-                        $f->department,
-                    ]);
-                }
-                fclose($handle);
-            }, 200, $headers);
-        }
+			return response()->stream(function () use ($faculties) {
+				$handle = fopen('php://output', 'w');
+				// Header row
+				fputcsv($handle, ['Faculty ID', 'Name', 'Email', 'Date of Birth', 'Home Address', 'Phone', 'Gender', 'Department']);
+				foreach ($faculties as $f) {
+					$dob = $f->date_of_birth ? Carbon::parse($f->date_of_birth)->format('F d, Y') : '';
+					fputcsv($handle, [
+						$f->faculty_id,
+						$f->name,
+						$f->email,
+						$dob,
+						$f->home_address,
+						$f->phone,
+						$f->gender,
+						$f->department,
+					]);
+				}
+				fclose($handle);
+			}, 200, $headers);
+		}
 
-        if ($format === 'pdf') { //generating PDF report
-            $html = view('reports.faculties_pdf', ['rows' => $faculties])->render(); //rendering the PDF view with faculty data
-            return DomPDF::loadHTML($html)->setPaper('a4', 'landscape')->download('faculties_report.pdf'); //downloading the generated PDF in landscape orientation
-        }
+		if ($format === 'pdf') {
+			$html = view('reports.faculties_pdf', ['rows' => $faculties])->render();
+			return DomPDF::loadHTML($html)->setPaper('a4', 'landscape')->download('faculties_report.pdf');
+		}
 
-        return response()->json($faculties);
-    }
+		return response()->json($faculties);
+	}
 }
 
 

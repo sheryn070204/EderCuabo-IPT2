@@ -5,6 +5,7 @@ function Archive() {
     const [faculties, setFaculties] = useState([]);
     const [departments, setDepartments] = useState([]);
     const [courses, setCourses] = useState([]);
+    const [academicYears, setAcademicYears] = useState([]);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
     const [activeTab, setActiveTab] = useState('students');
@@ -75,6 +76,21 @@ function Archive() {
         }
     };
 
+    const fetchArchivedAcademicYears = async () => {
+        setLoading(true);
+        try {
+            const res = await fetch('/api/academic-years?include_archived=1');
+            const data = await res.json();
+            if (res.ok) {
+                setAcademicYears(data.filter(y => y.is_archived === true || y.is_archived === 1));
+            }
+        } catch (e) {
+            setError('Failed to load archived academic years');
+        } finally {
+            setLoading(false);
+        }
+    };
+
     const restoreStudent = async (id) => {
         try {
             const res = await fetch(`/api/students/${id}/restore`, { method: 'POST' });
@@ -103,11 +119,19 @@ function Archive() {
         } catch (_) {}
     };
 
+    const restoreAcademicYear = async (id) => {
+        try {
+            const res = await fetch(`/api/academic-years/${id}/restore`, { method: 'POST' });
+            if (res.ok) setAcademicYears(prev => prev.filter(y => y.id !== id));
+        } catch (_) {}
+    };
+
     useEffect(() => {
         fetchArchivedStudents();
         fetchArchivedFaculties();
         fetchArchivedDepartments();
         fetchArchivedCourses();
+        fetchArchivedAcademicYears();
     }, []);
 
     return (
@@ -155,6 +179,12 @@ function Archive() {
                         className={activeTab === 'courses' ? 'archive-tab-button archive-tab-button-active' : 'archive-tab-button'}
                     >
                         Archived Courses ({courses.length})
+                    </button>
+                    <button
+                        onClick={() => setActiveTab('academicYears')}
+                        className={activeTab === 'academicYears' ? 'archive-tab-button archive-tab-button-active' : 'archive-tab-button'}
+                    >
+                        Archived Academic Years ({academicYears.length})
                     </button>
                 </div>
 
@@ -297,6 +327,37 @@ function Archive() {
                                             <td>{c.department ? c.department.name : ''}</td>
                                             <td className="table-cell-center">
                                                 <button onClick={() => restoreCourse(c.id)} className="table-action-btn">Restore</button>
+                                            </td>
+                                        </tr>
+                                    ))
+                                )}
+                            </tbody>
+                        </table>
+                    </div>
+                )}
+
+                {activeTab === 'academicYears' && (
+                    <div className="table-wrapper" style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 8 }}>
+                        <table className="table">
+                            <thead>
+                                <tr className="table-header">
+                                    <th>Academic Year</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {academicYears.length === 0 ? (
+                                    <tr>
+                                        <td colSpan="2" className="table-empty-large">
+                                            {loading ? 'Loading...' : 'No archived academic years'}
+                                        </td>
+                                    </tr>
+                                ) : (
+                                    academicYears.map(y => (
+                                        <tr key={y.id} className="table-row">
+                                            <td>{y.name}</td>
+                                            <td className="table-cell-center">
+                                                <button onClick={() => restoreAcademicYear(y.id)} className="table-action-btn">Restore</button>
                                             </td>
                                         </tr>
                                     ))

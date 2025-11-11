@@ -32,7 +32,7 @@
                 <td>{{ $f->faculty_id }}</td>
                 <td>{{ $f->name }}</td>
                 <td>{{ $f->email }}</td>
-                <td>{{ $f->date_of_birth }}</td>
+                <td>{{ $f->date_of_birth ? \Carbon\Carbon::parse($f->date_of_birth)->format('F d, Y') : '' }}</td>
                 <td>{{ $f->home_address }}</td>
                 <td>{{ $f->phone }}</td>
                 <td>{{ $f->gender }}</td>

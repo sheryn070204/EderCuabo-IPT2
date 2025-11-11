@@ -83,18 +83,21 @@ function Reports() {
         window.open('/api/reports/faculties?' + params.toString(), '_blank');
     };
 
-    // Format date of birth to show only the date part (YYYY-MM-DD)
+    // Format date of birth with month name, e.g., "January 05, 2000"
     const formatDateOfBirth = (dateString) => {
         if (!dateString) return '—';
         try {
-            // If it's in ISO format (2005-05-02T00:00:00.000000Z), extract just the date part
-            if (dateString.includes('T')) {
-                return dateString.split('T')[0];
-            }
-            // If it's already in YYYY-MM-DD format, return as is
-            return dateString;
+            // Normalize to a Date object from either "YYYY-MM-DD" or ISO string
+            const iso = dateString.includes('T') ? dateString : `${dateString}T00:00:00Z`;
+            const date = new Date(iso);
+            if (isNaN(date.getTime())) return dateString;
+            return date.toLocaleDateString(undefined, {
+                year: 'numeric',
+                month: 'long',
+                day: '2-digit',
+            });
         } catch (e) {
-            return dateString; // Return original if parsing fails
+            return dateString;
         }
     };
 
@@ -249,6 +252,14 @@ function Reports() {
                                         <div>
                                             <strong>Department</strong>
                                             <div>{detailItem.item.department || '—'}</div>
+                                        </div>
+                                        <div>
+                                            <strong>Academic Year</strong>
+                                            <div>{detailItem.item.academic_year || '—'}</div>
+                                        </div>
+                                        <div>
+                                            <strong>Guardian Name</strong>
+                                            <div>{detailItem.item.guardian_name || '—'}</div>
                                         </div>
                                         <div className="modal-body-full-width">
                                             <strong>Address</strong>

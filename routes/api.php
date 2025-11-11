@@ -8,6 +8,7 @@ use App\Http\Controllers\StudentController;
 use App\Http\Controllers\DepartmentCourseController;
 use App\Http\Controllers\FacultyController;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\AcademicYearController;
 
 
 
@@ -43,6 +44,9 @@ Route::get('courses', [DepartmentCourseController::class, 'courses']);
 Route::post('courses', [DepartmentCourseController::class, 'createCourse']);
 Route::patch('courses/{course}', [DepartmentCourseController::class, 'updateCourse']);
 Route::delete('courses/{course}', [DepartmentCourseController::class, 'destroyCourse']);
+// Academic Years
+Route::apiResource('academic-years', AcademicYearController::class)->only(['index','store','update','destroy']);
+Route::post('academic-years/{academic_year}/restore', [AcademicYearController::class, 'restore']);
 // Restore endpoints for departments and courses
 Route::post('departments/{department}/restore', [DepartmentCourseController::class, 'restoreDepartment']);
 Route::post('courses/{course}/restore', [DepartmentCourseController::class, 'restoreCourse']);

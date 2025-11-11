@@ -19,6 +19,8 @@ class Student extends Model // the Student model
         'date_of_birth',
         'home_address',
         'phone',
+        'academic_year',
+        'guardian_name',
         'is_archived',
     ];
 
