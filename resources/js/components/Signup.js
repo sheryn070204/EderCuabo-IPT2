@@ -74,7 +74,7 @@ function Signup() {
 
     return (
         <div className="auth-container auth-container-large">
-            <h2 className="auth-title">Sign Up</h2>
+            <h2 className="auth-title">Admin Signup</h2>
 
             <form onSubmit={handleSubmit} className="auth-form">
                 <div className="auth-field auth-field-large">

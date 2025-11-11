@@ -15,7 +15,7 @@ use Illuminate\Http\Request;
 
 use Illuminate\Validation\ValidationException;
 // Imports ValidationException class to catch validation errors
-// Thrown when form validation fails
+
 
 class SignupController extends Controller
 // Defines the SignupController class that extends Laravel's base Controller
